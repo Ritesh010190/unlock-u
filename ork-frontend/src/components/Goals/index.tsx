@@ -1,5 +1,4 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Slide, Dialog, DialogContent, DialogContentText, Typography } from '@material-ui/core';
 import { PageHeader } from '../PageHeader';
 import { OkrListing } from './OkrListing';
 import { useTranslation } from 'react-i18next';
@@ -18,7 +17,7 @@ import _ from 'lodash';
 import { Enums } from '../../config/enums';
 //import './style.scss';
 import { CancelIcon } from '../../config/svg/Action';
-import { OKRButton } from '../Common/OKRButton';
+import { OKRButton } from './common/GoalsButton';
 import GuidedTour from '../Common/GuidedTour';
 import { useDispatch, useSelector } from 'react-redux';
 import { TeamOkrListing } from './TeamOkrListing';
@@ -893,27 +892,43 @@ export const Goals: React.FC<any> = (props) => {
 		<Fragment>
 			{(Boolean(currentUser) ||
 				(props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID &&
-					props.userSelectedCycle?.organisationCycleId !== parseInt(getLocalStorageItem('cycleId') || '0'))) && (
-				<Dialog
-					className='search-dialog'
-					open={openDialog}
-					onClose={handleDialogClose}
-					aria-labelledby='responsive-dialog-title'
-					TransitionComponent={Slide}
-					transitionDuration={{ enter: 500, exit: 800 }}
-				>
-					<DialogContent>
-						<Typography>
-							{currentUser
-								? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` })
-								: props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
-								? t('watchingOKRS', { name: `${props.userSelectedCycle.label}` })
-								: ''}
-						</Typography>
-						<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
-					</DialogContent>
-				</Dialog>
-			)}
+					props.userSelectedCycle?.organisationCycleId !== parseInt(getLocalStorageItem('cycleId') || '0'))) &&
+				openDialog && (
+					<div
+						className='search-dialog'
+						role='dialog'
+						aria-labelledby='responsive-dialog-title'
+						style={{ position: 'fixed', inset: 0, zIndex: 9999 }}
+						onClick={handleDialogClose}
+					>
+						<div
+							className='MuiDialog-scrollPaper'
+							style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'center', height: '100%' }}
+						>
+							<div
+								className='MuiDialog-paper'
+								onClick={(e: any) => e.stopPropagation()}
+								style={{
+									marginTop: '6em',
+									borderRadius: '4em',
+									boxShadow: '0px 10px 30px rgba(57, 50, 79, 0.2)',
+									animation: 'slideDown 0.5s ease-out',
+								}}
+							>
+								<div className='MuiDialogContent-root'>
+									<p>
+										{currentUser
+											? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` })
+											: props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+											? t('watchingOKRS', { name: `${props.userSelectedCycle.label}` })
+											: ''}
+									</p>
+									<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
+								</div>
+							</div>
+						</div>
+					</div>
+				)}
 
 			<PageHeader
 				{...props}
@@ -925,8 +940,8 @@ export const Goals: React.FC<any> = (props) => {
 				currentCycleId={currentCycleId}
 				showArchiveList={showArchiveList}
 			/>
-			<Box className={`wrapper-container ${showAddGoal ? 'create-form-display' : ''}`} id='wrap-container'>
-				<Box className='my-goals-area' id='myObjective'>
+			<div className={`wrapper-container ${showAddGoal ? 'create-form-display' : ''}`} id='wrap-container'>
+				<div className='my-goals-area' id='myObjective'>
 					<OkrListing
 						{...props}
 						showAddGoal={showAddGoal}
@@ -980,8 +995,8 @@ export const Goals: React.FC<any> = (props) => {
 						redirectToCycleId={redirectToCycle}
 						setShowAddGoal={setShowAddGoal}
 					/>
-				</Box>
-			</Box>
+				</div>
+			</div>
 
 			{isGuidedTourShow === 'true' && <GuidedTour {...props} />}
 		</Fragment>

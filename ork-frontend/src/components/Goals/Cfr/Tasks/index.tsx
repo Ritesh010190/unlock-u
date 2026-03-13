@@ -1,13 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Typography } from '@material-ui/core';
 // import { OKRButton } from '../../../Common/OKRButton';
 // import { DeleteIcon } from '../../../../config/svg/CommonSvg';
 // import { CheckedIcon, BorderCheckboxIcon } from '../../../../config/svg/formElementIcons';
 // import { CancelIcon, TickIcon } from '../../../../config/svg/Action';
 // import { NoRecord } from '../NoRecord';
 import NotesImg from '../../../../images/no-found-notes.svg';
-import AlertDialog from '../../../Common/Dialog';
+import AlertDialog from '../../common/GoalsDialog';
 import {
 	getCurrentUserDetails,
 	// getTime,
@@ -893,7 +892,7 @@ export const Tasks: React.FC<any> = (props) => {
 					modalOpen={openDeleteDialog?.open}
 				/>
 			)}
-			<Box className={`kr-task-drawer ${currentUser?.employeeId ? 'kr-task-drawer-people' : ''}`} id={'kr-task-drawer'}>
+			<div className={`kr-task-drawer ${currentUser?.employeeId ? 'kr-task-drawer-people' : ''}`} id={'kr-task-drawer'}>
 				{currentUser?.employeeId ? (
 					<></>
 				) : (
@@ -934,10 +933,10 @@ export const Tasks: React.FC<any> = (props) => {
 				!completedTaskCount &&
 				!toDoTaskCount &&
 				checkIsInitialListCall(defaultTaskListRequest, globalTaskRequest) ? (
-					<Box className='welcome-content'>
-						<Box textAlign='center'>
-							<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
-							<Typography>{t('noTaskFoundSubTitle')}</Typography>
+					<div className='welcome-content'>
+						<div className='text-center'>
+							<h2>{t('noTaskFoundTitle')}</h2>
+							<span>{t('noTaskFoundSubTitle')}</span>
 							<AnimatedIcon
 								className='no-task-image'
 								width='323px'
@@ -945,8 +944,8 @@ export const Tasks: React.FC<any> = (props) => {
 								alt={t('noTaskHead')}
 								imagePath={NotesImg}
 							/>
-						</Box>
-					</Box>
+						</div>
+					</div>
 				) : (
 					<TaskList
 						loader={loader}
@@ -1006,7 +1005,7 @@ export const Tasks: React.FC<any> = (props) => {
 						handleRemoveCheckInSelectionOnEdit={handleRemoveCheckInSelectionOnEdit}
 					/>
 				)}
-			</Box>
+			</div>
 		</>
 	);
 };

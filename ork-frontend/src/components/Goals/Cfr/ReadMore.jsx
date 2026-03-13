@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import lodash from 'lodash';
-import { OKRButton } from '../../Common/OKRButton';
-import { Box } from '@material-ui/core';
+import { OKRButton } from '../common/GoalsButton';
 import { USER_VIEW } from '../../../config/app-url';
 import { setLocalStorageItem } from '../../../services/StorageService';
 
@@ -58,18 +57,18 @@ export const ReadMore = (props) => {
 	return (
 		<>
 			{props.isHtmlContent ? (
-				<Box
+				<div
 					ref={containerRef}
 					className={`long-text ${clamped ? 'truncate' : ''}`}
 					dangerouslySetInnerHTML={{ __html: props.text }}
 					onClick={(e) => {
 						redirectPeopleTag(e);
 					}}
-				></Box>
+				></div>
 			) : (
-				<Box ref={containerRef} className={`long-text ${clamped ? 'truncate' : ''}`}>
+				<div ref={containerRef} className={`long-text ${clamped ? 'truncate' : ''}`}>
 					{props.text}
-				</Box>
+				</div>
 			)}
 
 			{showButton && (

@@ -1,20 +1,11 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import {
-	Box,
-	ClickAwayListener,
-	Grow,
-	Link,
-	ListItemAvatar,
-	ListItemText,
-	MenuItem,
-	MenuList,
-	Paper,
-	Popper,
-	Slider,
-	Avatar,
-	Typography,
-	Tooltip,
-} from '@material-ui/core';
+	NativeSlider as Slider,
+	NativePopper as Popper,
+	NativeGrow as Grow,
+	NativePaper as Paper,
+	NativeTooltip as Tooltip,
+} from './utils/NativeMui';
 import {
 	getFullName,
 	getUserName,
@@ -24,21 +15,22 @@ import {
 	dateDifferenceInDays,
 } from '../../config/utils';
 import { Enums } from '../../config/enums';
-import { OKRButton } from '../Common/OKRButton';
+import { OKRButton } from './common/GoalsButton';
 import { DownFilledArrow, ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../config/svg/Action';
 import { setLocalStorageItem, getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { USER_VIEW, HOME } from '../../config/app-url';
 import { TeamsPopperMenu } from './TeamsOkr/TeamsPopperMenu';
-import AlertDialog from '../Common/Dialog';
+import AlertDialog from './common/GoalsDialog';
 import { OkrCardDetails } from './OkrCardDetails';
-import ProgressLabel from '../Common/ProgressLabel';
+import ProgressLabel from './common/GoalsProgressLabel';
 import { useSnackbar } from 'notistack';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import WelcomeImage from '../../images/my-goal-bg.svg';
 import clone from 'clone';
 import _ from 'lodash';
 import { AlertInfoIcon } from '../../config/svg/CommonSvg';
+import { useClickAway } from './hooks/useClickAway';
 
 export const OkrCard: React.FC<any> = (props) => {
 	const {
@@ -89,6 +81,10 @@ export const OkrCard: React.FC<any> = (props) => {
 	const selectedYear = getLocalStorageItem('year') || year;
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 	const [prevCycleMsg, setPrevCycleMsg] = useState<boolean>(false);
+
+	const clickAwayRef = useClickAway<HTMLDivElement>((event: any) => {
+		handleClose(event);
+	});
 
 	const handleToggle = (e: any) => {
 		e.preventDefault();
@@ -613,9 +609,9 @@ export const OkrCard: React.FC<any> = (props) => {
 		<Fragment>
 			{(showTeamsBar && teamDetails && teamDetails?.length > 1) ||
 			(showNudgeBar && (getAttentionTeamsCount() > 0 || (teamsOKR && teamsOKR.teamScore < 1))) ? (
-				<Box className='okr-tabpanel-actions pad-container'>
-					<Box className='teams-filter'>
-						<Box className='teams-filter-btns'>
+				<div className='okr-tabpanel-actions pad-container flex items-center pt-5 mt-2'>
+					<div className='teams-filter'>
+						<div className='teams-filter-btns'>
 							{showTeamsBar && teamDetails && teamDetails?.length > 1 && (
 								<span className='team-label'>Select Team:</span>
 							)}
@@ -660,12 +656,12 @@ export const OkrCard: React.FC<any> = (props) => {
 							) : (
 								<></>
 							)}
-						</Box>
+						</div>
 						{showTeamsBar && teamDetails && teamDetails?.length > 1 && (
 							<Fragment>
-								<Box className='teams-filter-dropdown'>
+								<div className='teams-filter-dropdown'>
 									<OKRButton title={t('moreTeams')} icon={<DownFilledArrow />} handleClick={handleToggle} />
-								</Box>
+								</div>
 								<Popper
 									className='popper-menu-list team-filter-list-menu'
 									open={openTeamMenu}
@@ -673,97 +669,90 @@ export const OkrCard: React.FC<any> = (props) => {
 									placement='bottom-start'
 									transition
 								>
-									{({ TransitionProps }) => (
+									{({ TransitionProps }: any) => (
 										<Grow {...TransitionProps}>
 											<Paper>
-												<ClickAwayListener onClickAway={handleClose}>
-													<MenuList id='menu-list-grow'>
-														{teamDetails.slice(1, teamDetails.length).map((team: any) => (
-															<MenuItem
-																key={team?.teamId}
-																id={`team-name-${team?.teamId}`}
-																onClick={(event: any) => viewSelectedTeamsOkr(event, team, team?.teamName)}
-															>
-																<ListItemAvatar>
-																	{team?.teamLogo ? (
-																		<Avatar
-																			className='team-avatar-small'
-																			alt={`${team.teamName}`}
-																			src={team?.teamLogo}
-																		/>
+												<div ref={clickAwayRef} role='menu' id='menu-list-grow'>
+													{teamDetails.slice(1, teamDetails.length).map((team: any) => (
+														<div
+															role='menuitem'
+															key={team?.teamId}
+															id={`team-name-${team?.teamId}`}
+															onClick={(event: any) => viewSelectedTeamsOkr(event, team, team?.teamName)}
+														>
+															<div>
+																{team?.teamLogo ? (
+																	<img className='team-avatar-small' alt={`${team.teamName}`} src={team?.teamLogo} />
+																) : (
+																	<span
+																		className='team-avatar-small'
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
+																			color: getRandomColor(team.colorCode),
+																		}}
+																	>
+																		{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
+																	</span>
+																)}
+															</div>
+															<span>
+																<h5 className='team-filter-txt'>
+																	{team.teamName && team.teamName.length > 12 ? (
+																		<Tooltip arrow title={team?.teamName} aria-label='Teams'>
+																			<span>{team?.teamName.substring(0, 12)}...</span>
+																		</Tooltip>
 																	) : (
-																		<Avatar
-																			className='team-avatar-small'
-																			style={{
-																				backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
-																				color: getRandomColor(team.colorCode),
-																			}}
-																		>
-																			{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
-																		</Avatar>
+																		<span>{team.teamName}</span>
 																	)}
-																</ListItemAvatar>
-																<ListItemText
-																	primary={
-																		<Typography variant='h5' className='team-filter-txt'>
-																			{team.teamName && team.teamName.length > 12 ? (
-																				<Tooltip arrow title={team?.teamName} aria-label='Teams'>
-																					<Typography>{team?.teamName.substring(0, 12)}...</Typography>
-																				</Tooltip>
-																			) : (
-																				<Typography>{team.teamName}</Typography>
-																			)}
-																		</Typography>
-																	}
-																/>
+																</h5>
+															</span>
 
-																<ProgressLabel percentage={team} />
-															</MenuItem>
-														))}
-													</MenuList>
-												</ClickAwayListener>
+															<ProgressLabel percentage={team} />
+														</div>
+													))}
+												</div>
 											</Paper>
 										</Grow>
 									)}
 								</Popper>
 							</Fragment>
 						)}
-					</Box>
+					</div>
 					{showNudgeBar && (getAttentionTeamsCount() > 0 || (teamsOKR && teamsOKR.teamScore < 1)) ? (
-						<Box className='nudge-message-box'>
+						<div className='nudge-message-box'>
 							{teamsOKRDetails?.myGoalOkrResponses.length > 0 && teamsOKR && teamsOKR.teamScore < 1 ? (
 								isAnyOkrCreatedBefore(6) ? (
-									<Box className='nudge-bar'>
+									<div className='nudge-bar'>
 										<AlertInfoIcon />
-										<Typography variant='body2'>{t('teamOkrInfoMsg')}</Typography>
+										<p className='MuiTypography-body2'>{t('teamOkrInfoMsg')}</p>
 										{/* <OKRButton
 											className='cancel-btn'
 											icon={<CancelIcon />}
 											handleClick={() => setShowNudgeBar(false)}
 										/> */}
-									</Box>
+									</div>
 								) : (
 									<></>
 								)
 							) : (
 								teamDetails &&
 								teamDetails?.length > 0 && (
-									<Box className='nudge-bar'>
+									<div className='nudge-bar'>
 										<AlertInfoIcon />
-										<Typography variant='body2'>{`${getAttentionTeamsCount()} ${t('teamOkrInfoMsg2')}`}</Typography>
+										<p className='MuiTypography-body2'>{`${getAttentionTeamsCount()} ${t('teamOkrInfoMsg2')}`}</p>
 										{/* <OKRButton
 											className='cancel-btn'
 											icon={<CancelIcon />}
 											handleClick={() => setShowNudgeBar(false)}
 										/> */}
-									</Box>
+									</div>
 								)
 							)}
-						</Box>
+						</div>
 					) : (
 						''
 					)}
-				</Box>
+				</div>
 			) : (
 				<></>
 			)}
@@ -809,30 +798,30 @@ export const OkrCard: React.FC<any> = (props) => {
 						tabValue={tabValue}
 					/>
 				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
-					<Box className='pad-container'></Box>
+					<div className='pad-container'></div>
 				) : (
-					<Box></Box>
+					<div></div>
 				)
 			) : (
-				<Box
+				<div
 					hidden
 					className={`okr-card-main pad-container ${teamDetails && teamDetails.length === 0 ? 'okr-card-center' : ''}`}
 				>
 					{showTeamsBar && teamDetails && teamDetails?.length > 0 ? (
 						teamDetails.map((team: any, index: number) => (
-							<Box
+							<div
 								key={index}
 								className='okr-tabpanel-card'
 								style={{ cursor: 'pointer' }}
 								onClick={(event: any) => viewSelectedTeamsOkr(event, team, team?.teamName)}
 							>
-								<Box className='okr-tabpanel-card-top'>
-									<Box className='user-info user-team-info'>
-										<Box className='user-img'>
+								<div className='okr-tabpanel-card-top'>
+									<div className='user-info user-team-info'>
+										<div className='user-img'>
 											{team?.teamLogo ? (
-												<Avatar className='team-avatar-small' alt={team.teamName} src={team?.teamLogo} />
+												<img className='team-avatar-small' alt={team.teamName} src={team?.teamLogo} />
 											) : (
-												<Avatar
+												<span
 													className='team-avatar-small'
 													style={{
 														backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
@@ -840,14 +829,14 @@ export const OkrCard: React.FC<any> = (props) => {
 													}}
 												>
 													{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
-												</Avatar>
+												</span>
 											)}
-										</Box>
-										<Box className='user-info-details'>
-											<Typography variant='h4'>{team.teamName}</Typography>
-											<Typography variant='subtitle2'>
+										</div>
+										<div className='user-info-details'>
+											<h4>{team.teamName}</h4>
+											<h6>
 												{`Leader - `}
-												<Link
+												<a
 													href='#'
 													onClick={(event: any) => {
 														event.preventDefault();
@@ -859,11 +848,11 @@ export const OkrCard: React.FC<any> = (props) => {
 														firstName: team?.leaderDetails?.firstName,
 														lastName: team?.leaderDetails?.lastName,
 													})}
-												</Link>
-											</Typography>
-										</Box>
-									</Box>
-									<Box className='okr-tabpanel-card-actions'>
+												</a>
+											</h6>
+										</div>
+									</div>
+									<div className='okr-tabpanel-card-actions'>
 										<TeamsPopperMenu
 											team={team}
 											t={t}
@@ -872,30 +861,28 @@ export const OkrCard: React.FC<any> = (props) => {
 											handleMenuAction={handleMenuAction}
 											type={'teams'}
 										/>
-									</Box>
-								</Box>
-								<Box className='okr-tabpanel-card-bottom'>
-									<Box className='user-progress-text'>
+									</div>
+								</div>
+								<div className='okr-tabpanel-card-bottom'>
+									<div className='user-progress-text'>
 										{/* {team?.keyCount && team?.keyCount > 0 ? (
 											team?.isDeltaVisible &&
 											(team?.lastSevenDaysProgress > 0 ? (
-												<Typography variant='body2' className='progress-started'>
+												<p className='MuiTypography-body2 progress-started'>
 													<ProgressUpArrow />
 													{`${team?.lastSevenDaysProgress || 0}% ${t('progressLastSevenDays')}`}
-												</Typography>
+												</p>
 											) : (
-												<Typography variant='body2' className='progress-not-started'>
+												<p className='MuiTypography-body2 progress-not-started'>
 													0% {t('progressLastSevenDays')}
-												</Typography>
+												</p>
 											))
 										) : (
-											<Typography variant='body2'>{`OKRs not yet created`}</Typography>
+											<p className='MuiTypography-body2'>{`OKRs not yet created`}</p>
 										)} */}
-										<Typography variant='h2'>
-											{`${team?.keyCount && team?.keyCount > 0 ? team?.teamScore || 0 : 0}%`}
-										</Typography>
-									</Box>
-									<Box className='user-progress-bar'>
+										<h2>{`${team?.keyCount && team?.keyCount > 0 ? team?.teamScore || 0 : 0}%`}</h2>
+									</div>
+									<div className='user-progress-bar'>
 										<Slider
 											className={`linear-slider ${getCardColor(team?.progressCode)}`}
 											value={team?.keyCount && team?.keyCount > 0 ? team?.teamScore || 0 : 0}
@@ -904,33 +891,33 @@ export const OkrCard: React.FC<any> = (props) => {
 											marks={false}
 											disabled
 										/>
-									</Box>
-								</Box>
-							</Box>
+									</div>
+								</div>
+							</div>
 						))
 					) : teamDetails && teamDetails.length === 0 ? (
-						<Box className='team-no-record'></Box>
+						<div className='team-no-record'></div>
 					) : (
-						<Box></Box>
+						<div></div>
 					)}
-				</Box>
+				</div>
 			)}
 
 			{teamDetails && teamDetails.length < 1 && (
-				<Box textAlign='center' className='pad-container'>
+				<div className='pad-container text-center'>
 					<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
 					{prevCycleMsg ? (
 						<>
-							<Typography variant='h2'>{t('NoRecord')}</Typography>
-							<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+							<h2>{t('NoRecord')}</h2>
+							<span className='no-record-max'>{t('pastCycleNotFoundText')}</span>
 						</>
 					) : (
 						<>
-							<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-							<Typography>{t('myGoalNoDataMsg2')}</Typography>
+							<h2>{t('myGoalNoDataMsg1')}</h2>
+							<span>{t('myGoalNoDataMsg2')}</span>
 						</>
 					)}
-				</Box>
+				</div>
 			)}
 
 			{modalProps.open && (

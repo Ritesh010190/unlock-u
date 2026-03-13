@@ -406,9 +406,6 @@
 						&:hover {
 							background: transparent;
 						}
-						.MuiTouchRipple-root {
-							display: none;
-						}
 					}
 				}
 				.okr-list-progressbar {
@@ -510,9 +507,6 @@
 						path {
 							fill: $color-primary2;
 						}
-					}
-					.MuiTouchRipple-root {
-						display: none;
 					}
 					&:hover {
 						background-color: transparent;
@@ -884,9 +878,6 @@
 					stroke-width: 2px;
 				}
 			}
-			.MuiTouchRipple-root {
-				display: none;
-			}
 		}
 	}
 }
@@ -1212,9 +1203,6 @@
 							object {
 								width: 26px;
 								height: 26px;
-							}
-							.MuiTouchRipple-root {
-								display: none;
 							}
 						}
 					}
@@ -1772,9 +1760,6 @@ body.admin-body-class .assign-align-user-info {
 		.delete-btn {
 			min-width: auto;
 			padding: 0;
-			.MuiTouchRipple-root {
-				display: none;
-			}
 			&:hover {
 				background-color: transparent;
 			}

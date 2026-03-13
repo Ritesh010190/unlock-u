@@ -1,20 +1,10 @@
 import React, { Fragment, useState, useEffect, useRef } from 'react';
 import {
-	Avatar,
-	Box,
-	Typography,
-	ListItem,
-	List,
-	TextField,
-	InputAdornment,
-	Button,
-	Chip,
-	Popover,
-	Tooltip,
-	Badge,
-	FormControlLabel,
-	Switch,
-} from '@material-ui/core';
+	NativeSwitch as Switch,
+	NativeFormControlLabel as FormControlLabel,
+	NativeChip as Chip,
+	NativeTooltip as Tooltip,
+} from '../utils/NativeMui';
 import {
 	getUserName,
 	getRandomBackgroundColor,
@@ -34,11 +24,10 @@ import { Enums } from '../../../config/enums';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import moment from 'moment';
-import { OKRDrawer } from '../../Common/OKRDrawer';
-import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRDrawer } from '../common/GoalsDrawer';
+import { OKRButton } from '../common/GoalsButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import '../../../styles/pages/drawer/assignTargetPanel.scss';
 import { CancelIcon } from '../../../config/svg/Action';
@@ -459,7 +448,7 @@ export const ContributorList: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			{open ? (
-				<Box
+				<div
 					className={
 						keyAttribute && !keyAttribute.goalKeyId ? 'createdPopover' : 'contributor-details-popover teams-section-kr'
 					}
@@ -472,14 +461,14 @@ export const ContributorList: React.FC<any> = (props) => {
 							targetValue === 0 ? '' : { value: targetValue, icon: getCurrencyIconSpan(), krStartValue: krStartValue }
 						}
 						children={
-							<Box className='drawer-inner-content'>
-								<Box className='drawer-content-subpanel'>
-									<Box className='assign-target-panel' {...({ ref: assignTarget } as any)}>
+							<div className='drawer-inner-content'>
+								<div className='drawer-content-subpanel'>
+									<div className='assign-target-panel' ref={assignTarget}>
 										{(keyAttribute?.importedId === Enums.ZERO && keyAttribute?.id?.includes('-')) ||
 										(keyAttribute?.importedId === Enums.ZERO &&
 											!keyAttribute?.id?.includes('-') &&
 											keyAttribute?.goalKeyId) ? (
-											<Box className='group-target-switch'>
+											<div className='group-target-switch'>
 												<FormControlLabel
 													control={
 														<Switch
@@ -494,52 +483,52 @@ export const ContributorList: React.FC<any> = (props) => {
 													labelPlacement='end'
 													className='toggle-label'
 												/>
-											</Box>
+											</div>
 										) : (
 											<></>
 										)}
-										<Box className='target-assignment-msg'>
-											{/* <Typography variant='h5' className='under-assigned'>
+										<div className='target-assignment-msg'>
+											{/* <h5 className='under-assigned'>
 												{t('underAssigned')}
-											</Typography> */}
+											</h5> */}
 											{!isGroupTarget && !keyAttribute?.isMetricChanged && keyAttribute?.keyValueDeviation > 0 && (
-												<Typography variant='h5' className='over-assigned'>
+												<h5 className='over-assigned'>
 													{t('overAssigned')} {getMetricCurrencyIconString(keyAttribute?.keyValueDeviation)}
-												</Typography>
+												</h5>
 											)}
-										</Box>
-										<Box
+										</div>
+										<div
 											className={`kr-contributor-listing ${isGroupTarget ? 'group-contributor-listing' : ''}`}
 											onClick={() => {}}
 										>
-											<Box className='kr-contributor-list-head'>
-												<List component='ul'>
-													<ListItem className='user-col1'>
-														<Typography variant='body2'>{t('nameLabel')}</Typography>
-													</ListItem>
+											<div className='kr-contributor-list-head'>
+												<ul>
+													<li className='user-col1'>
+														<span className='MuiTypography-body2'>{t('nameLabel')}</span>
+													</li>
 													{isGroupTarget ? null : (
-														<ListItem className='user-col2'>
-															<Typography variant='body2'>{t('startTarget')}</Typography>
-														</ListItem>
+														<li className='user-col2'>
+															<span className='MuiTypography-body2'>{t('startTarget')}</span>
+														</li>
 													)}
-													<ListItem className='user-col3'>
-														<Typography variant='body2'>{t('dueDate')}</Typography>
-													</ListItem>
-												</List>
-											</Box>
+													<li className='user-col3'>
+														<span className='MuiTypography-body2'>{t('dueDate')}</span>
+													</li>
+												</ul>
+											</div>
 
-											<Box className='kr-contributor-list-content'>
+											<div className='kr-contributor-list-content'>
 												{selectedUsersData.length > 0 &&
 													selectedUsersData.map((selectedUser: any, index: number) => (
-														<Box
+														<div
 															className={`kr-contributor-list-row ${selectedUser.isActive === false ? 'disabled' : ''}`}
 															id={`kr-contributors-list-${selectedUser.employeeId}`}
 														>
-															<Box>
-																<List component='ul'>
-																	<ListItem className='user-col1' id={`kr-contributor-list-${selectedUser.employeeId}`}>
-																		<Box className='user-info'>
-																			<Box className='user-img' id={`kr-contributor-avatar-${selectedUser.employeeId}`}>
+															<div>
+																<ul>
+																	<li className='user-col1' id={`kr-contributor-list-${selectedUser.employeeId}`}>
+																		<div className='user-info'>
+																			<div className='user-img' id={`kr-contributor-avatar-${selectedUser.employeeId}`}>
 																				{selectedUser.isActive === false ? (
 																					<Tooltip
 																						placement='top'
@@ -547,20 +536,29 @@ export const ContributorList: React.FC<any> = (props) => {
 																						classes={{ popper: 'tooltip-alert' }}
 																						title={t('pendingTargetDistributionMsg')}
 																					>
-																						<Badge
-																							className={'badge-icon okr-badge-icon'}
-																							overlap='rectangular'
-																							badgeContent={<AlertInfoIcon />}
-																						></Badge>
+																						<span
+																							className='badge-icon okr-badge-icon'
+																							style={{ position: 'relative', display: 'inline-flex' }}
+																						>
+																							<span style={{ position: 'absolute', top: 0, right: 0, zIndex: 1 }}>
+																								<AlertInfoIcon />
+																							</span>
+																						</span>
 																					</Tooltip>
 																				) : (
 																					<></>
 																				)}
 
 																				{selectedUser && selectedUser.imagePath ? (
-																					<Avatar alt={`${selectedUser.fullname}`} src={selectedUser.imagePath} />
+																					<img
+																						className='rounded-full'
+																						alt={`${selectedUser.fullname}`}
+																						src={selectedUser.imagePath}
+																						title={selectedUser.fullname}
+																					/>
 																				) : (
-																					<Avatar
+																					<span
+																						className='rounded-full'
 																						style={{
 																							backgroundColor: getRandomBackgroundColor(
 																								selectedUser.backGroundColorCode
@@ -573,61 +571,55 @@ export const ContributorList: React.FC<any> = (props) => {
 																							lastName: '',
 																							fullName: selectedUser.fullName,
 																						})}
-																					</Avatar>
+																					</span>
 																				)}
-																			</Box>
+																			</div>
 
-																			<Box className='user-info-details'>
+																			<div className='user-info-details'>
 																				{selectedUser?.fullName &&
 																				selectedUser?.fullName.length > 15 &&
 																				!isGroupTarget ? (
 																					<Tooltip title={selectedUser.fullName} arrow>
-																						<Typography
-																							variant='h4'
-																							id={`kr-contributor-name-${selectedUser.employeeId}`}
-																						>
+																						<h4 id={`kr-contributor-name-${selectedUser.employeeId}`}>
 																							{selectedUser.fullName.substring(0, 15) + '...'}
-																						</Typography>
+																						</h4>
 																					</Tooltip>
 																				) : (
-																					<Typography
-																						variant='h4'
-																						id={`kr-contributor-name-${selectedUser.employeeId}`}
-																					>
+																					<h4 id={`kr-contributor-name-${selectedUser.employeeId}`}>
 																						{selectedUser.fullName}
-																					</Typography>
+																					</h4>
 																				)}
 																				{!selectedUser.isKrOwner &&
 																					(selectedUser?.emailId &&
 																					selectedUser?.emailId.length > 25 &&
 																					!isGroupTarget ? (
 																						<Tooltip title={selectedUser.emailId} arrow>
-																							<Typography variant='subtitle2'>
+																							<span className='MuiTypography-subtitle2'>
 																								{selectedUser.emailId.substring(0, 25) + '...'}
-																							</Typography>
+																							</span>
 																						</Tooltip>
 																					) : (
-																						<Typography variant='subtitle2'>{selectedUser.emailId}</Typography>
+																						<span className='MuiTypography-subtitle2'>{selectedUser.emailId}</span>
 																					))}
 																				{/* {selectedUser.secondaryText ? (
 																					selectedUser?.secondaryText && selectedUser?.secondaryText.length > 25 ? (
 																						<Tooltip title={selectedUser.secondaryText} arrow>
-																							<Typography
-																								variant='subtitle2'
+																							<span
+																								className='MuiTypography-subtitle2'
 																								id={`kr-contributor-designation-${selectedUser.employeeId}`}
 																							>
 																								<span className='secondary-text-span'>
 																									{selectedUser.secondaryText.substring(0, 25) + '...'}
 																								</span>
-																							</Typography>
+																							</span>
 																						</Tooltip>
 																					) : (
-																						<Typography
-																							variant='subtitle2'
+																						<span
+																							className='MuiTypography-subtitle2'
 																							id={`kr-contributor-designation-${selectedUser.employeeId}`}
 																						>
 																							<span className='secondary-text-span'>{selectedUser.secondaryText}</span>
-																						</Typography>
+																						</span>
 																					)
 																				) : (
 																					''
@@ -638,20 +630,20 @@ export const ContributorList: React.FC<any> = (props) => {
 																						userDetail?.emailId.length > 25 &&
 																						!isGroupTarget ? (
 																							<Tooltip title={userDetail.emailId} arrow>
-																								<Typography variant='subtitle2'>
+																								<span className='MuiTypography-subtitle2'>
 																									{userDetail.emailId.substring(0, 25) + '...'}
-																								</Typography>
+																								</span>
 																							</Tooltip>
 																						) : (
-																							<Typography variant='subtitle2'>{userDetail.emailId}</Typography>
+																							<span className='MuiTypography-subtitle2'>{userDetail.emailId}</span>
 																						)}
-																						<Box className='owner-tag'>
+																						<div className='owner-tag'>
 																							<span className='owner-chip'>{t('mySelfTab')}</span>
-																						</Box>
+																						</div>
 																					</>
 																				) : (
 																					selectedUser?.isExternal && (
-																						<Box
+																						<div
 																							className='teams-chips'
 																							id={`kr-contributor-team-${selectedUser.employeeId}`}
 																						>
@@ -668,12 +660,12 @@ export const ContributorList: React.FC<any> = (props) => {
 																									<ExternalContributorIcon />{' '}
 																								</span>
 																							</Tooltip>
-																						</Box>
+																						</div>
 																					)
 																				)}
 
 																				{/* {selectedUser && selectedUser?.teamName && (
-																					<Box
+																					<div
 																						className='teams-chips'
 																						id={`kr-contributor-team-${selectedUser.employeeId}`}
 																					>
@@ -711,21 +703,21 @@ export const ContributorList: React.FC<any> = (props) => {
 																								label={selectedUser?.teamName}
 																							/>
 																						</Tooltip>
-																					</Box>
+																					</div>
 																				)} */}
-																			</Box>
-																		</Box>
-																	</ListItem>
+																			</div>
+																		</div>
+																	</li>
 																	{isGroupTarget ? null : (
-																		<ListItem
+																		<li
 																			className='user-col2'
 																			ref={index === 0 ? inputRefstartTarget : inputRefstartTargetOther}
 																		>
 																			{/* added assign target input field start here*/}
-																			<Box className='assign-target-metric-field'>
-																				<Box className='kr-metrics-fileds kr-metrics-full-width'>
-																					<Box className='kr-metrics-fileds-inner'>
-																						<Box display='flex'>
+																			<div className='assign-target-metric-field'>
+																				<div className='kr-metrics-fileds kr-metrics-full-width'>
+																					<div className='kr-metrics-fileds-inner'>
+																						<div className='flex'>
 																							<CurrentInputValue
 																								keyAttribute={keyAttribute}
 																								selectedMetricDetail={selectedMetricDetail}
@@ -735,9 +727,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																								isGroupTarget={isGroupTarget}
 																								isLocked={isLocked}
 																							/>
-																							<Box className='matrics-field-seprator' component='span'>
-																								{'/'}
-																							</Box>
+																							<span className='matrics-field-seprator'>{'/'}</span>
 																							<TargetInputValue
 																								keyAttribute={keyAttribute}
 																								selectedMetricDetail={selectedMetricDetail}
@@ -747,18 +737,18 @@ export const ContributorList: React.FC<any> = (props) => {
 																								isGroupTarget={isGroupTarget}
 																								isLocked={isLocked}
 																							/>
-																						</Box>
-																					</Box>
-																				</Box>
-																			</Box>
-																		</ListItem>
+																						</div>
+																					</div>
+																				</div>
+																			</div>
+																		</li>
 																	)}
-																	<ListItem
+																	<li
 																		className='user-col3'
 																		ref={index === 0 ? inputRefcommonDueDate : inputRefcommonDueDateOther}
 																	>
-																		<Box className='set-timeline-area'>
-																			<Box
+																		<div className='set-timeline-area'>
+																			<div
 																				className='calender-date helperText-bottom'
 																				id={`due-date-${selectedUser.employeeId}`}
 																			>
@@ -772,8 +762,8 @@ export const ContributorList: React.FC<any> = (props) => {
 																					isGroupTarget={isGroupTarget}
 																					isLocked={isLocked}
 																				/>
-																			</Box>
-																		</Box>
+																			</div>
+																		</div>
 																		{!isLocked && !isDeleteInProgress && !selectedUser.isKrOwner && (
 																			<OKRButton
 																				className='assign-target-delete'
@@ -784,16 +774,16 @@ export const ContributorList: React.FC<any> = (props) => {
 																				title={t('delete')}
 																			/>
 																		)}
-																	</ListItem>
-																</List>
-															</Box>
-														</Box>
+																	</li>
+																</ul>
+															</div>
+														</div>
 													))}
-											</Box>
-										</Box>
-									</Box>
-								</Box>
-							</Box>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
 						}
 						moreButton={false}
 						handleDrawerClose={(e: any) => {
@@ -813,24 +803,38 @@ export const ContributorList: React.FC<any> = (props) => {
 						showBackButton={true}
 						isSaveButtonDisabled={isLocked || isDeleteInProgress}
 						backButton={
-							!isLocked ? <Button
-								className='btn-link'
-								onClick={() => {
-									handleBack(0);
-									setAnchorElCallouts && setAnchorElCallouts(null);
-									setCallOut && setCallOut(initialCallout);
-								}}
-							>
-								{<KeyboardBackspaceIcon />}
-								{t('backContributor')}
-							</Button> : <></>
+							!isLocked ? (
+								<button
+									className='btn-link'
+									onClick={() => {
+										handleBack(0);
+										setAnchorElCallouts && setAnchorElCallouts(null);
+										setCallOut && setCallOut(initialCallout);
+									}}
+								>
+									{
+										<svg
+											xmlns='http://www.w3.org/2000/svg'
+											width='24'
+											height='24'
+											viewBox='0 0 24 24'
+											fill='currentColor'
+										>
+											<path d='M21 11H6.83l3.58-3.59L9 6l-6 6 6 6 1.41-1.41L6.83 13H21v-2z' />
+										</svg>
+									}
+									{t('backContributor')}
+								</button>
+							) : (
+								<></>
+							)
 						}
 						isAnyDrawerOpened={props.isAnyDrawerOpened}
 						appDrawerInfo={props.appDrawerInfo}
 						drawerClassName={'main-drawer-panel main-drawer-subpanel'}
 						// hideCloseIcon={true}
 					/>
-				</Box>
+				</div>
 			) : (
 				<span></span>
 			)}
@@ -855,98 +859,84 @@ export const ContributorList: React.FC<any> = (props) => {
 };
 
 export const CurrentInputValue = (props: any) => {
+	const isDisabled = props.isLocked || props?.isGroupTarget ? true : props.data.isActive === false ? true : false;
+	const hasError = props.data['invalid'] && props.data['invalid']['startValue'] ? true : false;
+
 	return (
-		<TextField
-			className='current-value helperText-bottom'
-			id='current-value'
-			//label={'Start'}
-			placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
-			value={props.data['startValue'] || ''}
-			fullWidth
-			onChange={(e) => {
-				props.valueChanged('startValue', 'text', e.target.value, props.data);
-			}}
-			inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-			InputProps={{
-				...(props.selectedMetricDetail.selectedMetric.name !== 'Percentage' && {
-					inputComponent: NumberFormatComponent,
-				}),
-				startAdornment: (
-					<InputAdornment position='start'>
-						{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
-							<PercentageIcon />
-						) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
-							<NumbersIcon />
-						) : (
-							props.getCurrencyIcon(
-								props.selectedMetricDetail.selectedCurrencyDetail?.name
-									? props.selectedMetricDetail.selectedCurrencyDetail.name
-									: 'Dollar'
-							)
-						)}
-					</InputAdornment>
-				),
-			}}
-			error={props.data['invalid'] && props.data['invalid']['startValue'] ? true : false}
-			helperText={
-				props.data['invalid'] && props.data['invalid']['startValue'] ? (
-					<>
-						<ErrorIcon /> {props.data['invalid']['startValue']}
-					</>
-				) : (
-					''
-				)
-			}
-			disabled={props.isLocked || props?.isGroupTarget ? true : props.data.isActive === false ? true : false}
-		/>
+		<div className={`current-value helperText-bottom${hasError ? ' Mui-error' : ''}`}>
+			<div className='MuiInputBase-root MuiOutlinedInput-root' style={{ width: '100%' }}>
+				<span className='MuiInputAdornment-root MuiInputAdornment-positionStart'>
+					{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
+						<PercentageIcon />
+					) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
+						<NumbersIcon />
+					) : (
+						props.getCurrencyIcon(
+							props.selectedMetricDetail.selectedCurrencyDetail?.name
+								? props.selectedMetricDetail.selectedCurrencyDetail.name
+								: 'Dollar'
+						)
+					)}
+				</span>
+				<input
+					className='MuiInputBase-input'
+					id='current-value'
+					placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
+					value={props.data['startValue'] || ''}
+					onChange={(e) => {
+						props.valueChanged('startValue', 'text', e.target.value, props.data);
+					}}
+					maxLength={Enums.MAX_LENGTH_CURRENT_TARGET as number}
+					disabled={isDisabled}
+				/>
+			</div>
+			{hasError && (
+				<p className='MuiFormHelperText-root Mui-error'>
+					<ErrorIcon /> {props.data['invalid']['startValue']}
+				</p>
+			)}
+		</div>
 	);
 };
 
 export const TargetInputValue = (props: any) => {
+	const isDisabled = props.isLocked || props?.isGroupTarget ? true : props.data.isActive === false ? true : false;
+	const hasError = props.data['invalid'] && props.data['invalid']['targetValue'] ? true : false;
+
 	return (
-		<TextField
-			className='target-value helperText-bottom'
-			id='target-value'
-			//label={'Target'}
-			placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
-			value={props.data['targetValue'] || ''}
-			fullWidth
-			onChange={(e: any) => {
-				props.valueChanged('targetValue', 'text', e.target.value, props.data);
-			}}
-			inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-			InputProps={{
-				...(props.selectedMetricDetail.selectedMetric.name !== 'Percentage' && {
-					inputComponent: NumberFormatComponent,
-				}),
-				startAdornment: (
-					<InputAdornment position='start'>
-						{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
-							<PercentageIcon />
-						) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
-							<NumbersIcon />
-						) : (
-							props.getCurrencyIcon(
-								props.selectedMetricDetail.selectedCurrencyDetail?.name
-									? props.selectedMetricDetail.selectedCurrencyDetail.name
-									: 'Dollar'
-							)
-						)}
-					</InputAdornment>
-				),
-			}}
-			error={props.data['invalid'] && props.data['invalid']['targetValue'] ? true : false}
-			helperText={
-				props.data['invalid'] && props.data['invalid']['targetValue'] ? (
-					<>
-						<ErrorIcon /> {props.data['invalid']['targetValue']}
-					</>
-				) : (
-					''
-				)
-			}
-			disabled={props.isLocked || props?.isGroupTarget ? true : props.data.isActive === false ? true : false}
-		/>
+		<div className={`target-value helperText-bottom${hasError ? ' Mui-error' : ''}`}>
+			<div className='MuiInputBase-root MuiOutlinedInput-root' style={{ width: '100%' }}>
+				<span className='MuiInputAdornment-root MuiInputAdornment-positionStart'>
+					{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
+						<PercentageIcon />
+					) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
+						<NumbersIcon />
+					) : (
+						props.getCurrencyIcon(
+							props.selectedMetricDetail.selectedCurrencyDetail?.name
+								? props.selectedMetricDetail.selectedCurrencyDetail.name
+								: 'Dollar'
+						)
+					)}
+				</span>
+				<input
+					className='MuiInputBase-input'
+					id='target-value'
+					placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
+					value={props.data['targetValue'] || ''}
+					onChange={(e: any) => {
+						props.valueChanged('targetValue', 'text', e.target.value, props.data);
+					}}
+					maxLength={Enums.MAX_LENGTH_CURRENT_TARGET as number}
+					disabled={isDisabled}
+				/>
+			</div>
+			{hasError && (
+				<p className='MuiFormHelperText-root Mui-error'>
+					<ErrorIcon /> {props.data['invalid']['targetValue']}
+				</p>
+			)}
+		</div>
 	);
 };
 

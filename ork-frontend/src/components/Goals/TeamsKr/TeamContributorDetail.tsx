@@ -1,11 +1,9 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { Box, TextField, ButtonGroup, Button } from '@material-ui/core';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRButton } from '../common/GoalsButton';
 import { Enums } from '../../../config/enums';
 import '../style.scss';
-import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
-import { OKRDrawer } from '../../Common/OKRDrawer';
-import AlertDialog from '../../Common/Dialog';
+import { OKRDrawer } from '../common/GoalsDrawer';
+import AlertDialog from '../common/GoalsDialog';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 
 export const TeamContributorDetail: React.FC<any> = (props) => {
@@ -180,13 +178,13 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 
 	const getBecomeAContributor = () => {
 		return (
-			<Box className='kr-assign-contributor-attr'>
+			<div className='kr-assign-contributor-attr'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					{krContributorDetail?.goalTypeId !== 1 && (
-						<Box className='drawer-input-field kr-assign-type'>
+						<div className='drawer-input-field kr-assign-type'>
 							{/* <FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel> */}
 							{krAssignmentTypes && krAssignmentTypes.length ? (
-								<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
+								<div className='button-group kr-btn-group'>
 									{krAssignmentTypes.map((item: any) =>
 										krContributorDetail?.goalTypeId === 1 && item.assignmentTypeId === 1 ? (
 											<></>
@@ -200,14 +198,14 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 											/>
 										)
 									)}
-								</ButtonGroup>
+								</div>
 							) : (
 								<></>
 							)}
-						</Box>
+						</div>
 					)}
-					<Box className='drawer-input-field kr-no-edit-field helperText-bottom'>
-						<TextField
+					<div className='drawer-input-field kr-no-edit-field helperText-bottom'>
+						<input
 							className='kr-text-field'
 							value={krContributorDetail?.objectiveName || ''}
 							onChange={(event: any) => {
@@ -220,26 +218,11 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 									});
 								setKRAttrDateError(defaultKRDateError);
 							}}
-							multiline
-							error={krAttrDateError.type === 'objectiveName' && krAttrDateError?.error}
-							helperText={
-								krAttrDateError.type === 'objectiveName' &&
-								krAttrDateError?.helperText && (
-									<>
-										<ErrorIcon />
-										{krAttrDateError?.helperText}
-									</>
-								)
-							}
-							rows={2}
-							label={t('objective')}
-							InputProps={{ 'aria-label': 'Objective', disableUnderline: true }}
-							fullWidth
 						/>
-					</Box>
+					</div>
 
-					<Box className='drawer-input-field kr-no-edit-field helperText-bottom'>
-						<TextField
+					<div className='drawer-input-field kr-no-edit-field helperText-bottom'>
+						<input
 							className='kr-text-field'
 							value={krContributorDetail.keyResult}
 							onChange={(event: any) => {
@@ -252,25 +235,10 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 										keyResult: value,
 									});
 							}}
-							multiline
-							error={krAttrDateError.type === 'keyResult' && krAttrDateError?.error}
-							helperText={
-								krAttrDateError.type === 'keyResult' &&
-								krAttrDateError?.helperText && (
-									<>
-										<ErrorIcon />
-										{krAttrDateError?.helperText}
-									</>
-								)
-							}
-							rows={2}
-							label={t('keyResult')}
-							InputProps={{ 'aria-label': 'key result', disableUnderline: true }}
-							fullWidth
 						/>
-					</Box>
-					<Box className='drawer-input-field'>
-						<TextField
+					</div>
+					<div className='drawer-input-field'>
+						<input
 							className='kr-text-field'
 							value={krContributorDetail?.krAssignerMessage}
 							onChange={(event: any) => {
@@ -283,15 +251,10 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 										krAssignerMessage: value,
 									});
 							}}
-							multiline
-							rows={2}
-							label={t('addMessage')}
-							InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
-							fullWidth
 						/>
-					</Box>
+					</div>
 				</form>
-			</Box>
+			</div>
 		);
 	};
 	const handleCloseSubModal = (event: any, type: number) => {
@@ -328,13 +291,13 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('assignTeamsKr')}
 				children={
-					<Box className='drawer-inner-content'>
-						<Box className='drawer-content-subpanel'>
-							<Box className='kr-assign-contributor'>
-								<Box className=''>{getBecomeAContributor()}</Box>
-							</Box>
-						</Box>
-					</Box>
+					<div className='drawer-inner-content'>
+						<div className='drawer-content-subpanel'>
+							<div className='kr-assign-contributor'>
+								<div className=''>{getBecomeAContributor()}</div>
+							</div>
+						</div>
+					</div>
 				}
 				moreButton={false}
 				handleDrawerClose={(e: any) => {
@@ -349,15 +312,19 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 				saveButtonText={'Assign'}
 				showBackButton={true}
 				backButton={
-					<Button
+					<button
 						className='btn-link'
 						onClick={() => {
 							handleBack(1);
 						}}
 					>
-						{<KeyboardBackspaceIcon />}
+						{
+							<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='currentColor'>
+								<path d='M21 11H6.83l3.58-3.59L9 6l-6 6 6 6 1.41-1.41L6.83 13H21v-2z' />
+							</svg>
+						}
 						{t('back')}
-					</Button>
+					</button>
 				}
 				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
 				// hideCloseIcon={true}

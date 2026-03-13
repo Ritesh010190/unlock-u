@@ -1,8 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Checkbox, Chip, Collapse, List, ListItem, Slider, Tooltip, Typography } from '@material-ui/core';
+import {
+	NativeCheckbox as Checkbox,
+	NativeCollapse as Collapse,
+	NativeChip as Chip,
+	NativeTooltip as Tooltip,
+} from '../utils/NativeMui';
 import { SearchField } from '../../Common/SearchField';
 import { CycleDropdownQuickLinks } from '../../Common/CycleDropdownQuickLinks';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRButton } from '../common/GoalsButton';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { NoRecord } from '../../Admin/CommonComponent/NoRecord';
@@ -10,7 +15,7 @@ import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 import { getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../../../config/utils';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
 //import '../../Goals/OkrListing/style-old.scss';
 
 export const ImportList: React.FC<any> = (props) => {
@@ -323,9 +328,9 @@ export const ImportList: React.FC<any> = (props) => {
 		}
 	};
 	return (
-		<Box className='drawer-form-fields'>
-			<Box className='drawer-input-field'>
-				<Box className='src-okr-head'>
+		<div className='drawer-form-fields'>
+			<div className='drawer-input-field'>
+				<div className='src-okr-head'>
 					<SearchField
 						{...props}
 						checkSelection={checkSelection}
@@ -347,37 +352,33 @@ export const ImportList: React.FC<any> = (props) => {
 							currentCycleSelectionData={currentCycleSelectionData}
 						/>
 					)}
-				</Box>
-			</Box>
-			<Box className='drawer-input-field'>
+				</div>
+			</div>
+			<div className='drawer-input-field'>
 				{!listPending ? (
 					filteredList.length > 0 ? (
 						filteredList.map((myCycleData: any) => (
-							<Box className='department-content'>
-								<Box className='department-title'>
-									<Typography variant='h6'>
-										<Typography className='department-name' component={'span'}>
-											{myCycleData.dueCycle}
-										</Typography>
-									</Typography>
-								</Box>
+							<div className='department-content'>
+								<div className='department-title'>
+									<h6>
+										<span className='department-name'>{myCycleData.dueCycle}</span>
+									</h6>
+								</div>
 								{myCycleData.importOkrResponses.map((myOkrData: any) => (
-									<Box
+									<div
 										className={`import-okr-list import-myokr-list ${
 											expandedKrList.indexOf(myOkrData.goalObjectiveId) !== -1 ? 'expanded-okr' : ''
 										}`}
 									>
-										<Box className='okr-status-info'>
+										<div className='okr-status-info'>
 											{myOkrData.isDraft && <Chip className='draft-chip' label={t('draft')} />}
-											<Box className='okr-nature-type-tag'>
-												<Typography variant='subtitle2' className='operational'>
-													{goalNatureData[myOkrData.goalNatureId]}
-												</Typography>
-											</Box>
-										</Box>
-										<Box className='import-obj-row'>
-											<Box className='import-obj-col'>
-												<Box className='import-obj-title'>
+											<div className='okr-nature-type-tag'>
+												<span className='operational'>{goalNatureData[myOkrData.goalNatureId]}</span>
+											</div>
+										</div>
+										<div className='import-obj-row'>
+											<div className='import-obj-col'>
+												<div className='import-obj-title'>
 													<Checkbox
 														checkedIcon={<CheckedIcon />}
 														aria-label='OKR Checkbox'
@@ -397,9 +398,9 @@ export const ImportList: React.FC<any> = (props) => {
 																: false
 														}
 													/>
-													<Typography variant='h4'>{myOkrData.objectiveName}</Typography>
-												</Box>
-												<Box className='import-okr-actions'>
+													<h4>{myOkrData.objectiveName}</h4>
+												</div>
+												<div className='import-okr-actions'>
 													<OKRButton
 														className={`btn-blue-chip ${
 															expandedKrList.indexOf(myOkrData.goalObjectiveId) !== -1 ? 'expand' : 'collapse'
@@ -409,7 +410,7 @@ export const ImportList: React.FC<any> = (props) => {
 														handleClick={(e) => handleExpandKeyResult(e, myOkrData)}
 													/>
 													{myOkrData.teamName && (
-														<Box className='teams-info-chip'>
+														<div className='teams-info-chip'>
 															<Tooltip title={myOkrData.teamName} arrow>
 																<Chip
 																	className='team-avatar-smaller'
@@ -424,12 +425,12 @@ export const ImportList: React.FC<any> = (props) => {
 																	})}
 																/>
 															</Tooltip>
-														</Box>
+														</div>
 													)}
-												</Box>
-											</Box>
-											<Box className='import-obj-progress-col'>
-												<Box className='import-progress '>
+												</div>
+											</div>
+											<div className='import-obj-progress-col'>
+												<div className='import-progress '>
 													<OkrProgressBar
 														{...props}
 														parentOkr={[]}
@@ -445,9 +446,9 @@ export const ImportList: React.FC<any> = (props) => {
 														enqueueSnackbar={() => {}}
 														hideProgressText={true}
 													/>
-												</Box>
-											</Box>
-										</Box>
+												</div>
+											</div>
+										</div>
 
 										<Collapse
 											className='department-kr-collapsible-content'
@@ -456,7 +457,7 @@ export const ImportList: React.FC<any> = (props) => {
 											unmountOnExit
 										>
 											{myOkrData.importKrResponses.map((myKrData: any) => (
-												<Box className='import-kr-list'>
+												<div className='import-kr-list'>
 													<Checkbox
 														checkedIcon={<CheckedIcon />}
 														aria-label='KR Checkbox'
@@ -472,11 +473,11 @@ export const ImportList: React.FC<any> = (props) => {
 																: false
 														}
 													/>
-													<Box className='import-kr-content'>
-														<Box className='import-kr-row'>
-															<Box className='import-kr-col'>
-																<Typography>{myKrData.keyDescription}</Typography>
-																<Box className='import-kr-actions'>
+													<div className='import-kr-content'>
+														<div className='import-kr-row'>
+															<div className='import-kr-col'>
+																<span>{myKrData.keyDescription}</span>
+																<div className='import-kr-actions'>
 																	<OKRButton
 																		title={t('weightHover')}
 																		className='btn-oval-shape'
@@ -486,7 +487,7 @@ export const ImportList: React.FC<any> = (props) => {
 																		disabled={true}
 																	/>
 																	{myKrData.teamName && (
-																		<Box className='teams-info-chip'>
+																		<div className='teams-info-chip'>
 																			<Tooltip title={myKrData.teamName} arrow>
 																				<Chip
 																					className='team-avatar-smaller'
@@ -501,12 +502,12 @@ export const ImportList: React.FC<any> = (props) => {
 																					})}
 																				/>
 																			</Tooltip>
-																		</Box>
+																		</div>
 																	)}
-																</Box>
-															</Box>
-															<Box className='import-kr-progress-col'>
-																<Box className='import-progress import-kr-progress'>
+																</div>
+															</div>
+															<div className='import-kr-progress-col'>
+																<div className='import-progress import-kr-progress'>
 																	<OkrProgressBar
 																		{...props}
 																		parentOkr={myOkrData}
@@ -523,30 +524,30 @@ export const ImportList: React.FC<any> = (props) => {
 																		enqueueSnackbar={() => {}}
 																		hideProgressText={true}
 																	/>
-																</Box>
-															</Box>
-														</Box>
-													</Box>
-												</Box>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
 											))}
 										</Collapse>
-									</Box>
+									</div>
 								))}
-							</Box>
+							</div>
 						))
 					) : (
 						<NoSearchRecord />
 					)
 				) : (
-					<Box className='loading-center'>
-						<Typography>{t('loading')}</Typography>
-					</Box>
+					<div className='loading-center'>
+						<span>{t('loading')}</span>
+					</div>
 				)}
-			</Box>
+			</div>
 			{!listPending && showLoadMore && filteredList.length > 0 && (
-				<Box className='drawer-input-field'>
-					<List className='load-more-ul' disablePadding>
-						<ListItem className='load-more'>
+				<div className='drawer-input-field'>
+					<ul className='load-more-ul'>
+						<li className='load-more'>
 							<OKRButton
 								handleClick={(e) => {
 									callFetchOkr(
@@ -561,9 +562,9 @@ export const ImportList: React.FC<any> = (props) => {
 								className={`load-more-btn`}
 								text={t('loadMore')}
 							/>
-						</ListItem>
-					</List>
-				</Box>
+						</li>
+					</ul>
+				</div>
 			)}
 			{modalPropsAlert.open && (
 				<AlertDialog
@@ -572,6 +573,6 @@ export const ImportList: React.FC<any> = (props) => {
 					modalOpen={modalPropsAlert.open}
 				/>
 			)}
-		</Box>
+		</div>
 	);
 };

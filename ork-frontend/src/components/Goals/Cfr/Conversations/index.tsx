@@ -2,20 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CfrNoRecord } from '../CfrNoRecord';
 import ConversationImg from '../../../../images/no-found-conversation.svg';
-import {
-	Avatar,
-	Box,
-	Chip,
-	List,
-	ListItem,
-	ListItemAvatar,
-	ListItemText,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
-import { OKRButton } from '../../../Common/OKRButton';
+import { NativeChip as Chip, NativeTooltip as Tooltip } from '../../utils/NativeMui';
+import { OKRButton } from '../../common/GoalsButton';
 import { CommentIcon, KebabIcon, LikeFilledIcon, LikeIcon } from '../../../../config/svg/CommonSvg';
-import { PopperMenu } from '../../../Admin/CommonComponent/PopperMenu';
+import { PopperMenu } from '../../common/GoalsPopperMenu';
 import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvgIcon';
 import { ReadMore } from '../ReadMore';
 import { AddText } from '../AddText';
@@ -32,7 +22,7 @@ import {
 	isTrialVersion,
 } from '../../../../config/utils';
 import { EditConversations } from './EditConversations';
-import AlertDialog from '../../../Common/Dialog';
+import AlertDialog from '../../common/GoalsDialog';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import { CreateComment } from '../../../Recognize/RecognizeListing/CreateComment';
 import CkEditor from '../../../Common/CkEditor/CkEditor';
@@ -516,7 +506,7 @@ export const Conversations: React.FC<any> = (props) => {
 	};
 	return (
 		<>
-			<Box className='cfr-tab-inner-head'>
+			<div className='cfr-tab-inner-head'>
 				{/* {!isPastCycle ? ( */}
 				<AddText
 					{...props}
@@ -550,54 +540,54 @@ export const Conversations: React.FC<any> = (props) => {
 					setUnsavedCfrProps={setUnsavedCfrProps}
 				/>
 				{/* // ) : (
-				// 	<Box className='task-help-text'>
-				// 		<Typography className='helper-text'>{t('conversationsNotPermitted')}</Typography>
-				// 	</Box>
+				// 	<div className='task-help-text'>
+				// 		<p className='helper-text'>{t('conversationsNotPermitted')}</p>
+				// 	</div>
 				// )} */}
-				<Box className='count-head'>
-					<Typography variant='body2'>
+				<div className='count-head'>
+					<p className='text-sm'>
 						{conversationCount} {t('commentsLabel')}
-					</Typography>
-				</Box>
-			</Box>
-			<Box className={`tab-panel-inner ${listData && listData.length > 0 ? ' ' : 'no-record-available'}`}>
+					</p>
+				</div>
+			</div>
+			<div className={`tab-panel-inner ${listData && listData.length > 0 ? ' ' : 'no-record-available'}`}>
 				{listPending ? (
-					<Box textAlign='center'>
-						<Typography>{t('loading')}</Typography>
-					</Box>
+					<div className='text-center'>
+						<p>{t('loading')}</p>
+					</div>
 				) : (
 					<>
 						{listData && listData.length > 0 ? (
 							<>
-								<List className='cfr-list comment-list' disablePadding>
+								<ul className='cfr-list comment-list'>
 									{listData.map((item: any, index: any) => (
-										<ListItem
+										<li
 											id={`${'recogConversationPost-' + item.conversationId}`}
 											className={`${savedId === item.conversationId ? 'highlight' : ''}`}
 										>
-											<Box className='conversation-list-content'>
+											<div className='conversation-list-content'>
 												{item.imagePath ? (
-													<Avatar className={'user-avtar'} src={item.imagePath} />
+													<img className='user-avtar rounded-full' src={item.imagePath} alt='' />
 												) : (
-													<Avatar
-														className={'user-avtar'}
+													<span
+														className='user-avtar rounded-full'
 														style={{
 															backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
 															color: getRandomColor(item.colorCode),
 														}}
 													>
 														{getUserName(item)}
-													</Avatar>
+													</span>
 												)}
-												<Box className='comment-section'>
-													<Box className='cfr-list-inner'>
-														<Box className='cfr-list-content'>
-															<Typography className='author-name'>{item.fullName}</Typography>
-															<Box className='timestamp'>
-																<Typography variant='body2'>{getTime(item.createdOn)}</Typography>{' '}
-																{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
-															</Box>
-															<Box className='collapse-content'>
+												<div className='comment-section'>
+													<div className='cfr-list-inner'>
+														<div className='cfr-list-content'>
+															<p className='author-name'>{item.fullName}</p>
+															<div className='timestamp'>
+																<p className='text-sm'>{getTime(item.createdOn)}</p>{' '}
+																{item.isEdited ? <p className='text-sm'>{t('editedLabel')}</p> : <></>}
+															</div>
+															<div className='collapse-content'>
 																{editedConversation.conversationId &&
 																item.conversationId === editedConversation.conversationId &&
 																conversationAction !== 'delete' ? (
@@ -617,7 +607,7 @@ export const Conversations: React.FC<any> = (props) => {
 																) : (
 																	<ReadMore {...props} text={item.description} isHtmlContent={true} />
 																)}
-															</Box>
+															</div>
 															{editedConversation.conversationId &&
 															item.conversationId === editedConversation.conversationId &&
 															conversationAction !== 'delete' ? (
@@ -627,7 +617,7 @@ export const Conversations: React.FC<any> = (props) => {
 															) : (
 																<></>
 															)}
-														</Box>
+														</div>
 														{loggedInUserDetail.employeeId === item.createdBy && (
 															<OKRButton
 																title={t('moreOptions')}
@@ -640,9 +630,9 @@ export const Conversations: React.FC<any> = (props) => {
 																icon={<KebabIcon />}
 															/>
 														)}
-													</Box>
-													<Box className='cfr-reply-action'>
-														<Box className='cfr-reply-btm-left'>
+													</div>
+													<div className='cfr-reply-action'>
+														<div className='cfr-reply-btm-left'>
 															{/* <OKRButton
 																className={`like-border-btn ${item.isLiked ? 'active' : ''}`}
 																text={item.totalLikeCount ? item.totalLikeCount : ' 0'}
@@ -652,11 +642,11 @@ export const Conversations: React.FC<any> = (props) => {
 																icon={item.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
 																title={
 																	item.conversationReactions.length > 0 ? (
-																		<List disablePadding>
+																		<ul>
 																			{item.conversationReactions.map((element: any) => {
-																				return <ListItem>{element.fullName}</ListItem>;
+																				return <li>{element.fullName}</li>;
 																			})}
-																		</List>
+																		</ul>
 																	) : undefined
 																}
 																tooltipClassName={'tooltip-html'}
@@ -673,7 +663,7 @@ export const Conversations: React.FC<any> = (props) => {
 																	tooltipClassName={'tooltip-html'}
 																/>
 															) : (
-																<Box className='like-filled-btn'>
+																<div className='like-filled-btn'>
 																	<OKRButton
 																		className={`like-border-btn ${
 																			likeAnimation === item.conversationId ? 'btn-anim' : ''
@@ -698,7 +688,7 @@ export const Conversations: React.FC<any> = (props) => {
 																		}}
 																		tooltipClassName={'tooltip-html'}
 																	/>
-																</Box>
+																</div>
 															)}
 															<OKRButton
 																className='comment-border-btn'
@@ -721,11 +711,11 @@ export const Conversations: React.FC<any> = (props) => {
 																	}, 500);
 																}}
 															/>
-														</Box>
-														<Box className='cfr-reply-btm-right'>
-															<List disablePadding>
+														</div>
+														<div className='cfr-reply-btm-right'>
+															<ul>
 																{item.totalLikeCount > 0 && (
-																	<ListItem
+																	<li
 																		aria-owns={open ? 'mouse-over-popover' : undefined}
 																		aria-haspopup='true'
 																		onMouseEnter={(e: any) => {
@@ -734,15 +724,12 @@ export const Conversations: React.FC<any> = (props) => {
 																		onMouseLeave={handleLikePopperClose}
 																		className={item.totalLikeCount > 0 ? 'active' : ''}
 																	>
-																		<ListItemText
-																			className={item.totalLikeCount > 0 ? 'like-popup' : ''}
-																			primary={`${item.totalLikeCount} ${
-																				item.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')
-																			}`}
-																		/>
+																		<span className={item.totalLikeCount > 0 ? 'like-popup' : ''}>{`${
+																			item.totalLikeCount
+																		} ${item.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')}`}</span>
 
 																		{openLike && item.conversationId === likedId && (
-																			<Box>
+																			<div>
 																				<PopperMenu
 																					{...props}
 																					children={
@@ -750,48 +737,50 @@ export const Conversations: React.FC<any> = (props) => {
 																							{item?.conversationReactions?.length > 0 &&
 																								item.conversationReactions.map((likeList: any) => {
 																									return (
-																										<ListItem>
-																											<Box className='user-info'>
-																												<Box className='user-img'>
+																										<li>
+																											<div className='user-info'>
+																												<div className='user-img'>
 																													{likeList?.imagePath ? (
-																														<Avatar src={likeList?.imagePath} />
+																														<img
+																															className='rounded-full'
+																															src={likeList?.imagePath}
+																															alt=''
+																														/>
 																													) : (
-																														<Avatar>
+																														<span className='rounded-full'>
 																															{getUserName({
 																																fullName: '',
 																																firstName: likeList?.firstName,
 																																lastName: likeList?.lastName,
 																															})}
-																														</Avatar>
+																														</span>
 																													)}
-																												</Box>
-																												<Box className='user-info-details'>
+																												</div>
+																												<div className='user-info-details'>
 																													{likeList?.fullName?.length > 30 ? (
 																														<Tooltip title={likeList.fullName} arrow>
-																															<Typography variant='subtitle2'>
+																															<h6 className='text-sm font-medium'>
 																																{likeList?.fullName.substring(0, 30)}
 																																...
-																															</Typography>
+																															</h6>
 																														</Tooltip>
 																													) : (
-																														<Typography>{likeList.fullName}</Typography>
+																														<p>{likeList.fullName}</p>
 																													)}
 
 																													{likeList?.emailId?.length > 28 ? (
 																														<Tooltip title={likeList.emailId} arrow>
-																															<Typography variant='subtitle2'>
+																															<h6 className='text-sm font-medium'>
 																																{likeList?.emailId.substring(0, 28)}
 																																...
-																															</Typography>
+																															</h6>
 																														</Tooltip>
 																													) : (
-																														<Typography variant='subtitle2'>
-																															{likeList?.emailId}
-																														</Typography>
+																														<h6 className='text-sm font-medium'>{likeList?.emailId}</h6>
 																													)}
-																												</Box>
-																											</Box>
-																										</ListItem>
+																												</div>
+																											</div>
+																										</li>
 																									);
 																								})}
 																						</>
@@ -802,29 +791,28 @@ export const Conversations: React.FC<any> = (props) => {
 																					popperPlacement={'bottom'}
 																					open={openLike}
 																				/>
-																			</Box>
+																			</div>
 																		)}
-																	</ListItem>
+																	</li>
 																)}
 																{item.totalReplies > 0 && (
-																	<ListItem className={item.totalReplies > 0 ? 'active' : ''}>
-																		<ListItemText
-																			primary={`${item.totalReplies} ${
-																				item.totalReplies > 1 ? t('Replies') : t('reply')
-																			}`}
+																	<li className={item.totalReplies > 0 ? 'active' : ''}>
+																		<span
 																			onClick={() => {
 																				setReplyListId(item, false);
 																			}}
-																		/>
-																	</ListItem>
+																		>{`${item.totalReplies} ${
+																			item.totalReplies > 1 ? t('Replies') : t('reply')
+																		}`}</span>
+																	</li>
 																)}
-															</List>
-														</Box>
-													</Box>
-												</Box>
-											</Box>
-											<Box className='cfr-replies-trail'>
-												<Box className='no-of-replies'>
+															</ul>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div className='cfr-replies-trail'>
+												<div className='no-of-replies'>
 													{item.totalReplies === 1 ? (
 														<>
 															<OKRButton
@@ -833,15 +821,15 @@ export const Conversations: React.FC<any> = (props) => {
 																text={
 																	<>
 																		{item?.replyImagePath ? (
-																			<Avatar src={item?.replyImagePath} />
+																			<img className='rounded-full' src={item?.replyImagePath} alt='' />
 																		) : (
-																			<Avatar>
+																			<span className='rounded-full'>
 																				{getUserName({
 																					fullName: '',
 																					firstName: item?.replyFirstName,
 																					lastName: item?.replyLastName,
 																				})}
-																			</Avatar>
+																			</span>
 																		)}
 																		{item.replyFullName} {t('Replied')}
 																	</>
@@ -865,8 +853,8 @@ export const Conversations: React.FC<any> = (props) => {
 													) : (
 														<></>
 													)}
-												</Box>
-											</Box>
+												</div>
+											</div>
 											{conversationReplyId === item.conversationId ? (
 												<ReplyList
 													setReplyCommentId={setConversationReplyId}
@@ -893,12 +881,12 @@ export const Conversations: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
-										</ListItem>
+										</li>
 									))}
-								</List>
+								</ul>
 								{showLoadMore && (
-									<List className='load-more-ul' disablePadding>
-										<ListItem className='load-more'>
+									<ul className='load-more-ul'>
+										<li className='load-more'>
 											<OKRButton
 												handleClick={(e) => {
 													getConversation(pageIndex + 1 || 1);
@@ -906,8 +894,8 @@ export const Conversations: React.FC<any> = (props) => {
 												className={`load-more-btn`}
 												text={t('loadMore')}
 											/>
-										</ListItem>
-									</List>
+										</li>
+									</ul>
 								)}
 							</>
 						) : (
@@ -928,31 +916,31 @@ export const Conversations: React.FC<any> = (props) => {
 					{...props}
 					children={
 						<>
-							<ListItem
+							<li
 								onClick={() => {
 									editConversation(clickedData);
 								}}
 							>
-								<ListItemAvatar>
+								<div>
 									<EditIcon />
-								</ListItemAvatar>
+								</div>
 
-								<ListItemText primary={t('editLabel')} />
-							</ListItem>
-							<ListItem
+								<span>{t('editLabel')}</span>
+							</li>
+							<li
 								onClick={() => {
 									handleDeleteConversation(clickedData);
 								}}
 							>
-								<ListItemAvatar>
+								<div>
 									<DeleteIcon />
-								</ListItemAvatar>
-								<ListItemText primary={t('delete')} />
-							</ListItem>
+								</div>
+								<span>{t('delete')}</span>
+							</li>
 						</>
 					}
 				></PopperMenu>
-			</Box>
+			</div>
 
 			{modalProps.open && (
 				<AlertDialog message={t('unSavedItemAlert')} handleCloseModal={handleCloseModal} modalOpen={modalProps.open} />

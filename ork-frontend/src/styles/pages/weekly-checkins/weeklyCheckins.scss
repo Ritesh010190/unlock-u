@@ -114,9 +114,6 @@
 			padding: 0px;
 			z-index: 9;
 			border: 1.4px solid transparent;
-			.MuiTouchRipple-root {
-				display: none;
-			}
 			&:hover {
 				background: none;
 			}
@@ -513,9 +510,6 @@
 								}
 							}
 						}
-						.MuiTouchRipple-root {
-							display: none;
-						}
 					}
 				}
 			}
@@ -656,9 +650,6 @@
 							&:hover {
 								background-color: transparent !important;
 							}
-							.MuiTouchRipple-root {
-								display: none;
-							}
 						}
 						.accomplish-task-box {
 							position: relative;
@@ -687,9 +678,6 @@
 							}
 							&:hover {
 								background-color: transparent;
-							}
-							.MuiTouchRipple-root {
-								display: none;
 							}
 						}
 					}
@@ -922,9 +910,6 @@
 		@include align-items(center);
 		@include justify-content(center);
 
-		.MuiTouchRipple-root {
-			display: none;
-		}
 
 		.MuiTab-wrapper {
 			@include flex-direction(row);
@@ -989,9 +974,6 @@
 		width: 36px;
 		max-height: 74px;
 		opacity: 1;
-		.MuiTouchRipple-root {
-			display: none;
-		}
 		&::after {
 			// content: '';
 			// background: url('../../../images/tab-shadow.png') no-repeat right center #f8f9fb;
@@ -1328,9 +1310,6 @@
 						fill: $color-primary1;
 					}
 				}
-				.MuiTouchRipple-root {
-					display: none;
-				}
 				&:hover {
 					background: transparent;
 				}
@@ -1382,9 +1361,6 @@
 			line-height: $line-height5;
 			text-transform: none;
 			margin-left: 0px !important;
-			.MuiTouchRipple-root {
-				display: none;
-			}
 			&:hover {
 				background: none;
 			}

@@ -1,12 +1,9 @@
 import React from 'react';
-import { Box, Typography, Link, Tooltip } from '@material-ui/core';
+import { NativeTooltip as Tooltip } from '../../utils/NativeMui';
 import { useTranslation } from 'react-i18next';
-import { OKRButton } from '../../../Common/OKRButton';
+import { OKRButton } from '../../common/GoalsButton';
 import { BottomArrowIcon, CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
-import ClickAwayListener from '@material-ui/core/ClickAwayListener';
-import List from '@material-ui/core/List/List';
-import ListItem from '@material-ui/core/ListItem/ListItem';
-import ListItemText from '@material-ui/core/ListItemText/ListItemText';
+import { useClickAway } from '../../hooks/useClickAway';
 
 export const SODropdown: React.FC<any> = (props: any) => {
 	const { soDetails, setSoItem, selectedSo } = props;
@@ -23,8 +20,9 @@ export const SODropdown: React.FC<any> = (props: any) => {
 		setSoItem(item);
 		handleClick();
 	};
+	const clickAwayRef = useClickAway<HTMLDivElement>(handleClickAway);
 	return (
-		<Box className={`okr-team-dropdown dropdown-list-item ${open ? 'active' : ''} `}>
+		<div className={`okr-team-dropdown dropdown-list-item ${open ? 'active' : ''} `}>
 			<OKRButton
 				className={'dropdown-button placeholder-button'}
 				icon={<BottomArrowIcon />}
@@ -45,48 +43,42 @@ export const SODropdown: React.FC<any> = (props: any) => {
 				//title={'Full text'}
 			/>
 			{open && (
-				<ClickAwayListener onClickAway={handleClickAway}>
-					<Box className='team-dropdown'>
-						<Box className='team-dropdown-inner'>
-							<List component='div' disablePadding>
-							<ListItem
-											component='div'
-											key={`key-current-`}
-											id={`time-frame-current-`}
-											onClick={(event) => {
-												selectSoItem({});
-											}}
-										>
-											
-												<ListItemText>Select</ListItemText>
-										
-										</ListItem>
-								{soDetails.map((item: any) => {
-									return (
-										<ListItem
-											component='div'
-											key={`key-current-`}
-											id={`time-frame-current-`}
-											className={item.soDetailsId === selectedSo?.soDetailsId ? 'active' : ''}
-											onClick={(event) => {
-												selectSoItem(item);
-											}}
-										>
-											{item?.soName && item?.soName.length > 55 ? (
-												<Tooltip arrow title={item?.soName} aria-label='soName'>
-													<ListItemText>{item?.soName.substring(0, 55)}...</ListItemText>
-												</Tooltip>
-											) : (
-												<ListItemText>{item?.soName}</ListItemText>
-											)}
-										</ListItem>
-									);
-								})}
-							</List>
-						</Box>
-					</Box>
-				</ClickAwayListener>
+				<div className='team-dropdown' ref={clickAwayRef}>
+					<div className='team-dropdown-inner'>
+						<div style={{ padding: 0, listStyle: 'none' }}>
+							<div
+								key={`key-current-`}
+								id={`time-frame-current-`}
+								onClick={(event) => {
+									selectSoItem({});
+								}}
+							>
+								<span>Select</span>
+							</div>
+							{soDetails.map((item: any) => {
+								return (
+									<div
+										key={`key-current-`}
+										id={`time-frame-current-`}
+										className={item.soDetailsId === selectedSo?.soDetailsId ? 'active' : ''}
+										onClick={(event) => {
+											selectSoItem(item);
+										}}
+									>
+										{item?.soName && item?.soName.length > 55 ? (
+											<Tooltip arrow title={item?.soName} aria-label='soName'>
+												<span>{item?.soName.substring(0, 55)}...</span>
+											</Tooltip>
+										) : (
+											<span>{item?.soName}</span>
+										)}
+									</div>
+								);
+							})}
+						</div>
+					</div>
+				</div>
 			)}
-		</Box>
+		</div>
 	);
 };

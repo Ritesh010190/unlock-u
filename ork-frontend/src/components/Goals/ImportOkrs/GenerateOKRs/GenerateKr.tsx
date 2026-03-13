@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Tab, Tabs, Tooltip, Typography } from '@material-ui/core';
+import { NativeTabs as Tabs, NativeTab as Tab, NativeTooltip as Tooltip } from '../../utils/NativeMui';
 import { GenerateOkrHead } from './GenerateOkrHead';
 import { GenerateKrList } from './GenerateKrList';
 import noRecordFound from '../../../../images/ChatLoader.svg';
@@ -178,22 +178,20 @@ export const GenerateKr: React.FC<any> = (props) => {
 			>
 				<Tab label={t('keyResultTab')} value={0} {...a11yProps(0)} />
 			</Tabs>
-			<Box className='drawer-tabs-panel generate-okr-tabpanel'>
-				<Box className='import-okr-tabpanel'>
-					<Box className='generate-okr-title'>
-						<Box className='okr-title-name'>
+			<div className='drawer-tabs-panel generate-okr-tabpanel'>
+				<div className='import-okr-tabpanel'>
+					<div className='generate-okr-title'>
+						<div className='okr-title-name'>
 							<Tooltip title={t('objectiveName')} arrow>
 								<span>
 									<CreateOKRIcon />
 								</span>
 							</Tooltip>
 							<Tooltip title={'Full Text'} arrow>
-								<Typography variant='h5' className='font-weight-normal'>
-									{aiObjective.objectiveName}
-								</Typography>
+								<h5 className='font-weight-normal'>{aiObjective.objectiveName}</h5>
 							</Tooltip>
-						</Box>
-					</Box>
+						</div>
+					</div>
 					<GenerateOkrHead
 						type={'kr'}
 						{...props}
@@ -203,14 +201,12 @@ export const GenerateKr: React.FC<any> = (props) => {
 						generateDisabled={generateDisabled}
 						moreOkrApiPending={moreOkrApiPending}
 					/>
-					<Box className='generate-okr-list generate-kr-list'>
+					<div className='generate-okr-list generate-kr-list'>
 						{!isListApiPending ? (
 							okrListData?.length === 0 ? (
-								<Box className='search-no-record-global'>
-									<Box className='no-record-message'>
-										<Typography variant='h2' component='h2'>
-											{t('aiNoResponse')}
-										</Typography>
+								<div className='search-no-record-global'>
+									<div className='no-record-message'>
+										<h2>{t('aiNoResponse')}</h2>
 										<AnimatedIcon
 											className=''
 											width='230'
@@ -218,8 +214,8 @@ export const GenerateKr: React.FC<any> = (props) => {
 											alt={t('globalSearchNoRecord')}
 											imagePath={noFound}
 										/>
-									</Box>
-								</Box>
+									</div>
+								</div>
 							) : (
 								<GenerateKrList
 									{...props}
@@ -234,7 +230,7 @@ export const GenerateKr: React.FC<any> = (props) => {
 								/>
 							)
 						) : (
-							<Box className='generate-okr-loader'>
+							<div className='generate-okr-loader'>
 								<AnimatedIcon
 									className=''
 									width='300'
@@ -242,11 +238,11 @@ export const GenerateKr: React.FC<any> = (props) => {
 									alt={t('globalSearchNoRecord')}
 									imagePath={noRecordFound}
 								/>
-							</Box>
+							</div>
 						)}
-					</Box>
-				</Box>
-			</Box>
+					</div>
+				</div>
+			</div>
 		</>
 	);
 };

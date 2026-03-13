@@ -2,10 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CfrNoRecord } from '../CfrNoRecord';
 import NotesImg from '../../../../images/no-found-notes.svg';
-import { Box, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
-import { OKRButton } from '../../../Common/OKRButton';
+import { OKRButton } from '../../common/GoalsButton';
 import { KebabIcon } from '../../../../config/svg/CommonSvg';
-import { PopperMenu } from '../../../Admin/CommonComponent/PopperMenu';
+import { PopperMenu } from '../../common/GoalsPopperMenu';
 import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvgIcon';
 import { ReadMore } from '../ReadMore';
 import { AddText } from '../AddText';
@@ -13,7 +12,7 @@ import { useSnackbar } from 'notistack';
 import { Enums } from '../../../../config/enums';
 import { getCurrentUserDetails, getTime, GAevent, isTrialVersion } from '../../../../config/utils';
 import { EditNotes } from './EditNotes';
-import AlertDialog from '../../../Common/Dialog';
+import AlertDialog from '../../common/GoalsDialog';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 
 export const Notes: React.FC<any> = (props) => {
@@ -279,7 +278,7 @@ export const Notes: React.FC<any> = (props) => {
 	};
 	return (
 		<>
-			<Box className='cfr-tab-inner-head'>
+			<div className='cfr-tab-inner-head'>
 				{canEditOrModify() ? (
 					<AddText
 						{...props}
@@ -307,26 +306,26 @@ export const Notes: React.FC<any> = (props) => {
 						setUnsavedCfrProps={setUnsavedCfrProps}
 					/>
 				) : null}
-				<Box className='count-head'>
-					<Typography variant='body2'>
+				<div className='count-head'>
+					<span>
 						{notesCount} {t('notesCountLabel')}
-					</Typography>
-				</Box>
-			</Box>
-			<Box className={`tab-panel-inner ${listData && listData.length > 0 ? ' ' : 'no-record-available'}`}>
+					</span>
+				</div>
+			</div>
+			<div className={`tab-panel-inner ${listData && listData.length > 0 ? ' ' : 'no-record-available'}`}>
 				{listPending ? (
-					<Box textAlign='center'>
-						<Typography>{t('loading')}</Typography>
-					</Box>
+					<div className='text-center'>
+						<span>{t('loading')}</span>
+					</div>
 				) : (
 					<>
 						{' '}
 						{listData && listData.length > 0 ? (
 							<>
-								<List className='cfr-list' disablePadding>
+								<ul className='cfr-list'>
 									{listData.map((item: any, index: any) => (
-										<ListItem className={`${savedId === item.noteId ? 'highlight' : ''}`}>
-											<Box className='cfr-list-inner'>
+										<li className={`${savedId === item.noteId ? 'highlight' : ''}`}>
+											<div className='cfr-list-inner'>
 												{editedNote.noteId && item.noteId === editedNote.noteId && notesAction !== 'delete' ? (
 													<EditNotes
 														{...props}
@@ -340,20 +339,16 @@ export const Notes: React.FC<any> = (props) => {
 													/>
 												) : (
 													<>
-														<Box className='cfr-list-content'>
-															<Box className='collapse-content'>
+														<div className='cfr-list-content'>
+															<div className='collapse-content'>
 																<ReadMore {...props} text={item.description} isHtmlContent={true} />
-															</Box>
+															</div>
 
-															<Box className='timestamp'>
-																<Typography variant='body2'>{getTime(item.createdOn)}</Typography>{' '}
-																{item.isEdited && canEditOrModify() ? (
-																	<Typography variant='body2'>{t('editedLabel')}</Typography>
-																) : (
-																	<></>
-																)}
-															</Box>
-														</Box>
+															<div className='timestamp'>
+																<span>{getTime(item.createdOn)}</span>{' '}
+																{item.isEdited && canEditOrModify() ? <span>{t('editedLabel')}</span> : <></>}
+															</div>
+														</div>
 
 														{canEditOrModify() && (
 															<OKRButton
@@ -367,13 +362,13 @@ export const Notes: React.FC<any> = (props) => {
 														)}
 													</>
 												)}
-											</Box>
-										</ListItem>
+											</div>
+										</li>
 									))}
-								</List>
+								</ul>
 								{showLoadMore && (
-									<List className='load-more-ul' disablePadding>
-										<ListItem className='load-more'>
+									<ul className='load-more-ul'>
+										<li className='load-more'>
 											<OKRButton
 												handleClick={(e) => {
 													getNotes(pageIndex + 1 || 1);
@@ -381,8 +376,8 @@ export const Notes: React.FC<any> = (props) => {
 												className={`load-more-btn`}
 												text={t('loadMore')}
 											/>
-										</ListItem>
-									</List>
+										</li>
+									</ul>
 								)}
 							</>
 						) : (
@@ -404,31 +399,31 @@ export const Notes: React.FC<any> = (props) => {
 					{...props}
 					children={
 						<>
-							<ListItem
+							<li
 								onClick={() => {
 									editNotes(clickedData);
 								}}
 							>
-								<ListItemAvatar>
+								<div>
 									<EditIcon />
-								</ListItemAvatar>
+								</div>
 
-								<ListItemText primary={t('editNotes')} />
-							</ListItem>
-							<ListItem
+								<span>{t('editNotes')}</span>
+							</li>
+							<li
 								onClick={() => {
 									handleDeleteNote(clickedData);
 								}}
 							>
-								<ListItemAvatar>
+								<div>
 									<DeleteIcon />
-								</ListItemAvatar>
-								<ListItemText primary={t('delete')} />
-							</ListItem>
+								</div>
+								<span>{t('delete')}</span>
+							</li>
 						</>
 					}
 				></PopperMenu>
-			</Box>
+			</div>
 
 			{modalProps.open && (
 				<AlertDialog message={t('unSavedItemAlert')} handleCloseModal={handleCloseModal} modalOpen={modalProps.open} />

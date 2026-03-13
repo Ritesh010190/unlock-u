@@ -1,10 +1,9 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box } from '@material-ui/core';
 import { AddEditContributorDetail } from './AddEditContributorDetail';
 import { KrContributorList } from '../KeyResult/KrContributorList';
-import { OKRDrawer } from '../../Common/OKRDrawer';
+import { OKRDrawer } from '../common/GoalsDrawer';
 import _ from 'lodash';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
 import { Enums } from '../../../config/enums';
 
 export const ManageContributorList: React.FC<any> = (props) => {
@@ -151,10 +150,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 				item.targetErrorText = t('startTargetSame');
 				dis = true;
 			}
-			if (
-				(isPositiveFlow && start > target) ||
-				(!isPositiveFlow && start < target)
-			) {
+			if ((isPositiveFlow && start > target) || (!isPositiveFlow && start < target)) {
 				if (isPositiveFlow) {
 					item.targetErrorText = t('startValueCannotBeGreater');
 				} else {
@@ -174,7 +170,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('contributorsLabel')}
 				children={
-					<Box className='okr-drawer-content'>
+					<div className='okr-drawer-content'>
 						<KrContributorList
 							{...props}
 							keyAttribute={keyAttribute}
@@ -201,7 +197,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 							krStartValue={krStartValue}
 							isLocked={isLocked}
 						/>
-					</Box>
+					</div>
 				}
 				moreButton={false}
 				handleDrawerClose={checkContributorsUpdated}

@@ -1,8 +1,7 @@
 import * as React from 'react';
-import { Avatar, Box, InputAdornment, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRButton } from '../common/GoalsButton';
 import { CancelIcon, TickIcon } from '../../../config/svg/Action';
 import { useState, useEffect } from 'react';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
@@ -70,41 +69,28 @@ export const AddText: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Box className={`add-cfr-text ${showEditor ? 'editor-visible' : ''}`}>
+		<div className={`add-cfr-text ${showEditor ? 'editor-visible' : ''}`}>
 			{!showEditor && (
 				<>
 					{showAvatar && (
 						<>
 							{avatarUserDetails.imagePath ? (
-								<Avatar src={avatarUserDetails.imagePath} />
+								<img src={avatarUserDetails.imagePath} className='rounded-full' alt='' />
 							) : (
-								<Avatar
+								<span
+									className='rounded-full'
 									style={{
 										backgroundColor: getRandomBackgroundColor(avatarUserDetails.backGroundColorCode),
 										color: getRandomColor(avatarUserDetails.colorCode),
 									}}
 								>
 									{getUserName(avatarUserDetails)}
-								</Avatar>
+								</span>
 							)}
 						</>
 					)}
-					<TextField
-						id='cfr-add-field'
-						value={editorText}
-						fullWidth
-						placeholder={placeholderText}
-						onChange={(e) => {
-							setEditorText(e.target.value);
-							//setIsTaskEdited(true);
-						}}
-						InputProps={{
-							startAdornment: (
-								<InputAdornment position='start'>
-									<AddIconSvg />
-								</InputAdornment>
-							),
-						}}
+					<div
+						className='cfr-add-field-wrapper'
 						onClick={(e) => {
 							if (isAdded === true && isTaskEdited === true) {
 								e.preventDefault();
@@ -116,12 +102,21 @@ export const AddText: React.FC<any> = (props) => {
 								setShowEditor(true);
 							}
 						}}
-						inputProps={{
-							maxLength: maxLength,
-							endAdornment: <InputAdornment position='start'>Type "/” to link</InputAdornment>,
-						}}
-						onKeyDown={handleEnterClick}
-					/>
+					>
+						<AddIconSvg />
+						<input
+							type='text'
+							id='cfr-add-field'
+							value={editorText}
+							placeholder={placeholderText}
+							onChange={(e) => {
+								setEditorText(e.target.value);
+								//setIsTaskEdited(true);
+							}}
+							maxLength={maxLength}
+							onKeyDown={handleEnterClick}
+						/>
+					</div>
 				</>
 			)}
 
@@ -130,21 +125,22 @@ export const AddText: React.FC<any> = (props) => {
 					{showAvatar && (
 						<>
 							{avatarUserDetails.imagePath ? (
-								<Avatar src={avatarUserDetails.imagePath} />
+								<img src={avatarUserDetails.imagePath} className='rounded-full' alt='' />
 							) : (
-								<Avatar
+								<span
+									className='rounded-full'
 									style={{
 										backgroundColor: getRandomBackgroundColor(avatarUserDetails.backGroundColorCode),
 										color: getRandomColor(avatarUserDetails.colorCode),
 									}}
 								>
 									{getUserName(avatarUserDetails)}
-								</Avatar>
+								</span>
 							)}
 						</>
 					)}
-					<Box className='editior-pane'>
-						<Box className='cfr-control-section' id='rteImage'>
+					<div className='editior-pane'>
+						<div className='cfr-control-section' id='rteImage'>
 							<CkEditor
 								{...props}
 								enableTagging={true}
@@ -170,21 +166,19 @@ export const AddText: React.FC<any> = (props) => {
 								userListingData={userListingData}
 								useStaticData={useStaticData}
 							/>
-						</Box>
-					</Box>
+						</div>
+					</div>
 				</>
 			)}
 
-			<Box className='add-cfr-actions'>
-				<Box className='help-text'>
-					{showHelpText && showEditor && !isEditMode && (
-						<Typography className='notes-help-text'>{t('notesHelpText')}</Typography>
-					)}
-					{errorText !== '' ? <Typography className='error-text'>{errorText}</Typography> : <></>}
-				</Box>
+			<div className='add-cfr-actions'>
+				<div className='help-text'>
+					{showHelpText && showEditor && !isEditMode && <span className='notes-help-text'>{t('notesHelpText')}</span>}
+					{errorText !== '' ? <span className='error-text'>{errorText}</span> : <></>}
+				</div>
 
 				{((showEditor && !editorText) || editorText.trim() !== '') && (
-					<Box className='btn-wrap textfield-action-btn'>
+					<div className='btn-wrap textfield-action-btn'>
 						<OKRButton
 							className='add-cfr-cancel cancel-btn'
 							id={'add-cfr-cancel'}
@@ -216,9 +210,9 @@ export const AddText: React.FC<any> = (props) => {
 								}
 							}}
 						/>
-					</Box>
+					</div>
 				)}
-			</Box>
-		</Box>
+			</div>
+		</div>
 	);
 };

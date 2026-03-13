@@ -1,11 +1,10 @@
-import { Box } from '@material-ui/core';
 import React, { useState } from 'react';
 import { checkPermission } from '../../config/rolePermission';
 import { EditIcon, NotesIcon, TasksIcon } from '../../config/svg/CommonSvg';
 import { SettingsIcon } from '../../config/svg/MyGoalSvg';
 import { removeLocalStorageItem } from '../../services/StorageService';
 import { editOkrs } from '../Admin/AdminConstant';
-import { OKRButton } from '../Common/OKRButton';
+import { OKRButton } from './common/GoalsButton';
 import './style.scss';
 
 export const OkrFieldActions: React.FC<any> = (props) => {
@@ -80,7 +79,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 	return (
 		<>
 			{checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
-				<Box className='okr-field-actions'>
+				<div className='okr-field-actions relative flex items-center transition-all'>
 					{/* {!peopleViewActions && isOnlyEdit === true && !isPastCycle ? (
 						<OKRButton
 							className={`edit-btn ${keyData.edit ? 'edit-active' : ''} `}
@@ -159,7 +158,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 						}
 						handleClick={(e: any) => handleOpen(e, 'notes')}
 					/> */}
-				</Box>
+				</div>
 			) : (
 				<></>
 			)}

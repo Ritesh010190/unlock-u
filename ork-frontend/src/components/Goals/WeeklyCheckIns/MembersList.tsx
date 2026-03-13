@@ -1,4 +1,4 @@
-import { Avatar, Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
+import { NativeTooltip as Tooltip } from '../utils/NativeMui';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -11,47 +11,47 @@ export const MembersList: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 
 	return (
-		<Box className='reportees-members'>
-			<Box className='reportees-members-inner'>
+		<div className='reportees-members'>
+			<div className='reportees-members-inner'>
 				{directReportees.directReports && directReportees.directReports.length > 0 && directReporteesLoaded && (
 					<>
-						<Typography variant='h5'>{t('myTeamLabel')}</Typography>
+						<h5>{t('myTeamLabel')}</h5>
 
-						<List component='ul' disablePadding className='reportees-members-list'>
+						<ul className='reportees-members-list'>
 							{directReportees.directReports.map((item: any) => (
-								<ListItem
+								<li
 									className={item?.isSelected ? 'selected' : ''}
 									key={item.employeeId}
 									id={`member-list-${item.employeeId}`}
 									onClick={() => handleUserClick(item, true)}
 								>
-									<Box className='user-info user-info-ellipsis v-center'>
-										<Box className='user-img'>
+									<div className='user-info user-info-ellipsis v-center'>
+										<div className='user-img'>
 											{item.imagePath && item.imagePath.trim() !== '' ? (
-												<Avatar className='user-avatar' key={`user-avtar`} src={item.imagePath} />
+												<img className='user-avatar rounded-full' key={`user-avtar`} src={item.imagePath} alt='' />
 											) : item.firstName ? (
-												<Avatar className='user-avatar' key={`user-avtar`}>
+												<span className='user-avatar rounded-full' key={`user-avtar`}>
 													{getUserName(item)}
-												</Avatar>
+												</span>
 											) : (
-												<Avatar className='user-avatar' key={`user-avtar`}></Avatar>
+												<span className='user-avatar rounded-full' key={`user-avtar`}></span>
 											)}
-										</Box>
-										<Box className='user-info-details'>
+										</div>
+										<div className='user-info-details'>
 											<Tooltip
 												arrow
 												title={
 													(item?.firstName + item?.lastName).length > 22 ? item?.firstName + ' ' + item?.lastName : ''
 												}
 											>
-												<Typography variant='h4'>{`${item.firstName} ${item.lastName}`} </Typography>
+												<h4>{`${item.firstName} ${item.lastName}`} </h4>
 											</Tooltip>
 											{/* <Tooltip arrow title={item?.designation.length > 30 ? item.designation : ''}>
-												<Typography variant='subtitle2'>{item.designation}</Typography>
+												<span>{item.designation}</span>
 											</Tooltip> */}
-										</Box>
-									</Box>
-									<Box className='member-status'>
+										</div>
+									</div>
+									<div className='member-status'>
 										{item.checkInStatus.map((item: any, index: number) => (
 											<Tooltip
 												key={index}
@@ -59,7 +59,7 @@ export const MembersList: React.FC<any> = (props) => {
 												title={`${item.checkInStatus}`}
 												//classes={{ popper: 'tooltip-layout-margin' }}
 											>
-												<Typography
+												<span
 													className={`week-status ${
 														item.checkInStatusId === Enums.CHECKED_IN_MISSED
 															? 'checked-in-missed'
@@ -71,58 +71,58 @@ export const MembersList: React.FC<any> = (props) => {
 															? 'checked-no-data'
 															: ''
 													}`}
-												></Typography>
+												></span>
 											</Tooltip>
 										))}
-									</Box>
-								</ListItem>
+									</div>
+								</li>
 							))}
-						</List>
+						</ul>
 					</>
 				)}
 				{directReportees?.otherReports && directReportees?.otherReports?.length > 0 && directReporteesLoaded && (
 					<>
-						<Box className='other-member-section'>
-							<Typography variant='h5' className='other-member-head'>
+						<div className='other-member-section'>
+							<h5 className='other-member-head'>
 								<span>{t('Other Member(s)')}</span>
-							</Typography>
-						</Box>
+							</h5>
+						</div>
 
-						<List component='ul' disablePadding className='reportees-members-list'>
+						<ul className='reportees-members-list'>
 							{directReportees?.otherReports?.map((item: any) => (
-								<ListItem
+								<li
 									className={item?.isSelected ? 'selected' : ''}
 									key={item.employeeId}
 									id={`member-list-${item.employeeId}`}
 									onClick={() => handleUserClick(item, true)}
 								>
-									<Box className='user-info user-info-ellipsis v-center'>
-										<Box className='user-img'>
+									<div className='user-info user-info-ellipsis v-center'>
+										<div className='user-img'>
 											{item.imagePath && item.imagePath.trim() !== '' ? (
-												<Avatar className='user-avatar' key={`user-avtar`} src={item.imagePath} />
+												<img className='user-avatar rounded-full' key={`user-avtar`} src={item.imagePath} alt='' />
 											) : item.firstName ? (
-												<Avatar className='user-avatar' key={`user-avtar`}>
+												<span className='user-avatar rounded-full' key={`user-avtar`}>
 													{getUserName(item)}
-												</Avatar>
+												</span>
 											) : (
-												<Avatar className='user-avatar' key={`user-avtar`}></Avatar>
+												<span className='user-avatar rounded-full' key={`user-avtar`}></span>
 											)}
-										</Box>
-										<Box className='user-info-details'>
+										</div>
+										<div className='user-info-details'>
 											<Tooltip
 												arrow
 												title={
 													(item?.firstName + item?.lastName).length > 22 ? item?.firstName + ' ' + item?.lastName : ''
 												}
 											>
-												<Typography variant='h4'>{`${item.firstName} ${item.lastName}`} </Typography>
+												<h4>{`${item.firstName} ${item.lastName}`} </h4>
 											</Tooltip>
 											{/* <Tooltip arrow title={item?.designation.length > 30 ? item.designation : ''}>
-												<Typography variant='subtitle2'>{item.designation}</Typography>
+												<span>{item.designation}</span>
 											</Tooltip> */}
-										</Box>
-									</Box>
-									<Box className='member-status'>
+										</div>
+									</div>
+									<div className='member-status'>
 										{item.checkInStatus.map((item: any, index: number) => (
 											<Tooltip
 												key={index}
@@ -130,7 +130,7 @@ export const MembersList: React.FC<any> = (props) => {
 												title={`${item.checkInStatus}`}
 												//classes={{ popper: 'tooltip-layout-margin' }}
 											>
-												<Typography
+												<span
 													className={`week-status ${
 														item.checkInStatusId === Enums.CHECKED_IN_MISSED
 															? 'checked-in-missed'
@@ -142,20 +142,20 @@ export const MembersList: React.FC<any> = (props) => {
 															? 'checked-no-data'
 															: ''
 													}`}
-												></Typography>
+												></span>
 											</Tooltip>
 										))}
-									</Box>
-								</ListItem>
+									</div>
+								</li>
 							))}
-						</List>
+						</ul>
 					</>
 				)}
 
 				{directReporteesLoaded && !directReportees.directReports.length && !directReportees.otherReports.length && (
-					<Box className='no-record'>
-						<Typography variant='h2'>{t('checkinNoDirectReports')}</Typography>
-						<Typography>{t('checkinNoDirectReportsDes')}</Typography>
+					<div className='no-record'>
+						<h2>{t('checkinNoDirectReports')}</h2>
+						<span>{t('checkinNoDirectReportsDes')}</span>
 						<AnimatedIcon
 							className='no-record-img'
 							width={'300'}
@@ -163,9 +163,9 @@ export const MembersList: React.FC<any> = (props) => {
 							alt={'No Conversation Available'}
 							imagePath={NotesImg}
 						/>
-					</Box>
+					</div>
 				)}
-			</Box>
-		</Box>
+			</div>
+		</div>
 	);
 };

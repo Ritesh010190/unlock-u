@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { Avatar, Box, Slider, TextField, Typography } from '@material-ui/core';
+import { NativeSlider as Slider } from '../utils/NativeMui';
 import moment from 'moment';
 import { DurationCycleDetailProps } from '../dataTypes';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
@@ -17,12 +17,11 @@ import {
 	getMonthDateYear,
 	getUserDetails,
 } from '../../../config/utils';
-import { OKRButton } from '../../Common/OKRButton';
-import AlertDialog from '../../Common/Dialog';
+import { OKRButton } from '../common/GoalsButton';
+import AlertDialog from '../common/GoalsDialog';
 import { CommonMessages } from '../../Common/CommonMessages';
 import { Enums } from '../../../config/enums';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
-import { AvatarGroup, Skeleton } from '@material-ui/lab';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
@@ -521,7 +520,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
 
 					{!Boolean(goalDetail.okr) && (
-						<Box
+						<div
 							className={`${
 								progressPopupOpenKrId && progressPopupOpenKrId === keyData.id ? 'add-shadow' : ''
 							} create-kr`}
@@ -543,39 +542,39 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 									}}
 								/>
 							)}
-							<Box className='create-obj-col'>
-								<Box className='okr-col1'>
-									<Box className='okr-col1-inner'>
-										<TextField
-											className='add-kr'
-											id='create-keyresult-field'
-											value={keyData.keyDescription}
-											onChange={handleKRNameChange}
-											onFocus={handleKRFocus}
-											onBlur={handleKRBlur}
-											multiline
-											error={(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.error) || ''}
-											helperText={
-												(goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.helperText) || ''
-											}
-											maxRows={2}
-											placeholder={placeHolderTxt}
-											InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
-											disabled={
-												(!objectiveDetail?.objectiveName &&
-													objectiveDetail?.objectiveName?.length === 0 &&
-													!objectiveDetail.myGoalsDetails.find((krData: any) => krData.keyDescription !== '')) ||
-												isAutoSaving ||
-												objectiveDetail?.objectiveName?.trim() === ''
-											}
-											inputRef={index === 0 ? inputRefKrType : inputRefKrTypeOther}
-										/>
-										<Box {...({ ref: index === 0 ? inputRefkrSetting : inputRefkrSettingOther } as any)}>
+							<div className='create-obj-col'>
+								<div className='okr-col1'>
+									<div className='okr-col1-inner'>
+										<div className='add-kr'>
+											<textarea
+												id='create-keyresult-field'
+												className='add-kr'
+												value={keyData.keyDescription}
+												onChange={handleKRNameChange}
+												onFocus={handleKRFocus}
+												onBlur={handleKRBlur}
+												rows={2}
+												placeholder={placeHolderTxt}
+												aria-label='Add Key Result'
+												disabled={
+													(!objectiveDetail?.objectiveName &&
+														objectiveDetail?.objectiveName?.length === 0 &&
+														!objectiveDetail.myGoalsDetails.find((krData: any) => krData.keyDescription !== '')) ||
+													isAutoSaving ||
+													objectiveDetail?.objectiveName?.trim() === ''
+												}
+												ref={index === 0 ? inputRefKrType : inputRefKrTypeOther}
+											/>
+											{goalFormError && goalFormError.type === 'keyDescription' && goalFormError?.helperText && (
+												<p className='text-xs text-red-500 mt-1'>{goalFormError.helperText}</p>
+											)}
+										</div>
+										<div {...({ ref: index === 0 ? inputRefkrSetting : inputRefkrSettingOther } as any)}>
 											{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
-												<Typography component='div' className='okr-field-actions'>
-													<Box className='set-timeline-area'>
-														<Box className='timeline-field'>
-															<Box className='calendar-btn'>
+												<div className='okr-field-actions'>
+													<div className='set-timeline-area'>
+														<div className='timeline-field'>
+															<div className='calendar-btn'>
 																<OKRButton
 																	title={t('blankSelection')}
 																	text={
@@ -596,9 +595,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 																		handleDrawerOpen(e);
 																	}}
 																/>
-															</Box>
-														</Box>
-													</Box>
+															</div>
+														</div>
+													</div>
 													<OKRButton
 														className={
 															!checkMandatoryFieldforKR() && finalSubmitted
@@ -642,21 +641,20 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 													/>
 													{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
 													{keyData?.isTyped && isAutoSaving ? (
-														<Box className='spinner'>
-															<Box className='bounce1'></Box>
-															<Box className='bounce2'></Box>
-															<Box className='bounce3'></Box>
-														</Box>
+														<div className='spinner'>
+															<div className='bounce1'></div>
+															<div className='bounce2'></div>
+															<div className='bounce3'></div>
+														</div>
 													) : (
-														keyData?.isTyped &&
-														isAutoSaving === false && <Typography variant='body2'>{t('saved')}</Typography>
+														keyData?.isTyped && isAutoSaving === false && <span className='text-sm'>{t('saved')}</span>
 													)}
-												</Typography>
+												</div>
 											) : getLocalStorageItem('showCallouts') ? (
 												<>
 													{/* This is non clickable button to show callouts */}
 													{index === 0 && (
-														<Typography component='div' className='okr-field-actions'>
+														<div className='okr-field-actions'>
 															<OKRButton
 																className='settings-btn settings-btn-disable'
 																handleClick={(e) => {}}
@@ -664,19 +662,19 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 																text={t('attributesLabel')}
 																id='kr-setting-btn'
 															/>
-														</Typography>
+														</div>
 													)}
 												</>
 											) : (
 												<> </>
 											)}
-										</Box>
-									</Box>
-								</Box>
+										</div>
+									</div>
+								</div>
 								{(objectiveDetail?.objectiveName?.length > 0 && krFocus) ||
 								(Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar) ? (
 									<Fragment>
-										<Box className='okr-col2 contributors'>
+										<div className='okr-col2 contributors'>
 											<OKRListProgressBar
 												{...props}
 												parentOkr={objectiveDetail}
@@ -707,10 +705,10 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 												classNames={'create-progress-bar'}
 												setErrorOpen={setErrorOpen}
 											/>
-										</Box>
-										<Box className='okr-col3'>
-											{/*<Box className='set-timeline-area'>
-												<Box className='calender-date' id={'create-kr-cal-date'}>
+										</div>
+										<div className='okr-col3'>
+											{/*<div className='set-timeline-area'>
+												<div className='calender-date' id={'create-kr-cal-date'}>
 													{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
 														<ReactDateRangePicker
 															type={'CreateKR'}
@@ -772,10 +770,10 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 													) : (
 														<></>
 													)}
-												</Box>
-											</Box>
-										</Box>
-										<Box className='okr-col4'>
+												</div>
+											</div>
+										</div>
+										<div className='okr-col4'>
 											{keyData.metricId ? (
 												<OkrProgressBar
 													parentOkr={objectiveDetail}
@@ -791,29 +789,29 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 													// appDrawerInfo={props.appDrawerInfo}
 												/>
 											) : (
-												<Box className='kr-progress'>
-													<Box className='kr-progress-slider'>
+												<div className='kr-progress'>
+													<div className='kr-progress-slider'>
 														<Slider
 															aria-label={t('MyGoalProgressSlider')}
 															valueLabelDisplay='off'
 															marks={false}
 															disabled
 														/>
-														<Box className='progress-timestamp-info'>
-															<Typography variant='h2'>
+														<div className='progress-timestamp-info'>
+															<h2>
 																0<sup>%</sup>
-															</Typography>
-														</Box>
-													</Box>
-												</Box>
+															</h2>
+														</div>
+													</div>
+												</div>
 											)} */}
-										</Box>
+										</div>
 									</Fragment>
 								) : (
 									<></>
 								)}
-							</Box>
-						</Box>
+							</div>
+						</div>
 					)}
 					{openDrawer && (
 						<KeyResultAttributes

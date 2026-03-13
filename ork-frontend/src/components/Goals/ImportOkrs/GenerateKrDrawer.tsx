@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Box } from '@material-ui/core';
-import { OKRDrawer } from '../../Common/OKRDrawer';
+import { OKRDrawer } from '../common/GoalsDrawer';
 import { GenerateKr } from './GenerateOKRs/GenerateKr';
 
 export const GenerateKrDrawer: React.FC<any> = (props) => {
@@ -18,11 +17,11 @@ export const GenerateKrDrawer: React.FC<any> = (props) => {
 				drawerClassName={`main-drawer-panel main-drawer-no-footer`}
 				headerTitle={<>{t('generateKeyResult')}</>}
 				children={
-					<Box className='drawer-inner-content'>
-						<Box className='drawer-content-panel'>
+					<div className='drawer-inner-content'>
+						<div className='drawer-content-panel'>
 							<GenerateKr {...props} aiObjective={aiObjective} />
-						</Box>
-					</Box>
+						</div>
+					</div>
 				}
 				//isSaveButtonDisabled={Object.keys(okrKrSelectionData).length === 0 || importButtonDisabled}
 				moreButton={false}

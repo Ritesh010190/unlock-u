@@ -1,21 +1,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, Fragment, useCallback, useRef } from 'react';
-import {
-	Avatar,
-	Box,
-	ClickAwayListener,
-	FormLabel,
-	Grow,
-	InputAdornment,
-	MenuItem,
-	MenuList,
-	Paper,
-	Popper,
-	TextField,
-	Typography,
-} from '@material-ui/core';
+import { NativePopper as Popper, NativeGrow as Grow, NativePaper as Paper } from '../utils/NativeMui';
 import moment from 'moment';
-import { OKRDrawer } from '../../Common/OKRDrawer';
+import { OKRDrawer } from '../common/GoalsDrawer';
 import {
 	formatDate,
 	getDateRange,
@@ -28,7 +15,7 @@ import {
 	isTrialVersion,
 } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRButton } from '../common/GoalsButton';
 import '../style.scss';
 import {
 	DollarIcon,
@@ -39,7 +26,7 @@ import {
 	PercentageIcon,
 	NumbersIcon,
 } from '../../../config/svg/MyGoalSvg';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
 import { AddIconSvg, AspirationalIcon, CommittedIcon, EditIcon } from '../../../config/svg/CommonSvg';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
@@ -55,6 +42,7 @@ import { KrConfidence } from '../../Common/KrConfidence';
 import { WeeklyTrendDetails } from '../../Common/WeeklyTrendDetails';
 import { KababIcon } from '../../../config/svg/CommonSvgIcon';
 import { InformationMessage } from '../../Admin/CommonComponent/InformationMessage';
+import { useClickAway } from '../hooks/useClickAway';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -541,6 +529,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		return item.activeButton;
 	};
 
+	const clickAwayHandler = useCallback(() => {
+		handleClose();
+	}, []);
+	const clickAwayRef = useClickAway<HTMLDivElement>(clickAwayHandler);
+
 	const CurrencyList: React.FC<any> = ({ open }) => {
 		const { metricMasters } = okrMasterData;
 		const currencyMetric =
@@ -548,18 +541,25 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		const currencyList = Boolean(currencyMetric) && currencyMetric.metricDataMaster;
 
 		return (
-			<MenuList autoFocusItem={open}>
+			<div role='menu'>
 				{Boolean(currencyList) && currencyList.length ? (
 					currencyList.map((item: any) => (
-						<MenuItem onClick={() => handleCurrencySelection(item)}>
+						<div
+							role='menuitem'
+							tabIndex={0}
+							onClick={() => handleCurrencySelection(item)}
+							onKeyDown={(e) => {
+								if (e.key === 'Enter' || e.key === ' ') handleCurrencySelection(item);
+							}}
+						>
 							{getCurrencyIcon(item.name)}
 							{item.name}
-						</MenuItem>
+						</div>
 					))
 				) : (
 					<></>
 				)}
-			</MenuList>
+			</div>
 		);
 	};
 	const updateKeyAttrDetail = useCallback((key: any, data: any) => {
@@ -886,8 +886,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				isAnyDrawerOpened={props.isAnyDrawerOpened}
 				appDrawerInfo={props.appDrawerInfo}
 			>
-				<Box className='drawer-inner-content'>
-					<Box className='drawer-content-panel'>
+				<div className='drawer-inner-content'>
+					<div className='drawer-content-panel'>
 						<form className='drawer-form-fields' noValidate autoComplete='off'>
 							{keyAttribute.isDefaultGoalKey && (
 								<>
@@ -898,47 +898,44 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									/>
 								</>
 							)}
-							<Box className='drawer-input-field key-result-head'>
+							<div className='drawer-input-field key-result-head'>
 								{krNatureData && krNatureData.name && (
-									<Box id={`kr-nature`} className='okr-nature-type-tag kr-nature-type'>
+									<div id={`kr-nature`} className='okr-nature-type-tag kr-nature-type'>
 										{krNatureData.okrNatureId === 1 ? <AspirationalIcon /> : <CommittedIcon />}
-										<Typography variant='subtitle2'>{krNatureData.name}</Typography>
-									</Box>
+										<h6 className='MuiTypography-subtitle2'>{krNatureData.name}</h6>
+									</div>
 								)}
-							</Box>
-							<Box className='drawer-input-field helperText-bottom'>
-								<TextField
-									label={t('keyResult')}
-									value={keyAttribute?.keyDescription}
-									onChange={(event: any) => {
-										updateKeyAttrDetail('keyDescription', event.target.value);
-									}}
-									fullWidth
-									multiline
-									error={(krAttrDateError.type === 'keyDescription' && krAttrDateError?.error) || ''}
-									helperText={
-										(krAttrDateError.type === 'keyDescription' && krAttrDateError?.helperText && (
-											<>
-												<ErrorIcon />
-												{krAttrDateError?.helperText}
-											</>
-										)) ||
-										''
-									}
-									rows={2}
-									placeholder={t('KeyResultPlaceholderText')}
-									InputProps={{
-										'aria-label': t('keyResult'),
-										disableUnderline: true,
-										disabled: keyAttribute.isDefaultGoalKey || isLocked,
-									}}
-									inputRef={inputRefKrTitle}
-									//onBlur={callOutOwnerType}
-									id='inputKrTitle'
-								/>
-							</Box>
+							</div>
+							<div className='drawer-input-field helperText-bottom'>
+								<div className='MuiFormControl-root MuiTextField-root' style={{ width: '100%' }}>
+									<label className='MuiFormLabel-root MuiInputLabel-root MuiInputLabel-shrink' htmlFor='inputKrTitle'>
+										{t('keyResult')}
+									</label>
+									<div className='MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-formControl MuiInput-formControl'>
+										<textarea
+											id='inputKrTitle'
+											className='MuiInputBase-input MuiInput-input MuiInputBase-inputMultiline MuiInput-inputMultiline'
+											rows={2}
+											aria-label={t('keyResult')}
+											placeholder={t('KeyResultPlaceholderText')}
+											value={keyAttribute?.keyDescription}
+											disabled={keyAttribute.isDefaultGoalKey || isLocked}
+											ref={inputRefKrTitle}
+											onChange={(event: any) => {
+												updateKeyAttrDetail('keyDescription', event.target.value);
+											}}
+										/>
+									</div>
+									{krAttrDateError.type === 'keyDescription' && krAttrDateError?.error && (
+										<p className='MuiFormHelperText-root Mui-error'>
+											<ErrorIcon />
+											{krAttrDateError?.helperText}
+										</p>
+									)}
+								</div>
+							</div>
 							{keyAttribute.weightId && (
-								<Box
+								<div
 									className={`drawer-input-field drawer-date-field helperText-bottom ${
 										keyAttribute.isDefaultGoalKey || isLocked ? 'disabled-weight' : ''
 									}`}
@@ -948,16 +945,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										handleWeightChange={handleWeightChange}
 										viewOnly={goalDetail?.kr?.importedId > 0 || keyAttribute.isDefaultGoalKey || isLocked}
 									/>
-								</Box>
+								</div>
 							)}
-							<Box
+							<div
 								className={`drawer-input-field drawer-date-field helperText-bottom ${
 									keyAttribute.isDefaultGoalKey || isLocked ? 'disabled-virtual' : ''
 								}`}
 							>
-								<FormLabel id='kr-set-timeframe' component='legend'>
+								<label id='kr-set-timeframe' className='MuiFormLabel-root'>
 									{t('setATimeframe')}
-								</FormLabel>
+								</label>
 								<ReactDateRangePicker
 									type={'KRAttribute'}
 									currentCycleEndDate={
@@ -1004,8 +1001,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									showBottomText={true}
 									isDatePickerDisable={keyAttribute.isDefaultGoalKey || isLocked}
 								/>
-							</Box>
-							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+							</div>
+							<div className='drawer-input-field drawer-date-field helperText-bottom'>
 								<KrConfidence
 									{...props}
 									confidenceLabel={true}
@@ -1025,21 +1022,21 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										!props.isFutureCycle
 									}
 								/>
-							</Box>
-							<Box
+							</div>
+							<div
 								className={`drawer-input-field  kr-measure-unit choose-metric-field ${
 									keyAttribute.isDefaultGoalKey || isLocked ? 'disabled-virtual' : ''
 								}`}
 							>
-								<FormLabel id='metric-label' className='label-des' component='legend' ref={porgressMeasureRef}>
+								<label id='metric-label' className='MuiFormLabel-root label-des' ref={porgressMeasureRef}>
 									{t('porgressMeasure')}
-								</FormLabel>
-								<Box className='choose-metric-msg'>
-									<Typography id='metric-helptext' className='short-des-text'>
+								</label>
+								<div className='choose-metric-msg'>
+									<p id='metric-helptext' className='short-des-text MuiTypography-body1'>
 										{t('chooseMetricMessage')}
-									</Typography>
-								</Box>
-								<Box className='display-flex'>
+									</p>
+								</div>
+								<div className='display-flex'>
 									{metricData.map((item: any, index: number) => {
 										const { Component } = item;
 										return (
@@ -1097,214 +1094,301 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										);
 									})}
 									<Popper className='popper-menu-list' open={openMenu} anchorEl={anchorEl} transition placement='right'>
-										{({ TransitionProps }) => (
+										{({ TransitionProps }: any) => (
 											<Grow {...TransitionProps}>
 												<Paper>
-													<ClickAwayListener onClickAway={handleClose}>
+													<div ref={clickAwayRef}>
 														<CurrencyList open={openMenu} />
-													</ClickAwayListener>
+													</div>
 												</Paper>
 											</Grow>
 										)}
 									</Popper>
-									<Box className='helperText-bottom'>
+									<div className='helperText-bottom'>
 										{krAttrDateError.type === 'krUnit' && krAttrDateError?.error && (
 											<span className='error-field'>
 												<ErrorIcon />
 												{krAttrDateError?.helperText}
 											</span>
 										)}
-									</Box>
-								</Box>
+									</div>
+								</div>
 								{/* {selectedMetricDetail?.selectedMetric && selectedMetricDetail?.selectedMetric?.metricId === 5 ? (
-									<Box className='msg'>{t('trackingProgress')}</Box>
+									<div className='msg'>{t('trackingProgress')}</div>
 								) : (
 									<></>
 								)} */}
-							</Box>
+							</div>
 
 							{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
-								<Box className='drawer-input-field'>
-									<Box className='kr-metrics-fileds' {...({ ref: metricsFieldRef } as any)}>
-										<Box className='kr-metrics-fileds-inner'>
-											<TextField
-												// disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
-												// disabled={goalDetail?.okr?.teamId > 0 && !goalDetail?.kr?.isAssigned}
-												value={
-													keyAttribute.startValue
-														? keyAttribute.startValue
-														: isStartValueUpdated
-														? keyAttribute.startValue
-															? keyAttribute.startValue
-															: ''
-														: keyAttribute.startValue || ''
-												}
-												disabled={
-													(keyAttribute?.importedId > Enums.ZERO &&
-														keyAttribute?.goalKeyId &&
-														keyAttribute?.isGroupTarget) ||
-													keyAttribute.isDefaultGoalKey ||
-													isLocked
-														? true
-														: false
-												}
-												className='current-value helperText-bottom'
-												id={'kr-start-date'}
-												label={t('start')}
-												placeholder={selectedCurrency ? '0' : '0'}
-												fullWidth
-												error={(krAttrDateError.type === 'startValue' && krAttrDateError?.error) || ''}
-												helperText={
-													(krAttrDateError.type === 'startValue' && krAttrDateError?.helperText && (
-														<>
-															<ErrorIcon />
-															{krAttrDateError?.helperText}
-														</>
-													)) ||
-													''
-												}
-												onChange={(event: any) => {
-													if (
-														!keyAttribute?.isMetricChanged &&
-														goalDetail?.actionType === 'editKR' &&
-														goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
-														!changeMetricModalProps.metricPopupDisplayed &&
-														keyAttribute?.contributors.length > 0
-													) {
-														if (!changeMetricModalProps.open) {
-															setChangeMetricModalProps({
-																open: true,
-																event: event,
-																value: event.target.value,
-																keyName: 'startValue',
-																message: keyAttribute?.isGroupTarget
-																	? t('changeTargetValueGroupTarget')
-																	: t('changeTargetValue'),
-															});
-														}
-													} else {
-														handelCurrentValueChange(event);
-													}
-												}}
-												InputLabelProps={{
-													shrink: true,
-												}}
-												inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-												InputProps={{
-													...(selectedMetricDetail &&
-														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
-															inputComponent: NumberFormatComponent,
-														}),
-													startAdornment: (
-														<InputAdornment position='start'>
-															{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
-																<PercentageIcon />
-															) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
-																<NumbersIcon />
-															) : (
-																getCurrencyIcon(
-																	selectedMetricDetail?.selectedCurrencyDetail?.name
-																		? selectedMetricDetail?.selectedCurrencyDetail.name
-																		: 'Dollar'
-																)
-															)}
-														</InputAdornment>
-													),
-												}}
-											/>
-											<Box className='matrics-field-seprator' component='span'>
-												{'/'}
-											</Box>
-											<TextField
-												// disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
-												// disabled={goalDetail?.actionType === 'editKR' && goalDetail?.kr?.isAssigned}
-												value={
-													keyAttribute.targetValue
-														? keyAttribute.targetValue
-														: isTargetValueUpdated
-														? keyAttribute.targetValue || keyAttribute.targetValue === 0
-															? keyAttribute.targetValue
-															: ''
-														: keyAttribute.targetValue || ''
-												}
-												disabled={
-													(keyAttribute?.importedId > Enums.ZERO &&
-														keyAttribute?.goalKeyId &&
-														keyAttribute?.isGroupTarget) ||
-													keyAttribute.isDefaultGoalKey ||
-													isLocked
-														? true
-														: false
-												}
-												className='target-value helperText-bottom'
-												id={'kr-target-date'}
-												label={t('target')}
-												placeholder={selectedCurrency ? '0' : '0'}
-												fullWidth
-												error={(krAttrDateError.type === 'targetValue' && krAttrDateError?.error) || ''}
-												helperText={
-													(krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText && (
-														<>
-															<ErrorIcon />
-															{krAttrDateError?.helperText}
-														</>
-													)) ||
-													''
-												}
-												// onChange={handelTargetValueChange}
-												onChange={(event: any) => {
-													if (
-														!keyAttribute?.isMetricChanged &&
-														goalDetail?.actionType === 'editKR' &&
-														goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
-														!changeMetricModalProps.metricPopupDisplayed &&
-														keyAttribute?.contributors.length > 0
-													) {
-														if (!changeMetricModalProps.open) {
-															setChangeMetricModalProps({
-																open: true,
-																event: event,
-																message: keyAttribute?.isGroupTarget
-																	? t('changeTargetValueGroupTarget')
-																	: t('changeTargetValue'),
-																value: event.target.value,
-																keyName: 'targetValue',
-															});
-														}
-													} else {
-														handelTargetValueChange(event);
-													}
-												}}
-												InputLabelProps={{
-													shrink: true,
-												}}
-												inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-												name={selectedMetricDetail?.selectedMetric?.name !== 'Percentage' ? 'currency' : ''}
-												InputProps={{
-													...(selectedMetricDetail &&
-														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
-															inputComponent: NumberFormatComponent,
-														}),
-													startAdornment: (
-														<InputAdornment position='start'>
-															{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
-																<PercentageIcon />
-															) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
-																<NumbersIcon />
-															) : (
-																getCurrencyIcon(
-																	selectedMetricDetail?.selectedCurrencyDetail?.name
-																		? selectedMetricDetail?.selectedCurrencyDetail.name
-																		: 'Dollar'
-																)
-															)}
-														</InputAdornment>
-													),
-												}}
-											/>
-										</Box>
-									</Box>
-								</Box>
+								<div className='drawer-input-field'>
+									<div className='kr-metrics-fileds' ref={metricsFieldRef}>
+										<div className='kr-metrics-fileds-inner'>
+											<div
+												className='MuiFormControl-root MuiTextField-root current-value helperText-bottom'
+												style={{ width: '100%' }}
+											>
+												<label
+													className='MuiFormLabel-root MuiInputLabel-root MuiInputLabel-shrink'
+													htmlFor='kr-start-date'
+												>
+													{t('start')}
+												</label>
+												<div className='MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-formControl MuiInput-formControl'>
+													<span className='MuiInputAdornment-root MuiInputAdornment-positionStart'>
+														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
+															<PercentageIcon />
+														) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
+															<NumbersIcon />
+														) : (
+															getCurrencyIcon(
+																selectedMetricDetail?.selectedCurrencyDetail?.name
+																	? selectedMetricDetail?.selectedCurrencyDetail.name
+																	: 'Dollar'
+															)
+														)}
+													</span>
+													{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name !== 'Percentage' ? (
+														<NumberFormatComponent
+															id='kr-start-date'
+															className='MuiInputBase-input MuiInput-input'
+															value={
+																keyAttribute.startValue
+																	? keyAttribute.startValue
+																	: isStartValueUpdated
+																	? keyAttribute.startValue
+																		? keyAttribute.startValue
+																		: ''
+																	: keyAttribute.startValue || ''
+															}
+															disabled={
+																(keyAttribute?.importedId > Enums.ZERO &&
+																	keyAttribute?.goalKeyId &&
+																	keyAttribute?.isGroupTarget) ||
+																keyAttribute.isDefaultGoalKey ||
+																isLocked
+																	? true
+																	: false
+															}
+															placeholder={selectedCurrency ? '0' : '0'}
+															maxLength={Enums.MAX_LENGTH_CURRENT_TARGET as number}
+															onChange={(event: any) => {
+																if (
+																	!keyAttribute?.isMetricChanged &&
+																	goalDetail?.actionType === 'editKR' &&
+																	goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
+																	!changeMetricModalProps.metricPopupDisplayed &&
+																	keyAttribute?.contributors.length > 0
+																) {
+																	if (!changeMetricModalProps.open) {
+																		setChangeMetricModalProps({
+																			open: true,
+																			event: event,
+																			value: event.target.value,
+																			keyName: 'startValue',
+																			message: keyAttribute?.isGroupTarget
+																				? t('changeTargetValueGroupTarget')
+																				: t('changeTargetValue'),
+																		});
+																	}
+																} else {
+																	handelCurrentValueChange(event);
+																}
+															}}
+														/>
+													) : (
+														<input
+															id='kr-start-date'
+															className='MuiInputBase-input MuiInput-input'
+															type='text'
+															value={
+																keyAttribute.startValue
+																	? keyAttribute.startValue
+																	: isStartValueUpdated
+																	? keyAttribute.startValue
+																		? keyAttribute.startValue
+																		: ''
+																	: keyAttribute.startValue || ''
+															}
+															disabled={
+																(keyAttribute?.importedId > Enums.ZERO &&
+																	keyAttribute?.goalKeyId &&
+																	keyAttribute?.isGroupTarget) ||
+																keyAttribute.isDefaultGoalKey ||
+																isLocked
+																	? true
+																	: false
+															}
+															placeholder={selectedCurrency ? '0' : '0'}
+															maxLength={Enums.MAX_LENGTH_CURRENT_TARGET as number}
+															onChange={(event: any) => {
+																if (
+																	!keyAttribute?.isMetricChanged &&
+																	goalDetail?.actionType === 'editKR' &&
+																	goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
+																	!changeMetricModalProps.metricPopupDisplayed &&
+																	keyAttribute?.contributors.length > 0
+																) {
+																	if (!changeMetricModalProps.open) {
+																		setChangeMetricModalProps({
+																			open: true,
+																			event: event,
+																			value: event.target.value,
+																			keyName: 'startValue',
+																			message: keyAttribute?.isGroupTarget
+																				? t('changeTargetValueGroupTarget')
+																				: t('changeTargetValue'),
+																		});
+																	}
+																} else {
+																	handelCurrentValueChange(event);
+																}
+															}}
+														/>
+													)}
+												</div>
+												{krAttrDateError.type === 'startValue' && krAttrDateError?.error && (
+													<p className='MuiFormHelperText-root Mui-error'>
+														<ErrorIcon />
+														{krAttrDateError?.helperText}
+													</p>
+												)}
+											</div>
+											<span className='matrics-field-seprator'>{'/'}</span>
+											<div
+												className='MuiFormControl-root MuiTextField-root target-value helperText-bottom'
+												style={{ width: '100%' }}
+											>
+												<label
+													className='MuiFormLabel-root MuiInputLabel-root MuiInputLabel-shrink'
+													htmlFor='kr-target-date'
+												>
+													{t('target')}
+												</label>
+												<div className='MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-formControl MuiInput-formControl'>
+													<span className='MuiInputAdornment-root MuiInputAdornment-positionStart'>
+														{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
+															<PercentageIcon />
+														) : selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Numbers' ? (
+															<NumbersIcon />
+														) : (
+															getCurrencyIcon(
+																selectedMetricDetail?.selectedCurrencyDetail?.name
+																	? selectedMetricDetail?.selectedCurrencyDetail.name
+																	: 'Dollar'
+															)
+														)}
+													</span>
+													{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name !== 'Percentage' ? (
+														<NumberFormatComponent
+															id='kr-target-date'
+															className='MuiInputBase-input MuiInput-input'
+															name='currency'
+															value={
+																keyAttribute.targetValue
+																	? keyAttribute.targetValue
+																	: isTargetValueUpdated
+																	? keyAttribute.targetValue || keyAttribute.targetValue === 0
+																		? keyAttribute.targetValue
+																		: ''
+																	: keyAttribute.targetValue || ''
+															}
+															disabled={
+																(keyAttribute?.importedId > Enums.ZERO &&
+																	keyAttribute?.goalKeyId &&
+																	keyAttribute?.isGroupTarget) ||
+																keyAttribute.isDefaultGoalKey ||
+																isLocked
+																	? true
+																	: false
+															}
+															placeholder={selectedCurrency ? '0' : '0'}
+															maxLength={Enums.MAX_LENGTH_CURRENT_TARGET as number}
+															onChange={(event: any) => {
+																if (
+																	!keyAttribute?.isMetricChanged &&
+																	goalDetail?.actionType === 'editKR' &&
+																	goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
+																	!changeMetricModalProps.metricPopupDisplayed &&
+																	keyAttribute?.contributors.length > 0
+																) {
+																	if (!changeMetricModalProps.open) {
+																		setChangeMetricModalProps({
+																			open: true,
+																			event: event,
+																			message: keyAttribute?.isGroupTarget
+																				? t('changeTargetValueGroupTarget')
+																				: t('changeTargetValue'),
+																			value: event.target.value,
+																			keyName: 'targetValue',
+																		});
+																	}
+																} else {
+																	handelTargetValueChange(event);
+																}
+															}}
+														/>
+													) : (
+														<input
+															id='kr-target-date'
+															className='MuiInputBase-input MuiInput-input'
+															type='text'
+															value={
+																keyAttribute.targetValue
+																	? keyAttribute.targetValue
+																	: isTargetValueUpdated
+																	? keyAttribute.targetValue || keyAttribute.targetValue === 0
+																		? keyAttribute.targetValue
+																		: ''
+																	: keyAttribute.targetValue || ''
+															}
+															disabled={
+																(keyAttribute?.importedId > Enums.ZERO &&
+																	keyAttribute?.goalKeyId &&
+																	keyAttribute?.isGroupTarget) ||
+																keyAttribute.isDefaultGoalKey ||
+																isLocked
+																	? true
+																	: false
+															}
+															placeholder={selectedCurrency ? '0' : '0'}
+															maxLength={Enums.MAX_LENGTH_CURRENT_TARGET as number}
+															onChange={(event: any) => {
+																if (
+																	!keyAttribute?.isMetricChanged &&
+																	goalDetail?.actionType === 'editKR' &&
+																	goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
+																	!changeMetricModalProps.metricPopupDisplayed &&
+																	keyAttribute?.contributors.length > 0
+																) {
+																	if (!changeMetricModalProps.open) {
+																		setChangeMetricModalProps({
+																			open: true,
+																			event: event,
+																			message: keyAttribute?.isGroupTarget
+																				? t('changeTargetValueGroupTarget')
+																				: t('changeTargetValue'),
+																			value: event.target.value,
+																			keyName: 'targetValue',
+																		});
+																	}
+																} else {
+																	handelTargetValueChange(event);
+																}
+															}}
+														/>
+													)}
+												</div>
+												{krAttrDateError.type === 'targetValue' && krAttrDateError?.error && (
+													<p className='MuiFormHelperText-root Mui-error'>
+														<ErrorIcon />
+														{krAttrDateError?.helperText}
+													</p>
+												)}
+											</div>
+										</div>
+									</div>
+								</div>
 							) : Boolean(isBoolean) ? (
 								<></>
 							) : (
@@ -1317,14 +1401,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<>
 									{(goalDetail?.okr?.goalTypeId === 0 && goalDetail.actionType === 'editKR') ||
 									(objectiveDetail.goalTypeId === 0 && goalDetail.actionType !== 'editKR') ? (
-										<Box
+										<div
 											className={`drawer-input-field ${
 												keyAttribute.isDefaultGoalKey || isLocked ? 'disabled-virtual' : ''
 											}`}
 										>
-											<Box className='kr-assign-contributor assignee-data'>
-												<Box className='assign-contributor-label'>
-													<Box display='flex' alignItems='center'>
+											<div className='kr-assign-contributor assignee-data'>
+												<div className='assign-contributor-label'>
+													<div className='flex items-center'>
 														<Fragment>
 															<OKRButton
 																className={`add-btn2 no-pointer grey-out-section`}
@@ -1333,10 +1417,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 																disabled={keyAttribute.isDefaultGoalKey || isLocked}
 																id={'add-contributor-btn'}
 															/>
-															<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>
+															<label className='MuiFormLabel-root'>{t('contributorsLabel')}</label>
 														</Fragment>
-													</Box>
-													<Box>
+													</div>
+													<div>
 														<OKRButton
 															className={`btn-link-type1 disabled no-pointer`}
 															disabled={true}
@@ -1344,21 +1428,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 															text={t('manageContributor')}
 															id={'mng-contributor-btn'}
 														/>
-													</Box>
-												</Box>
-												<Typography className='short-des-text'>{t('noGoalTypeContributor')}</Typography>
-											</Box>
-										</Box>
+													</div>
+												</div>
+												<p className='short-des-text MuiTypography-body1'>{t('noGoalTypeContributor')}</p>
+											</div>
+										</div>
 									) : objectiveDetail.owner !== loggedInUserDetail.employeeId &&
 									  goalDetail?.actionType !== 'addNewKr' &&
 									  goalDetail?.kr?.isContributorOnly !== true ? (
 										''
 									) : (
-										<Box
-											className='drawer-input-field'
-											{...({ ref: inputRefAssign } as any)}
-											id='inputRefAssignContributor'
-										>
+										<div className='drawer-input-field' ref={inputRefAssign} id='inputRefAssignContributor'>
 											{selectedMetricDetail?.selectedMetric && selectedMetricDetail?.selectedMetric?.metricId ? (
 												<AssignContributors
 													underAssign={props.underAssign}
@@ -1420,9 +1500,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													isLocked={isLocked}
 												/>
 											) : (
-												<Box className='kr-assign-contributor assignee-data'>
-													<Box className='assign-contributor-label'>
-														<Box display='flex' alignItems='center'>
+												<div className='kr-assign-contributor assignee-data'>
+													<div className='assign-contributor-label'>
+														<div className='flex items-center'>
 															<Fragment>
 																<OKRButton
 																	className={`add-btn2 no-pointer  grey-out-section`}
@@ -1431,10 +1511,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 																	disabled={false}
 																	id={'add-contributor-btn'}
 																/>
-																<FormLabel component='legend'>{t('contributorsLabel')}</FormLabel>
+																<label className='MuiFormLabel-root'>{t('contributorsLabel')}</label>
 															</Fragment>
-														</Box>
-														<Box>
+														</div>
+														<div>
 															<OKRButton
 																className={`btn-link-type1 disabled no-pointer`}
 																disabled={isLocked}
@@ -1442,18 +1522,18 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 																text={t('manageContributor')}
 																id={'mng-contributor-btn'}
 															/>
-														</Box>
-													</Box>
-													<Typography className='short-des-text'>{t('noMetricContributor')}</Typography>
-												</Box>
+														</div>
+													</div>
+													<p className='short-des-text MuiTypography-body1'>{t('noMetricContributor')}</p>
+												</div>
 											)}
-										</Box>
+										</div>
 									)}
 								</>
 							)}
 						</form>
-					</Box>
-				</Box>
+					</div>
+				</div>
 			</OKRDrawer>
 			{modalProps.open && (
 				<AlertDialog

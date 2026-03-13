@@ -1,4 +1,3 @@
-import { Box, Typography } from '@material-ui/core';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { CfrTabPanel, CfrTabs } from './CfrTabs';
@@ -8,7 +7,7 @@ import { Notes } from './Notes';
 import { Tasks } from './Tasks';
 import { useSnackbar } from 'notistack';
 import LinearLoader from '../../Common/Loader';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
 import { useEffect } from 'react';
 import { removeLocalStorageItem } from '../../../services/StorageService';
 import { OkrIcon } from '../../../config/svg/CommonSvg';
@@ -142,12 +141,12 @@ export const Cfr: React.FC<any> = (props) => {
 	};
 	return (
 		<>
-			<Box className='drawer-inner-content '>
+			<div className='drawer-inner-content '>
 				{loader && <LinearLoader />}
-				<Box className='drawer-content-panel'>
-					<Box className='cfr-head'>
-						<Box className='okr-name'>
-							<Typography variant='h2'>
+				<div className='drawer-content-panel'>
+					<div className='cfr-head'>
+						<div className='okr-name'>
+							<h2>
 								{type === 2
 									? t('keyResult')
 									: type === 4
@@ -155,8 +154,8 @@ export const Cfr: React.FC<any> = (props) => {
 									: type === 5
 									? t('kpiLabel')
 									: t('objectiveName')}
-							</Typography>
-							<Typography className='title-name'>
+							</h2>
+							<span className='title-name'>
 								{type === 2 ? (
 									<>
 										<KeyResultIcon /> {kr?.keyDescription}
@@ -174,8 +173,8 @@ export const Cfr: React.FC<any> = (props) => {
 										<ObjectiveIcon /> {okr?.objectiveName}
 									</>
 								)}
-							</Typography>
-						</Box>
+							</span>
+						</div>
 						<CfrTabs
 							taskCount={taskCount}
 							notesCount={notesCount}
@@ -186,8 +185,8 @@ export const Cfr: React.FC<any> = (props) => {
 							okr={okr}
 							kr={kr}
 						/>
-					</Box>
-					<Box className='tabs-panel-content'>
+					</div>
+					<div className='tabs-panel-content'>
 						<CfrTabPanel value={tabSelected} index={0} className='conversation-tab'>
 							<Conversations
 								{...props}
@@ -208,7 +207,7 @@ export const Cfr: React.FC<any> = (props) => {
 							/>
 						</CfrTabPanel>
 						<CfrTabPanel value={tabSelected} index={1}>
-							<Box className='tab-panel-inner'>Feedback</Box>
+							<div className='tab-panel-inner'>Feedback</div>
 						</CfrTabPanel>
 						<CfrTabPanel value={tabSelected} index={2}>
 							<Tasks
@@ -238,9 +237,9 @@ export const Cfr: React.FC<any> = (props) => {
 								setUnsavedCfrProps={setUnsavedCfrProps}
 							/>
 						</CfrTabPanel>
-					</Box>
-				</Box>
-			</Box>
+					</div>
+				</div>
+			</div>
 			{unsavedCfrProps.open && (
 				<AlertDialog
 					message={t('unSavedItemAlert')}

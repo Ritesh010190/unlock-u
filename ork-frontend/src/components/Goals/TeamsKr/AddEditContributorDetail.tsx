@@ -1,12 +1,10 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { Box, Button } from '@material-ui/core';
 import '../style.scss';
-import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
-import { OKRDrawer } from '../../Common/OKRDrawer';
+import { OKRDrawer } from '../common/GoalsDrawer';
 import { AddContributorDetail } from '../KeyResult/AddContributorDetail';
 import moment from 'moment';
 import { Enums } from '../../../config/enums';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
 
 export const AddEditContributorDetail: React.FC<any> = (props) => {
 	const {
@@ -133,8 +131,8 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('assignTeamsKr')}
 				children={
-					<Box className='drawer-inner-content'>
-						<Box className='drawer-content-subpanel'>
+					<div className='drawer-inner-content'>
+						<div className='drawer-content-subpanel'>
 							<AddContributorDetail
 								{...props}
 								t={props.t}
@@ -158,8 +156,8 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 								calloutsData={calloutsData}
 								hideKrConfidence={hideKrConfidence}
 							/>
-						</Box>
-					</Box>
+						</div>
+					</div>
 				}
 				moreButton={false}
 				handleDrawerClose={(e: any) => {
@@ -195,15 +193,19 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 				saveButtonText={'Assign'}
 				showBackButton={!hideBackButton}
 				backButton={
-					<Button
+					<button
 						className='btn-link'
 						onClick={() => {
 							handleBack(0);
 						}}
 					>
-						{<KeyboardBackspaceIcon />}
+						{
+							<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='currentColor'>
+								<path d='M21 11H6.83l3.58-3.59L9 6l-6 6 6 6 1.41-1.41L6.83 13H21v-2z' />
+							</svg>
+						}
 						{t('back')}
-					</Button>
+					</button>
 				}
 				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
 				// hideCloseIcon={true}

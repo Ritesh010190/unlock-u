@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Typography } from '@material-ui/core';
 import { GenerateOkrHead } from './GenerateOkrHead';
 import { GenerateOkrList } from './GenerateOkrList';
 import noRecordFound from '../../../../images/ChatLoader.svg';
@@ -208,21 +207,19 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 				!okrListData || okrListData?.length === 0 ? (
 					<></>
 				) : (
-					<Box className='generate-okr-note'>
-						<Typography variant='h6'>{t('generateOkrNote')}</Typography>
-					</Box>
+					<div className='generate-okr-note'>
+						<h6>{t('generateOkrNote')}</h6>
+					</div>
 				)
 			) : (
 				<></>
 			)}
-			<Box className='generate-okr-list'>
+			<div className='generate-okr-list'>
 				{!isListApiPending ? (
 					!okrListData || okrListData?.length === 0 ? (
-						<Box className='search-no-record-global'>
-							<Box className='no-record-message'>
-								<Typography variant='h5' component='h5'>
-									{t('aiNoResponse')}
-								</Typography>
+						<div className='search-no-record-global'>
+							<div className='no-record-message'>
+								<h5>{t('aiNoResponse')}</h5>
 
 								<AnimatedIcon
 									className=''
@@ -231,8 +228,8 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 									alt={t('globalSearchNoRecord')}
 									imagePath={noFound}
 								/>
-							</Box>
-						</Box>
+							</div>
+						</div>
 					) : (
 						<GenerateOkrList
 							{...props}
@@ -250,9 +247,9 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 						/>
 					)
 				) : isBlankScreen ? (
-					<Box className='generate-okr-message'>
-						<Box className='no-record-message'>
-							<Typography variant='h4'>{t('generateOkrMessage')}</Typography>
+					<div className='generate-okr-message'>
+						<div className='no-record-message'>
+							<h4>{t('generateOkrMessage')}</h4>
 							<AnimatedIcon
 								className='no-record-img'
 								width='300'
@@ -260,10 +257,10 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 								alt={t('generateOkrMessage')}
 								imagePath={noGenerateOkr}
 							/>
-						</Box>
-					</Box>
+						</div>
+					</div>
 				) : (
-					<Box className='generate-okr-loader'>
+					<div className='generate-okr-loader'>
 						<AnimatedIcon
 							className=''
 							width='300'
@@ -271,9 +268,9 @@ export const GenerateOKRs: React.FC<any> = (props) => {
 							alt={t('globalSearchNoRecord')}
 							imagePath={noRecordFound}
 						/>
-					</Box>
+					</div>
 				)}
-			</Box>
+			</div>
 		</>
 	);
 };

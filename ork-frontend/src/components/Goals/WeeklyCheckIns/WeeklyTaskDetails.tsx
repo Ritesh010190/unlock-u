@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Typography } from '@material-ui/core';
 
 import { CreateTask } from '../../GlobalTask/CreateTask';
 import { useDispatch, useSelector } from 'react-redux';
@@ -18,7 +17,7 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import NotesImg from '../../../images/no-found-notes.svg';
 import { TaskList } from '../../GlobalTask/TaskList';
 import { updateTask } from '../../../action/myGoal';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
 import moment from 'moment';
 import { useSnackbar } from 'notistack';
 
@@ -766,7 +765,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 
 	return (
 		<>
-			<Box className={`checkins-task-area`} id={'checkins-task-area'}>
+			<div className={`checkins-task-area`} id={'checkins-task-area'}>
 				{selectedUser.employeeId === userDetail.employeeId ? (
 					<div>
 						<CreateTask
@@ -808,10 +807,10 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 				!completedTaskCount &&
 				!toDoTaskCount &&
 				validateFilterSelection(globalTaskRequest, defaultTaskListRequest) ? (
-					<Box className='welcome-content'>
-						<Box textAlign='center'>
-							<Typography variant='h2'>{t('noTaskFoundTitle')}</Typography>
-							<Typography>{t('noTaskFoundSubTitle')}</Typography>
+					<div className='welcome-content'>
+						<div className='text-center'>
+							<h2>{t('noTaskFoundTitle')}</h2>
+							<span>{t('noTaskFoundSubTitle')}</span>
 							<AnimatedIcon
 								className='no-task-image'
 								width='323px'
@@ -819,8 +818,8 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 								alt={t('noTaskHead')}
 								imagePath={NotesImg}
 							/>
-						</Box>
-					</Box>
+						</div>
+					</div>
 				) : (
 					<TaskList
 						callingFrom={'CheckInTask'}
@@ -881,7 +880,7 @@ export const WeeklyTaskDetails: React.FC<any> = (props) => {
 						handleRemoveCheckInSelectionOnEdit={handleRemoveCheckInSelectionOnEdit}
 					/>
 				)}
-			</Box>
+			</div>
 
 			{openDeleteDialog && openDeleteDialog?.open && (
 				<AlertDialog

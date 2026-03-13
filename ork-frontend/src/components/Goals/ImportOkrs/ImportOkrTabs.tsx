@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Box, Tab, Tabs } from '@material-ui/core';
+import { NativeTabs as Tabs, NativeTab as Tab } from '../utils/NativeMui';
 import { ImportMyOkrsIcon, SearchPeopleIcon, OkrLibraryIcon } from '../../../config/svg/MyGoalSvg';
 import { GenerateOKRIcon } from '../../../config/svg/CommonSvg';
 
@@ -8,15 +8,15 @@ export const ImportOkrTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
 
 	return (
-		<Box
+		<div
 			role='tabpanel'
 			hidden={value !== index}
 			id={`import-okr-tab-${index}`}
 			aria-labelledby={value === index ? `import-okr-tab-${index}` : undefined}
 			{...other}
 		>
-			{value === index && <Box>{children}</Box>}
-		</Box>
+			{value === index && <div>{children}</div>}
+		</div>
 	);
 };
 

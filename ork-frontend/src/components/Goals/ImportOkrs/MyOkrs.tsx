@@ -38,7 +38,8 @@ export const MyOkrs: React.FC<any> = (props) => {
 				setModalPropsAlert={setModalPropsAlert}
 				fetchMyOkrData={fetchMyOkrData}
 				okrKrSelectionData={okrKrSelectionData}
-				setOkrKrSelectionData={setOkrKrSelectionData} />
+				setOkrKrSelectionData={setOkrKrSelectionData}
+			/>
 		</>
 	);
 };

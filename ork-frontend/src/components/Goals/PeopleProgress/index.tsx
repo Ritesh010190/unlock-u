@@ -1,9 +1,9 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, ClickAwayListener, List, ListItem, ListItemText, Typography } from '@material-ui/core';
+import { useClickAway } from '../hooks/useClickAway';
 import { Enums } from '../../../config/enums';
 import { HOME } from '../../../config/app-url';
 import { UserSnapshot } from '../../Common/UserSnapshot';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRButton } from '../common/GoalsButton';
 import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
 import WelcomeImage from '../../../images/decline.svg';
 import '../../../styles/pages/people-progress/people-progress.scss';
@@ -50,6 +50,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const [listLoading, setListLoading] = useState(false);
 	const [filterDetails, setFilterDetails] = useState<any>(staticFilterObj);
 	const [selectedUsers, setSelectedUsers] = useState<any>({});
+	const clickAwayRef = useClickAway<HTMLDivElement>(handleClickAway);
 	useEffect(() => {
 		setShowLoadMore(false);
 		dispatch(getOkrMasterData());
@@ -134,9 +135,9 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	const handleClick = () => {
 		setOpen((prev: Boolean) => !prev);
 	};
-	const handleClickAway = () => {
+	function handleClickAway() {
 		setOpen(false);
-	};
+	}
 	const handleOptionClick = (option: any) => {
 		setSelectedOption(option);
 		dispatch(setPeopleSelectedOption(option));
@@ -177,9 +178,9 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	};
 	return (
 		<Fragment>
-			<Box className='okr-tabpanel-actions people-progress-actions'>
+			<div className='okr-tabpanel-actions people-progress-actions flex items-center pt-5 mt-2'>
 				<>
-					<Box className={`people-progress-type ${open ? 'active' : ''} `}>
+					<div className={`people-progress-type ${open ? 'active' : ''} `}>
 						{/* <TabsFilter showAll={allSelected} filters={filters} handleFilterClick={handleFilterClick} /> */}
 						<OKRButton
 							className={'dropdown-button placeholder-button'}
@@ -195,43 +196,39 @@ export const PeopleProgress: React.FC<any> = (props) => {
 							}
 						/>
 						{open && (
-							<ClickAwayListener onClickAway={handleClickAway}>
-								<Box className='people-progress-dropdown-list'>
-									<Box className='people-progress-dropdown-list-inner'>
-										<List component='div' disablePadding>
-											<ListItem
-												component='div'
-												onClick={(e) => {
-													handleClickAway();
-													handleOptionClick(0);
-												}}
-												className={`${selectedOption === 0 ? 'active' : ''} `}
-											>
-												<ListItemText>
-													{`${peopleProgressType[Enums.ZERO]} ${
-														selectedOption === 0 ? `(${filterData?.totalRecords})` : ''
-													}`}
-												</ListItemText>
-											</ListItem>
-											{/* {props?.userSelectedCycle?.cycleStatus !== Enums.PAST_CYCLE_ID && ( */}
-											<ListItem
-												component='div'
-												onClick={(e) => {
-													handleClickAway();
-													handleOptionClick(1);
-													setOpenPeopleProgress(true);
-												}}
-												className={`${selectedOption === 1 ? 'active' : ''} `}
-											>
-												<ListItemText>{peopleProgressType[Enums.ONE]}</ListItemText>
-											</ListItem>
-											{/* )} */}
-										</List>
-									</Box>
-								</Box>
-							</ClickAwayListener>
+							<div ref={clickAwayRef} className='people-progress-dropdown-list'>
+								<div className='people-progress-dropdown-list-inner'>
+									<ul>
+										<li
+											onClick={(e) => {
+												handleClickAway();
+												handleOptionClick(0);
+											}}
+											className={`${selectedOption === 0 ? 'active' : ''} `}
+										>
+											<span>
+												{`${peopleProgressType[Enums.ZERO]} ${
+													selectedOption === 0 ? `(${filterData?.totalRecords})` : ''
+												}`}
+											</span>
+										</li>
+										{/* {props?.userSelectedCycle?.cycleStatus !== Enums.PAST_CYCLE_ID && ( */}
+										<li
+											onClick={(e) => {
+												handleClickAway();
+												handleOptionClick(1);
+												setOpenPeopleProgress(true);
+											}}
+											className={`${selectedOption === 1 ? 'active' : ''} `}
+										>
+											<span>{peopleProgressType[Enums.ONE]}</span>
+										</li>
+										{/* )} */}
+									</ul>
+								</div>
+							</div>
 						)}
-					</Box>
+					</div>
 				</>
 				{selectedOption === 1 && (
 					<TeamProgressDrawer
@@ -249,7 +246,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 				)}
 				{(directReportResultStatus && drUserData && drUserData.length > 0) ||
 				(peopleProgressFilters.searchText && peopleProgressFilters.searchText.length) ? (
-					<Box className='pp-sort-search-area'>
+					<div className='pp-sort-search-area'>
 						{' '}
 						<ProgressSorting filterDetails={filterDetails} handleSortingFilterClick={handleSortingFilterClick} />
 						<TaskSearch
@@ -257,19 +254,19 @@ export const PeopleProgress: React.FC<any> = (props) => {
 							setSearchTextArray={setSearchTextArray}
 							handleSearchText={handleSearchText}
 						/>
-					</Box>
+					</div>
 				) : (
 					<></>
 				)}
-			</Box>
-			<Box className='people-progress-panel-area'>
+			</div>
+			<div className='people-progress-panel-area'>
 				{/* Cards listing */}
 				{listLoading ? (
-					<Box className='loading-center-global'>
-						<Typography>Loading...</Typography>
-					</Box>
+					<div className='loading-center-global'>
+						<p>Loading...</p>
+					</div>
 				) : directReportResultStatus && drUserData && drUserData.length > 0 ? (
-					<Box className='people-progress-listing-area'>
+					<div className='people-progress-listing-area'>
 						{drUserData.map((item: any, index: any) => (
 							<>
 								<PeopleProgressCard
@@ -284,32 +281,32 @@ export const PeopleProgress: React.FC<any> = (props) => {
 								/>
 							</>
 						))}
-					</Box>
+					</div>
 				) : (
-					<Box className='welcome-content'>
-						<Box textAlign='center'>
+					<div className='welcome-content'>
+						<div className='text-center'>
 							{props?.userSelectedCycle?.cycleStatus !== Enums.PAST_CYCLE_ID ? (
 								<>
-									<Typography variant='h2'>{t('noDirectReportTitle')}</Typography>
-									<Typography>{t('noDirectReportSubTitle')}</Typography>
+									<h2>{t('noDirectReportTitle')}</h2>
+									<p>{t('noDirectReportSubTitle')}</p>
 								</>
 							) : (
 								<>
-									<Typography variant='h2'>{t('pastNoDirectReportTitle')}</Typography>
-									<Typography>{t('pastNoDirectReportSubTitle')}</Typography>
+									<h2>{t('pastNoDirectReportTitle')}</h2>
+									<p>{t('pastNoDirectReportSubTitle')}</p>
 								</>
 							)}
 
 							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
-						</Box>
-					</Box>
+						</div>
+					</div>
 				)}
 				{showLoadMore && (
-					<Box className='alignCenter' display={'flex'} justifyContent={'center'}>
+					<div className='alignCenter flex justify-center'>
 						<OKRButton id='load-more' className='btn-link' handleClick={loadMore} text={'Load More...'}></OKRButton>
-					</Box>
+					</div>
 				)}
-			</Box>
+			</div>
 			{openSnapshot ? (
 				<UserSnapshot openSnapshot={openSnapshot} selectedUser={selectedUser} handleDrawerClose={handleDrawerClose} />
 			) : (

@@ -32,20 +32,21 @@ axios.interceptors.request.use((req) => {
 	}
 
 	//get querystring part encrypted but not applicable for okrtrial
-	if (
-		req.url.match(/\bokrtrial\b/) === null &&
-		req.url.match(/\btenant\b/) === null &&
-		req.url.match(/\buser\b/) === null
-	) {
-		let [baseUrl, queryParam] = req.url.split('?');
-		if (queryParam) {
-			const encrypted = encryptXor(queryParam); // XOR + Base64 function
-			req.url = `${baseUrl}?enc=${encodeURIComponent(encrypted)}`;
-		}
-		if (req.method === 'post' || req.method === 'put') {
-			//req.data = encryptXor(req.data);
-		}
-	}
+	// DISABLED: API encryption bypassed for development
+	// if (
+	// 	req.url.match(/\bokrtrial\b/) === null &&
+	// 	req.url.match(/\btenant\b/) === null &&
+	// 	req.url.match(/\buser\b/) === null
+	// ) {
+	// 	let [baseUrl, queryParam] = req.url.split('?');
+	// 	if (queryParam) {
+	// 		const encrypted = encryptXor(queryParam); // XOR + Base64 function
+	// 		req.url = `${baseUrl}?enc=${encodeURIComponent(encrypted)}`;
+	// 	}
+	// 	if (req.method === 'post' || req.method === 'put') {
+	// 		//req.data = encryptXor(req.data);
+	// 	}
+	// }
 	return req;
 });
 
@@ -54,17 +55,18 @@ axios.interceptors.response.use(
 		try {
 			let url = response?.url || response?.config?.url;
 			//get querystring part encrypted but not applicable for okrtrial
-			if (url.match(/\bokrtrial\b/) === null && url.match(/\btenant\b/) === null && url.match(/\buser\b/) === null) {
-				if (typeof response.data === 'string') {
-					try {
-						response.data = JSON.parse(decryptResponse(response.data));
-						return response;
-					} catch (e) {
-						return response;
-					}
-				}
-				return response;
-			}
+			// DISABLED: API decryption bypassed for development
+			// if (url.match(/\bokrtrial\b/) === null && url.match(/\btenant\b/) === null && url.match(/\buser\b/) === null) {
+			// 	if (typeof response.data === 'string') {
+			// 		try {
+			// 			response.data = JSON.parse(decryptResponse(response.data));
+			// 			return response;
+			// 		} catch (e) {
+			// 			return response;
+			// 		}
+			// 	}
+			// 	return response;
+			// }
 			return response;
 		} catch (err) {
 			return response;

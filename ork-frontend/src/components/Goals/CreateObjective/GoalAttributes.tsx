@@ -1,9 +1,9 @@
 import React, { Fragment, useState } from 'react';
 import moment from 'moment';
 import '../style.scss';
-import { OKRDrawer } from '../../Common/OKRDrawer';
+import { OKRDrawer } from '../common/GoalsDrawer';
 import { GoalAttributeDetail } from './GoalAttributeDetail';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
 import { formatDate, getUserDetails, GAevent, isTrialVersion } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { checkPermission } from '../../../config/rolePermission';
@@ -338,7 +338,9 @@ export const GoalAttributes: React.FC<any> = (props) => {
 					handleDrawerClose(event, 'close');
 				}}
 				hideDefaultButton={false}
-				isSaveButtonDisabled={isGoalAttributeUpdated() || isLocked || goalsAttribute.isDefaultGoalObjective ? true : false}
+				isSaveButtonDisabled={
+					isGoalAttributeUpdated() || isLocked || goalsAttribute.isDefaultGoalObjective ? true : false
+				}
 				showSubmitCallouts={showSubmitCallouts}
 				setShowSubmitCallouts={setShowSubmitCallouts}
 				handlePrevForSubmit={handlePrevForSubmit}

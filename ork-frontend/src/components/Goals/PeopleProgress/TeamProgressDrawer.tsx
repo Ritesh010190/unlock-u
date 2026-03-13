@@ -1,4 +1,3 @@
-import { Box } from '@material-ui/core';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MainDrawer } from '../../Admin/CommonComponent/MainDrawer';
@@ -7,7 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getOtherTeamDetails } from '../../../action/myGoal';
 import { Enums } from '../../../config/enums';
 import _ from 'lodash';
-import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
+import { DialogComponent } from '../common/GoalsDialogComponent';
 
 export const TeamProgressDrawer = (props: any) => {
 	const {
@@ -145,7 +144,7 @@ export const TeamProgressDrawer = (props: any) => {
 				headerTitle={t('teamsProgress')}
 				loader={loader}
 				children={
-					<Box className='drawer-inner-content'>
+					<div className='drawer-inner-content'>
 						<PeopleProgressLists
 							{...props}
 							drOtherData={drOtherData}
@@ -164,7 +163,7 @@ export const TeamProgressDrawer = (props: any) => {
 							sortList={sortList}
 							sorting={sorting}
 						/>
-					</Box>
+					</div>
 				}
 				saveButtonText={t('applyLabel')}
 				//isSaveButtonDisabled={selectedUsers && Object.keys(selectedUsers).length === 0 ? true : false}

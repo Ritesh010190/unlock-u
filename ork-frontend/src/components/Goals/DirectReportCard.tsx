@@ -1,7 +1,6 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Typography } from '@material-ui/core';
 import { OKRTabPanelCard } from '../Common/OKRTabPanelCard';
-import { OKRButton } from '../Common/OKRButton';
+import { OKRButton } from './common/GoalsButton';
 import TabsFilter from '../Common/TabFilters';
 import { CancelIcon } from '../../config/svg/Action';
 import { getUserDetails } from '../../config/utils';
@@ -222,31 +221,31 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			{/* Filters */}
-			<Box className='okr-tabpanel-actions'>
+			<div className='okr-tabpanel-actions flex items-center pt-5 mt-2'>
 				{directReportResultStatus === 'success' && filters && filters.length > 0 && (
 					<>
-						<Box className='teams-filter'>
+						<div className='teams-filter'>
 							<TabsFilter showAll={allSelected} filters={filters} handleFilterClick={handleFilterClick} />
-						</Box>
+						</div>
 
 						{attentionCount > 0 && (
-							<Box className='nudge-message-box'>
-								<Box className='nudge-bar'>
+							<div className='nudge-message-box'>
+								<div className='nudge-bar'>
 									<AlertInfoIcon />
-									<Typography variant='body2'>{`${attentionCount} ${t('NudgeOrTalk')}`}</Typography>
+									<span>{`${attentionCount} ${t('NudgeOrTalk')}`}</span>
 									{/* <OKRButton handleClick={handleAttentionMsg} className='cancel-btn' icon={<CancelIcon />} /> */}
-								</Box>
-							</Box>
+								</div>
+							</div>
 						)}
 					</>
 				)}
-			</Box>
+			</div>
 
 			{/* Cards listing */}
 			{directReportResultStatus &&
 				directReportResultStatus === 'success' &&
 				(organizations && organizations.length > 0 ? (
-					<Box className='okr-card-main okr-directReport'>
+					<div className='okr-card-main okr-directReport'>
 						{organizations.map((item: any, index: any) => (
 							<OKRTabPanelCard
 								handleGiveFeedBack={handleGiveFeedBack}
@@ -259,18 +258,16 @@ export const DirectReportCard: React.FC<any> = (props) => {
 								handleOnClickPerformanceSnapshot={(e: any) => handleOnClickPerformanceSnapshot(e, item)}
 							/>
 						))}
-					</Box>
+					</div>
 				) : (
-					<Box display='flex' justifyContent='center'>
-						<Box className='no-record-message' textAlign='center'>
-							<Typography variant='h2' component='h2'>
-								{t('NoRecord')}
-							</Typography>
-							{/* <Typography variant='h3'>{t('allDone')}</Typography> */}
-							{/* <Typography>{t('noOkr')}</Typography> */}
+					<div className='flex justify-center'>
+						<div className='no-record-message text-center'>
+							<h2>{t('NoRecord')}</h2>
+							{/* <h3>{t('allDone')}</h3> */}
+							{/* <p>{t('noOkr')}</p> */}
 							<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
-						</Box>
-					</Box>
+						</div>
+					</div>
 				))}
 
 			{openSnapshot ? (

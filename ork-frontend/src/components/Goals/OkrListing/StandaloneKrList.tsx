@@ -1,5 +1,5 @@
 import React, { Fragment, useState } from 'react';
-import { Box, Chip, List, ListItem, Tooltip, Typography } from '@material-ui/core';
+import { NativeChip as Chip, NativeTooltip as Tooltip } from '../utils/NativeMui';
 import {
 	DragIndicator,
 	InfoIcon,
@@ -7,7 +7,7 @@ import {
 	ContributorIcon,
 	AlignedAsContributor,
 } from '../../../config/svg/CommonSvg';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRButton } from '../common/GoalsButton';
 import { OkrFieldActions } from '../OkrFieldAction';
 import {
 	formatDate,
@@ -25,9 +25,9 @@ import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { OkrTextEdit } from './OkrTextEdit';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import DeltaKrPopper from '../../Common/DeltaKrPopper';
+import DeltaKrPopper from '../common/GoalsDeltaKrPopper';
 import DatePicker from '../../Common/DatePicker';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
 import { useSnackbar } from 'notistack';
 
 export const StandaloneKrList: React.FC<any> = (props) => {
@@ -102,7 +102,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Box
+		<div
 			ref={provided.innerRef}
 			{...provided.draggableProps}
 			{...provided.dragHandleProps}
@@ -112,21 +112,21 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 			onClick={(e) => showActionButton(e, okr)}
 			style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
 		>
-			<Box className='my-obj-listing-content kr-listing-content'>
-				<Box className='my-obj-listing-inner'>
+			<div className='my-obj-listing-content kr-listing-content'>
+				<div className='my-obj-listing-inner'>
 					<DragIndicator />
-					<List component='ul'>
-						<ListItem className='okr-col1 okr-drag-wrap'>
-							<Box
+					<ul>
+						<li className='okr-col1 okr-drag-wrap'>
+							<div
 								className='okr-objective'
 								onClick={(e) => {
 									e.stopPropagation();
 								}}
 							>
 								{!okr.edit ? (
-									<Box className='okr-after-edit'>
+									<div className='okr-after-edit'>
 										<ListTooltip objName={okr?.keyDescription || ''} description={okr?.keyNotes || ''} />
-									</Box>
+									</div>
 								) : (
 									<Fragment>
 										<OkrTextEdit
@@ -139,12 +139,12 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										/>
 									</Fragment>
 								)}
-							</Box>
-							<Box className='okr-keys card-toggle'>
+							</div>
+							<div className='okr-keys card-toggle'>
 								<OKRButton className='btn-gray-chip' icon={<LinkIcon />} text={'Key Result'} />
 								{(okr.teamName && okr.teamName.length > 0) ||
 								(okr.parentTeamDetail && okr.parentTeamDetail.teamName) ? (
-									<Box className='teams-chips'>
+									<div className='teams-chips'>
 										{okr.teamName && okr.teamName.length > 0 ? (
 											<Tooltip title={okr.teamName} arrow>
 												<Chip
@@ -210,7 +210,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										) : (
 											<></>
 										)}
-									</Box>
+									</div>
 								) : (
 									<></>
 								)}
@@ -251,9 +251,9 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 											{...props}
 										/>
 									)}
-							</Box>
-						</ListItem>
-						<ListItem className='okr-col2'>
+							</div>
+						</li>
+						<li className='okr-col2'>
 							<UserAvatarGroup
 								{...props}
 								contributorDetails={
@@ -276,10 +276,10 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								currentUser={currentUser}
 								contributorDetailsType={true}
 							/>
-						</ListItem>
-						<ListItem className='okr-col3'>
-							<Box className='date-settings'>
-								<Box className='calender-date'>
+						</li>
+						<li className='okr-col3'>
+							<div className='date-settings'>
+								<div className='calender-date'>
 									{!isLocked &&
 									!currentUser &&
 									okr?.goalStatusId !== Enums.THREE &&
@@ -317,11 +317,11 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 									) : (
 										getMonthDate(okr.dueDate)
 									)}
-								</Box>
-								<Typography variant='h6'>{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}</Typography>
-							</Box>
-						</ListItem>
-						<ListItem className='okr-col4'>
+								</div>
+								<h6>{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}</h6>
+							</div>
+						</li>
+						<li className='okr-col4'>
 							{okr.hasRecent === true &&
 								!isLocked &&
 								!currentUser &&
@@ -358,10 +358,10 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 									currentUser={currentUser}
 								/>
 							)}
-						</ListItem>
-					</List>
-				</Box>
-			</Box>
+						</li>
+					</ul>
+				</div>
+			</div>
 			{modalPropsOKR.open && (
 				<AlertDialog
 					module={modalPropsOKR.module ? modalPropsOKR.module : 'user'}
@@ -370,6 +370,6 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 					modalOpen={modalPropsOKR.open}
 				/>
 			)}
-		</Box>
+		</div>
 	);
 };

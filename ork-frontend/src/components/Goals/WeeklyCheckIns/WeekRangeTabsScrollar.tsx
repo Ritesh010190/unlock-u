@@ -1,11 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
-import Tabs from '@material-ui/core/Tabs';
-import Tab from '@material-ui/core/Tab';
-import Box from '@material-ui/core/Box';
-import { Tooltip, Typography } from '@material-ui/core';
+import { NativeTabs as Tabs, NativeTab as Tab, NativeTooltip as Tooltip } from '../utils/NativeMui';
 import { Enums } from '../../../config/enums';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRButton } from '../common/GoalsButton';
 import { CalendarIcon, EmojiDoneIcon } from '../../../config/svg/CommonSvgIcon';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { useTranslation } from 'react-i18next';
@@ -17,15 +14,15 @@ export const WeekRangeTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
 
 	return (
-		<Box
+		<div
 			role='tabpanel'
 			hidden={value !== index}
 			id={`scrollable-auto-tabpanel-${index}`}
 			aria-labelledby={value === index ? `scrollable-auto-tab-${index}` : undefined}
 			{...other}
 		>
-			{value === index && <Box p={0}>{children}</Box>}
-		</Box>
+			{value === index && <div>{children}</div>}
+		</div>
 	);
 };
 
@@ -154,7 +151,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 
 	return (
 		<>
-			<Box className='tab-scroller'>
+			<div className='tab-scroller'>
 				{checkWeekType && totalWeeksCount > 2 && <span className='accomplished-text'>Accomplished Weeks</span>}
 
 				<Tabs
@@ -207,11 +204,11 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 							</Tooltip>
 						))}
 				</Tabs>
-				<Box className='select-checkin'>
+				<div className='select-checkin'>
 					{/* <OKRButton className='select-week-btn' icon={<CalendarIcon />} title='Select Week' /> */}
 					{!checkinNewChip ? (
 						!showFutureWeekMessage ? (
-							<Box className='select-week-btn'>
+							<div className='select-week-btn'>
 								<ReactDateRangePicker
 									type={'FutureCheckIns'}
 									startDateValue={null}
@@ -241,21 +238,21 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 									}
 									popperClassName={'calender-control-popover future-checkins-calender'}
 								/>
-							</Box>
+							</div>
 						) : (
 							<Tooltip
 								open={showCheckinsTooltip}
 								title={
-									<Box className='tooltip-text'>
+									<div className='tooltip-text'>
 										<EmojiDoneIcon />
-										<Typography dangerouslySetInnerHTML={{ __html: showFutureWeekMessage }}></Typography>
-									</Box>
+										<span dangerouslySetInnerHTML={{ __html: showFutureWeekMessage }}></span>
+									</div>
 								}
 								placement='top'
 								arrow
 								classes={{ popper: 'checkins-future-week-tooltip' }}
 							>
-								<Box className='select-week-btn'>
+								<div className='select-week-btn'>
 									<ReactDateRangePicker
 										type={'FutureCheckIns'}
 										startDateValue={null}
@@ -290,7 +287,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 												: {}
 										}
 									/>
-								</Box>
+								</div>
 							</Tooltip>
 						)
 					) : (
@@ -339,8 +336,8 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 							}
 						/>
 					)}
-				</Box>
-			</Box>
+				</div>
+			</div>
 		</>
 	);
 };

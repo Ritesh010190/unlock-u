@@ -1,23 +1,10 @@
-import {
-	Avatar,
-	Box,
-	FormControlLabel,
-	FormLabel,
-	List,
-	ListItem,
-	RadioGroup,
-	Radio,
-	Tooltip,
-	Typography,
-	ButtonGroup,
-} from '@material-ui/core';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { OKRDrawer } from '../../Common/OKRDrawer';
+import { OKRDrawer } from '../common/GoalsDrawer';
 import { CheckInVisibilitySettings } from './CheckInVisibilitySettings';
 import { getUserDetails, sortArrayByOrder } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
 
 export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 	const { openSettingDrawer, setOpenSettingDrawer } = props;
@@ -185,7 +172,7 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 				drawerClassName={'main-drawer-panel main-drawer-panel-space'}
 				headerTitle={<>{t('checkInsVisibilitySettings')}</>}
 				children={
-					<Box className='drawer-inner-content'>
+					<div className='drawer-inner-content'>
 						<CheckInVisibilitySettings
 							{...props}
 							checkinSettingList={checkinSettingList}
@@ -200,7 +187,7 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 							sortingColumn={sortingColumn}
 							sortUserList={sortUserList}
 						/>
-					</Box>
+					</div>
 				}
 				moreButton={false}
 				handleDrawerClose={(event: any) => handleSettingDrawerAction(event, 'cancel')}

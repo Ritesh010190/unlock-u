@@ -1,8 +1,8 @@
 import React from 'react';
-import { Box, Chip, Collapse, List, ListItem, Typography, Tooltip } from '@material-ui/core';
+import { NativeCollapse as Collapse, NativeChip as Chip, NativeTooltip as Tooltip } from '../utils/NativeMui';
 import { LinkIcon } from '../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRButton } from '../common/GoalsButton';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
 import { useTranslation } from 'react-i18next';
@@ -13,41 +13,41 @@ export const TeamOkrListing: React.FC<any> = (props) => {
 	return (
 		<>
 			<OkrListingHead />
-			<Box className='my-obj-listing'>
-				<Box className='my-obj-listing-content'>
-					<Box className='my-obj-listing-inner'>
-						<Box className='okr-head'>
-							<List component='ul'>
-								<ListItem className='okr-col1 okr-drag-wrap'>
-									<Box className='okr-col1-left'>
-										<Box className='okr-nature-type-tag'>
-											<Typography className='aspirational'>{t('operationalLabel')}</Typography>
-										</Box>
+			<div className='my-obj-listing'>
+				<div className='my-obj-listing-content'>
+					<div className='my-obj-listing-inner'>
+						<div className='okr-head'>
+							<ul>
+								<li className='okr-col1 okr-drag-wrap'>
+									<div className='okr-col1-left'>
+										<div className='okr-nature-type-tag'>
+											<span className='aspirational'>{t('operationalLabel')}</span>
+										</div>
 
-										<Box className='okr-objective'>
-											<Box
+										<div className='okr-objective'>
+											<div
 												onClick={(e) => {
 													e.stopPropagation();
 												}}
 											>
-												<Box className='okr-after-edit'>
+												<div className='okr-after-edit'>
 													<ListTooltip
 														{...props}
 														type={1}
 														//okr={okr}
 														objName={'test data' || ''}
 													/>
-												</Box>
-											</Box>
-										</Box>
-										<Box className='okr-keys card-toggle'>
+												</div>
+											</div>
+										</div>
+										<div className='okr-keys card-toggle'>
 											<OKRButton
 												className={'btn-blue-chip expand'}
 												icon={<RightArrowIcon />}
 												text={`${t('keyResults')}`}
 											/>
 
-											<Box className='teams-chips'>
+											<div className='teams-chips'>
 												<Tooltip title={'team name'} arrow>
 													<Chip
 														icon={
@@ -83,45 +83,45 @@ export const TeamOkrListing: React.FC<any> = (props) => {
 														label={'test'}
 													/>
 												</Tooltip>
-											</Box>
-										</Box>
-									</Box>
-								</ListItem>
-								<ListItem className='okr-col2'>user</ListItem>
-								<ListItem className='okr-col3'>
-									<Box className='date-settings'>
-										<Box className='calender-date'>June30</Box>
-										<Typography variant='body2'>{t('cycle')}</Typography>
-									</Box>
-								</ListItem>
-								<ListItem className='okr-col4'>
+											</div>
+										</div>
+									</div>
+								</li>
+								<li className='okr-col2'>user</li>
+								<li className='okr-col3'>
+									<div className='date-settings'>
+										<div className='calender-date'>June30</div>
+										<span>{t('cycle')}</span>
+									</div>
+								</li>
+								<li className='okr-col4'>
 									progress
-									<Box>
+									<div>
 										<OkrPopperMenu type={1} t={t} {...props} />
-									</Box>
-								</ListItem>
-							</List>
-						</Box>
+									</div>
+								</li>
+							</ul>
+						</div>
 						<Collapse className='okr-keys-listing'>
-							<Box className={'my-obj-listing-content kr-listing-content'}>
-								<Box className='my-obj-listing-inner'>
-									<List component='ul'>
-										<ListItem className='okr-col1 okr-drag-wrap'>
-											<Box className='okr-col1-left'>
-												<Box className='okr-objective'>
-													<Box
+							<div className={'my-obj-listing-content kr-listing-content'}>
+								<div className='my-obj-listing-inner'>
+									<ul>
+										<li className='okr-col1 okr-drag-wrap'>
+											<div className='okr-col1-left'>
+												<div className='okr-objective'>
+													<div
 														onClick={(e) => {
 															e.stopPropagation();
 														}}
 													>
-														<Box className='okr-after-edit'>
+														<div className='okr-after-edit'>
 															<ListTooltip {...props} type={2} objName={'jjuj'} />
-														</Box>
-													</Box>
-												</Box>
-												<Box className='okr-keys card-toggle'>
+														</div>
+													</div>
+												</div>
+												<div className='okr-keys card-toggle'>
 													<OKRButton className='btn-gray-chip' icon={<LinkIcon />} text={'Key Result'} />
-													<Box className='teams-chips'>
+													<div className='teams-chips'>
 														<Tooltip title={'team name'} arrow>
 															<Chip
 																icon={
@@ -157,28 +157,28 @@ export const TeamOkrListing: React.FC<any> = (props) => {
 																label={'test'}
 															/>
 														</Tooltip>
-													</Box>
-												</Box>
-											</Box>
-										</ListItem>
-										<ListItem className='okr-col2'>user</ListItem>
-										<ListItem className='okr-col3'>
-											<Box className='date-settings'>
-												<Box className='calender-date'>June 30</Box>
-												<Typography variant='body2'>{`${t('cycle')}`}</Typography>
-											</Box>
-										</ListItem>
-										<ListItem className='okr-col4'>
+													</div>
+												</div>
+											</div>
+										</li>
+										<li className='okr-col2'>user</li>
+										<li className='okr-col3'>
+											<div className='date-settings'>
+												<div className='calender-date'>June 30</div>
+												<span>{`${t('cycle')}`}</span>
+											</div>
+										</li>
+										<li className='okr-col4'>
 											progress
 											<OkrPopperMenu type={4} t={t} {...props} />
-										</ListItem>
-									</List>
-								</Box>
-							</Box>
+										</li>
+									</ul>
+								</div>
+							</div>
 						</Collapse>
-					</Box>
-				</Box>
-			</Box>
+					</div>
+				</div>
+			</div>
 		</>
 	);
 };

@@ -1,5 +1,4 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Typography } from '@material-ui/core';
 import { NoListFound } from './NoListFound';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import WelcomeImage from '../../images/my-goal-bg.svg';
@@ -187,7 +186,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 						{...props}
 					/>
 
-					<Box className='pad-container'>
+					<div className='pad-container'>
 						<TeamsOkrList
 							{...props}
 							teamsOKR={teamsOKR}
@@ -197,7 +196,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 							isExpandAll={isExpandAll}
 							setIsExpandAll={setIsExpandAll}
 						/>
-					</Box>
+					</div>
 				</Fragment>
 			) : (
 				<>
@@ -221,10 +220,10 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 								{...props}
 							/>
 						))}
-					<Box className='welcome-content teams-dashboard' id='welcome-id'>
+					<div className='welcome-content teams-dashboard' id='welcome-id'>
 						{props.getPermissionResult &&
 						checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (
-							<Box className='okr-listing-head no-okr-head pad-container'>
+							<div className='okr-listing-head no-okr-head pad-container'>
 								<CreateAlignOkr
 									{...props}
 									setOpenImportDrawer={setOpenImportDrawer}
@@ -240,7 +239,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 									myGoalList={myGoalList}
 									tabValue={tabValue}
 								/>
-							</Box>
+							</div>
 						) : (
 							<></>
 						)}
@@ -249,7 +248,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 								<NoListFound showSkeleton={true} />
 							</Fragment>
 						) : currentUser ? (
-							<Box textAlign='center' className='team-okr-no-record pad-container'>
+							<div className='team-okr-no-record pad-container text-center'>
 								<AnimatedIcon
 									className=''
 									width='516'
@@ -257,11 +256,11 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 									alt='WelcomeImage'
 									imagePath={WelcomeImage}
 								/>
-								<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
-								<Typography>{t('usersGoalNoDataMsg2')}</Typography>
-							</Box>
+								<h2>{t('usersGoalNoDataMsg1')}</h2>
+								<p>{t('usersGoalNoDataMsg2')}</p>
+							</div>
 						) : (
-							<Box textAlign='center' className='team-okr-no-record pad-container'>
+							<div className='team-okr-no-record pad-container text-center'>
 								{prevCycleMsg ? (
 									<>
 										<AnimatedIcon
@@ -271,20 +270,18 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 											alt='WelcomeImage'
 											imagePath={WelcomeImage}
 										/>
-										<Typography variant='h2'>{t('NoRecord')}</Typography>
-										<Typography className='no-record-max'>
+										<h2>{t('NoRecord')}</h2>
+										<p className='no-record-max'>
 											{!props.isFutureCycle ? t('pastCycleNotFoundText') : t('futureCycleNotFoundText')}
-										</Typography>
+										</p>
 									</>
 								) : (
 									<>
 										{isFilterSelected() || props.alignmentFilterData.length > 0 ? (
-											<Box className='no-okr-area'>
-												<Typography variant='h2' component='h2'>
-													{t('noOkrFound')}
-												</Typography>
+											<div className='no-okr-area'>
+												<h2>{t('noOkrFound')}</h2>
 												<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
-											</Box>
+											</div>
 										) : (
 											<>
 												<AnimatedIcon
@@ -294,15 +291,15 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 													alt='WelcomeImage'
 													imagePath={WelcomeImage}
 												/>
-												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+												<h2>{t('myGoalNoDataMsg1')}</h2>
+												<p>{t('myGoalNoDataMsg2')}</p>
 											</>
 										)}
 									</>
 								)}
-							</Box>
+							</div>
 						)}
-					</Box>
+					</div>
 				</>
 			)}
 			{open && (

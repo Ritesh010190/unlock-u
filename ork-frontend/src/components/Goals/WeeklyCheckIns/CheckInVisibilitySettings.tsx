@@ -1,27 +1,18 @@
 import {
-	Avatar,
-	Box,
-	FormControlLabel,
-	FormLabel,
-	List,
-	ListItem,
-	RadioGroup,
-	Radio,
-	Tooltip,
-	Typography,
-	ButtonGroup,
-	Tabs,
-	Tab,
-} from '@material-ui/core';
+	NativeFormControlLabel as FormControlLabel,
+	NativeTabs as Tabs,
+	NativeTab as Tab,
+	NativeTooltip as Tooltip,
+} from '../utils/NativeMui';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { CrossIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRButton } from '../common/GoalsButton';
 import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { NameIcon, ReportingToIcon } from '../../../config/svg/formElementIcons';
 import { getUserDetails, getUserName } from '../../../config/utils';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
 import { useSnackbar } from 'notistack';
 import { InformationMessage } from '../../Admin/CommonComponent/InformationMessage';
 import GlobalSearch from '../../Common/GlobalSearch';
@@ -118,14 +109,14 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 				<Tab label={t('myCheckinsVisibility')} value={0} />
 			</Tabs>
 
-			<Box className='drawer-tabs-panel'>
+			<div className='drawer-tabs-panel'>
 				{selectedTab === 2 ? (
 					<></>
 				) : (
 					<InformationMessage className={'information-message-user'} messageText={t('checkinTopMsg')} icon={true} />
 				)}
-				<Box className='drawer-form-fields checkins-drawer-setting'>
-					<Box className='drawer-field-row search-field-row'>
+				<div className='drawer-form-fields checkins-drawer-setting'>
+					<div className='drawer-field-row search-field-row'>
 						<GlobalSearch
 							{...props}
 							module={'myGoal'}
@@ -136,16 +127,16 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 							customClass={'user-quick-search-type2'}
 							customId={'indv-member-src'}
 						/>
-						<Typography variant='h6'>{t('checkinSrcBottomText')}</Typography>
-					</Box>
-					{/* <Box className='drawer-field-row'>
-						<Box className='okr-assign-btn-grp helperText-bottom'>
-							<Box className='assigned-btn'>
-								<FormLabel id='nature-of-okr' component='legend'>
+						<h6>{t('checkinSrcBottomText')}</h6>
+					</div>
+					{/* <div className='drawer-field-row'>
+						<div className='okr-assign-btn-grp helperText-bottom'>
+							<div className='assigned-btn'>
+								<label id='nature-of-okr'>
 									{t('myCheckinsVisibility')}
-								</FormLabel>
-							</Box>
-							<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
+								</label>
+							</div>
+							<div className='button-group kr-btn-group'>
 								<OKRButton
 									icon={<NameIcon />}
 									text={t('Visible to all')}
@@ -164,17 +155,17 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 										setSelectedTab(2);
 									}}
 								/>
-							</ButtonGroup>
-						</Box>
-					</Box> */}
-					{/* <Box className='drawer-blue-bg-full'>
-						<Box className='checkins-add-member-sec'>
-							<Box className='checkins-des'>
-								<Typography variant='h4'>{t('checkinSettingHead')}</Typography>
-								<Typography variant='h6'>{t('checkinSettingSubHead')}</Typography>
-							</Box>
-							<Box className='checkins-add-btn-wrap'>
-								<Box className='checkins-add-btn' onClick={handleAddUsersClick}>
+							</div>
+						</div>
+					</div> */}
+					{/* <div className='drawer-blue-bg-full'>
+						<div className='checkins-add-member-sec'>
+							<div className='checkins-des'>
+								<h4>{t('checkinSettingHead')}</h4>
+								<h6>{t('checkinSettingSubHead')}</h6>
+							</div>
+							<div className='checkins-add-btn-wrap'>
+								<div className='checkins-add-btn' onClick={handleAddUsersClick}>
 									<OKRButton
 										id='add-member'
 										className='add-btn2'
@@ -182,10 +173,10 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 										//handleClick={handleAddUsersClick}
 										//disabled={isDisabled}
 									/>
-									<Typography variant='subtitle1'>
+									<p>
 										<em>{t('addMembersLabel')}</em>
-									</Typography>
-								</Box>
+									</p>
+								</div>
 
 								<SearchUserPopover
 									{...props}
@@ -203,20 +194,19 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 									handleSearchUserInputChange={handleSearchUserInputChange}
 									customId={'checkins-card-src-field'}
 								/>
-							</Box>
-						</Box>
-					</Box> */}
-					<Box className='drawer-blue-bg-full'>
-						<Box className='users-listing'>
-							{/* <Box className='userCount'>
-								<Typography variant='subtitle2'>{`(${pagingInfo.totalRecords} ${t('membersLabel')})`}</Typography>
-							</Box> */}
-							<Box className='okr-list-panel-head'>
-								<List component='ul' disablePadding>
-									<ListItem className='user-col1'>
-										<Typography
+							</div>
+						</div>
+					</div> */}
+					<div className='drawer-blue-bg-full'>
+						<div className='users-listing'>
+							{/* <div className='userCount'>
+								<p>{`(${pagingInfo.totalRecords} ${t('membersLabel')})`}</p>
+							</div> */}
+							<div className='okr-list-panel-head'>
+								<ul>
+									<li className='user-col1'>
+										<p
 											onClick={(e) => sortUserList(e, 'firstName')}
-											variant='body2'
 											className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 											id={'name-sort'}
 										>
@@ -225,12 +215,11 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 													{t('nameLabel')} <SortingIcon />
 												</span>
 											</span>
-										</Typography>
-									</ListItem>
-									<ListItem className='user-col2'>
-										<Typography
+										</p>
+									</li>
+									<li className='user-col2'>
+										<p
 											onClick={(e) => sortUserList(e, 'emailId')}
-											variant='body2'
 											className={sortingColumn === 'emailId' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 											id={'emailid-sort'}
 										>
@@ -239,51 +228,56 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 													{t('emailLabel')} <SortingIcon />
 												</span>
 											</span>
-										</Typography>
-									</ListItem>
-								</List>
-							</Box>
-							<Box className='users-list-content'>
+										</p>
+									</li>
+								</ul>
+							</div>
+							<div className='users-list-content'>
 								{checkinSettingList.map((item: any, index: number) => (
-									<Box className='users-list-row' key={`selectedUser`} id={`selected-user-id`}>
-										<List component='ul' disablePadding>
-											<ListItem className='user-col1'>
-												<Box className='user-info v-center'>
-													<Box className='user-img'>
-														<Avatar
-															className='avatar-default'
-															key={`user-icon-${item.employeeId}`}
-															src={item.imagePath || ''}
-														>
-															{getUserName({
-																firstName: item.firstName || '',
-																lastName: item.lastName || '',
-																fullName: item.fullName || '',
-															})}
-														</Avatar>
-													</Box>
-													<Box className='user-info-details'>
-														<Box className='user-name'>
+									<div className='users-list-row' key={`selectedUser`} id={`selected-user-id`}>
+										<ul>
+											<li className='user-col1'>
+												<div className='user-info v-center'>
+													<div className='user-img'>
+														{item.imagePath ? (
+															<img
+																className='avatar-default'
+																key={`user-icon-${item.employeeId}`}
+																src={item.imagePath}
+																alt={`${item.firstName} ${item.lastName}`}
+															/>
+														) : (
+															<span className='avatar-default' key={`user-icon-${item.employeeId}`}>
+																{getUserName({
+																	firstName: item.firstName || '',
+																	lastName: item.lastName || '',
+																	fullName: item.fullName || '',
+																})}
+															</span>
+														)}
+													</div>
+													<div className='user-info-details'>
+														<div className='user-name'>
 															<Tooltip arrow title={`${item.firstName} ${item.lastName}`}>
-																<Typography>
+																<p>
 																	{item.firstName} {item.lastName}
-																</Typography>
+																</p>
 															</Tooltip>
 
 															{item.isReportingManger && (
-																<Box className='owner-tag'>
+																<div className='owner-tag'>
 																	<span className='owner-chip'>{t('reportingManager')}</span>
-																</Box>
+																</div>
 															)}
-														</Box>
+														</div>
 
-														{/* <Typography variant='subtitle2'>{item.designation}</Typography> */}
-													</Box>
-												</Box>
-											</ListItem>
-											<ListItem className='user-col2'>
+														{/* <p>{item.designation}</p> */}
+													</div>
+												</div>
+											</li>
+											<li className='user-col2'>
 												<Tooltip arrow title={item.emailId}>
-													<Typography>{item.emailId}</Typography>
+													<p>{item.emailId}</p>
 												</Tooltip>
 
 												{userDetail?.reportingTo && index === 0 ? (
@@ -298,14 +292,14 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 														id={'btn-close'}
 													/>
 												)}
-											</ListItem>
-										</List>
-									</Box>
+											</li>
+										</ul>
+									</div>
 								))}
-							</Box>
+							</div>
 							{pagingInfo?.totalPages > 1 && pagingInfo?.totalPages !== pagingInfo.pageIndex && (
-								<List className='load-more-ul' disablePadding>
-									<ListItem className='load-more'>
+								<ul className='load-more-ul'>
+									<li className='load-more'>
 										<OKRButton
 											handleClick={(e) => {
 												checkinSettingData(pagingInfo.pageIndex + 1 || 1, 10);
@@ -313,11 +307,11 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 											className={`load-more-btn btn-small-text`}
 											text={t('loadMore')}
 										/>
-									</ListItem>
-								</List>
+									</li>
+								</ul>
 							)}
-						</Box>
-					</Box>
+						</div>
+					</div>
 
 					{modalProps.open && (
 						<AlertDialog
@@ -327,8 +321,8 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 							modalOpen={modalProps.open}
 						/>
 					)}
-				</Box>
-			</Box>
+				</div>
+			</div>
 		</>
 	);
 };

@@ -1,8 +1,7 @@
 import React, { useState, useEffect, Fragment, useRef, useCallback } from 'react';
-import { Box, FormLabel, InputAdornment, TextField, Typography } from '@material-ui/core';
 import moment from 'moment';
 import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRButton } from '../common/GoalsButton';
 import { Enums } from '../../../config/enums';
 import { formatDate, getDueDays } from '../../../config/utils';
 import '../style.scss';
@@ -355,11 +354,11 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 
 	const getBecomeAContributor = () => {
 		return (
-			<Box>
+			<div>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					{type === 2 && contributorDetail && contributorDetail.length && contributorDetail[0]?.firstName && (
-						<Box className='drawer-field-bottom'>
-							<Box className='user-info'>
+						<div className='drawer-field-bottom'>
+							<div className='user-info'>
 								<UserAvatarGroup
 									contributorDetails={contributorDetail}
 									avatarClassName='contributor-people-img'
@@ -369,21 +368,25 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 									max={1}
 								/>
 								{contributorDetail && contributorDetail.length ? (
-									<Box className='user-info-details'>
-										<Typography variant='h4'>{`${contributorDetail[0]?.firstName} ${contributorDetail[0]?.lastName}`}</Typography>
-										<Typography variant='subtitle2'>{contributorDetail[0]?.designation}</Typography>
-									</Box>
+									<div className='user-info-details'>
+										<h4>{`${contributorDetail[0]?.firstName} ${contributorDetail[0]?.lastName}`}</h4>
+										<p className='subtitle2'>{contributorDetail[0]?.designation}</p>
+									</div>
 								) : (
 									<> </>
 								)}
-							</Box>
-						</Box>
+							</div>
+						</div>
 					)}
 					{1 && (
-						<Box className='drawer-input-field helperText-bottom' id={'obj-name'}>
-							<TextField
+						<div className='drawer-input-field helperText-bottom' id={'obj-name'}>
+							<label>{t('objective')}</label>
+							<textarea
 								value={krContributorDetail?.objectiveName || ''}
 								id={'obj-name-field'}
+								rows={2}
+								className='w-full'
+								aria-label='Objective'
 								onChange={(event: any) => {
 									const { value } = event.target;
 									setKRContributorDetail({ ...krContributorDetail, objectiveName: value });
@@ -393,30 +396,23 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 									});
 									setKRAttrDateError(defaultKRDateError);
 								}}
-								multiline
-								error={
-									(defaultKRDashboardDateError.type === 'objectiveName' && defaultKRDashboardDateError?.error) || ''
-								}
-								helperText={
-									(defaultKRDashboardDateError.type === 'objectiveName' && defaultKRDashboardDateError?.helperText && (
-										<>
-											<ErrorIcon />
-											{defaultKRDashboardDateError?.helperText}
-										</>
-									)) ||
-									''
-								}
-								rows={2}
-								label={t('objective')}
-								InputProps={{ 'aria-label': 'Objective', disableUnderline: true }}
-								fullWidth
 							/>
-						</Box>
+							{defaultKRDashboardDateError.type === 'objectiveName' && defaultKRDashboardDateError?.helperText && (
+								<span className='helper-text error'>
+									<ErrorIcon />
+									{defaultKRDashboardDateError?.helperText}
+								</span>
+							)}
+						</div>
 					)}
-					<Box className='drawer-input-field helperText-bottom' id={'kr-name'}>
-						<TextField
+					<div className='drawer-input-field helperText-bottom' id={'kr-name'}>
+						<label>{t('keyResult')}</label>
+						<textarea
 							value={krContributorDetail.keyResult}
 							id={'key-result-field'}
+							rows={2}
+							className='w-full'
+							aria-label='key result'
 							onChange={(event: any) => {
 								const { value } = event.target;
 								setKRContributorDetail({ ...krContributorDetail, keyResult: value });
@@ -426,28 +422,19 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 									keyResult: value,
 								});
 							}}
-							multiline
-							error={(defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.error) || ''}
-							helperText={
-								(defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.helperText && (
-									<>
-										<ErrorIcon />
-										{defaultKRDashboardDateError?.helperText}
-									</>
-								)) ||
-								''
-							}
-							rows={2}
-							label={t('keyResult')}
-							InputProps={{ 'aria-label': 'key result', disableUnderline: true }}
-							fullWidth
 						/>
-					</Box>
-					<Box className='drawer-input-field helperText-bottom'>
+						{defaultKRDashboardDateError.type === 'keyResult' && defaultKRDashboardDateError?.helperText && (
+							<span className='helper-text error'>
+								<ErrorIcon />
+								{defaultKRDashboardDateError?.helperText}
+							</span>
+						)}
+					</div>
+					<div className='drawer-input-field helperText-bottom'>
 						<KrWeight keyAttribute={keyAttribute} {...props} viewOnly={true} />
-					</Box>
-					<Box className='drawer-input-field drawer-date-field helperText-bottom'>
-						<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
+					</div>
+					<div className='drawer-input-field drawer-date-field helperText-bottom'>
+						<label>{t('setATimeframe')}</label>
 						<ReactDateRangePicker
 							type={'AddContributor'}
 							currentCycleEndDate={new Date(keyAttribute?.dueDate || keyData?.dueDate || new Date())}
@@ -486,9 +473,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							showBottomText={true}
 							selectedCycleDetails={props.userSelectedCycle}
 						/>
-					</Box>
+					</div>
 					{!hideKrConfidence && (
-						<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+						<div className='drawer-input-field drawer-date-field helperText-bottom'>
 							<KrConfidence
 								{...props}
 								confidenceLabel={true}
@@ -506,24 +493,24 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								confidenceValue={krContributorDetail.confidenceId}
 								showWeekelyTrend={false}
 							/>
-						</Box>
+						</div>
 					)}
-					<Box className='drawer-input-field kr-measure-unit become-measure-unit'>
-						<FormLabel component='legend'>
+					<div className='drawer-input-field kr-measure-unit become-measure-unit'>
+						<label>
 							{t('manageProgress')}
-							<Typography className='short-des-text'>
+							<span className='short-des-text'>
 								{krContributorDetail?.isGroupTarget ? t('becomeContributorGroupTargetMessage') : null}
-							</Typography>
+							</span>
 							{/* {!krContributorDetail?.isGroupTarget ? (
-								<Typography className='short-des-text'>
+								<span className='short-des-text'>
 									({t('ownerStartLabel')}: {krContributorDetail.historyStartValue}, {t('ownerTargetLabel')}:{' '}
 									{krContributorDetail.historyTargetValue})
-								</Typography>
+								</span>
 							) : (
 								<></>
 							)} */}
-						</FormLabel>
-						<Box display='flex'>
+						</label>
+						<div className='flex'>
 							<OKRButton
 								className={`measure-btn active`}
 								id={`measure-btn-${selectedMetric && selectedMetric?.name}`}
@@ -548,119 +535,83 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							{selectedMetric?.name === 'NoUnits' || selectedMetric?.name === 'Boolean' ? (
 								<></>
 							) : (
-								<Box className='kr-metrics-fileds kr-parent-target' id={'error-occur'}>
-									<Box className='kr-metrics-fileds-inner'>
-										<TextField
-											disabled={isStartTargetDisable()}
-											value={krContributorDetail.startValue || ''}
-											className='current-value helperText-bottom target-txt-column'
-											id='kr-contributor-start-value'
-											label={t('start')}
-											placeholder={keyData.currencyId === 1 ? '0' : '0'}
-											fullWidth
-											error={
-												(defaultKRDashboardDateError.type === 'startValue' && defaultKRDashboardDateError?.error) || ''
-											}
-											helperText={
-												(defaultKRDashboardDateError.type === 'startValue' &&
-													defaultKRDashboardDateError?.helperText && (
-														<>
-															<ErrorIcon />
-															{defaultKRDashboardDateError?.helperText}
-														</>
-													)) ||
-												''
-											}
-											onChange={(event: any) => {
-												handelStartValueChange(event);
-											}}
-											InputLabelProps={{
-												shrink: true,
-											}}
-											name={selectedMetric.name !== 'Percentage' ? 'currency' : ''}
-											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-											InputProps={{
-												...(selectedMetric.name !== 'Percentage' && {
-													inputComponent: NumberFormatComponent,
-												}),
-												startAdornment: (
-													<InputAdornment position='start'>
-														{selectedMetric.name === 'Percentage' ? (
-															<PercentageIcon />
-														) : selectedMetric.name === 'Numbers' ? (
-															<NumbersIcon />
-														) : (
-															getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')
-														)}
-													</InputAdornment>
-												),
-											}}
-										/>
-										<Box className='matrics-field-seprator' component='span'>
-											{'/'}
-										</Box>
-										<TextField
-											disabled={isStartTargetDisable()}
-											value={krContributorDetail.targetValue || ''}
-											className='target-value helperText-bottom target-txt-column'
-											id='kr-contributor-target-value'
-											label={t('target')}
-											placeholder={keyData.currencyId === 1 ? '0' : '0'}
-											fullWidth
-											error={
-												(defaultKRDashboardDateError.type === 'targetValue' && defaultKRDashboardDateError?.error) || ''
-											}
-											helperText={
-												(defaultKRDashboardDateError.type === 'targetValue' &&
-													defaultKRDashboardDateError?.helperText && (
-														<>
-															<ErrorIcon />
-															{defaultKRDashboardDateError?.helperText}
-														</>
-													)) ||
-												''
-											}
-											onChange={(event: any) => {
-												setKRAttrDateError(defaultKRDateError);
-												handelTargetValueChange(event);
-											}}
-											InputLabelProps={{
-												shrink: true,
-											}}
-											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-											name={selectedMetric.name !== 'Percentage' ? 'currency' : ''}
-											InputProps={{
-												...(selectedMetric.name !== 'Percentage' && {
-													inputComponent: NumberFormatComponent,
-												}),
-												startAdornment: (
-													<InputAdornment position='start'>
-														{selectedMetric.name === 'Percentage' ? (
-															<PercentageIcon />
-														) : selectedMetric.name === 'Numbers' ? (
-															<NumbersIcon />
-														) : (
-															getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')
-														)}
-													</InputAdornment>
-												),
-											}}
-										/>
-									</Box>
-									<Box className='group-target-value'>
-										<Typography className='short-des-text'>
+								<div className='kr-metrics-fileds kr-parent-target' id={'error-occur'}>
+									<div className='kr-metrics-fileds-inner'>
+										<div className='current-value helperText-bottom target-txt-column'>
+											<label htmlFor='kr-contributor-start-value'>{t('start')}</label>
+											<div className='input-with-icon'>
+												{selectedMetric.name === 'Percentage' ? (
+													<PercentageIcon />
+												) : selectedMetric.name === 'Numbers' ? (
+													<NumbersIcon />
+												) : (
+													getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')
+												)}
+												<input
+													disabled={isStartTargetDisable()}
+													value={krContributorDetail.startValue || ''}
+													id='kr-contributor-start-value'
+													type='text'
+													placeholder={keyData.currencyId === 1 ? '0' : '0'}
+													maxLength={Enums.MAX_LENGTH_CURRENT_TARGET as number}
+													onChange={(event: any) => {
+														handelStartValueChange(event);
+													}}
+												/>
+											</div>
+											{defaultKRDashboardDateError.type === 'startValue' && defaultKRDashboardDateError?.helperText && (
+												<span className='helper-text error'>
+													<ErrorIcon />
+													{defaultKRDashboardDateError?.helperText}
+												</span>
+											)}
+										</div>
+										<span className='matrics-field-seprator'>{'/'}</span>
+										<div className='target-value helperText-bottom target-txt-column'>
+											<label htmlFor='kr-contributor-target-value'>{t('target')}</label>
+											<div className='input-with-icon'>
+												{selectedMetric.name === 'Percentage' ? (
+													<PercentageIcon />
+												) : selectedMetric.name === 'Numbers' ? (
+													<NumbersIcon />
+												) : (
+													getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')
+												)}
+												<input
+													disabled={isStartTargetDisable()}
+													value={krContributorDetail.targetValue || ''}
+													id='kr-contributor-target-value'
+													type='text'
+													placeholder={keyData.currencyId === 1 ? '0' : '0'}
+													maxLength={Enums.MAX_LENGTH_CURRENT_TARGET as number}
+													onChange={(event: any) => {
+														setKRAttrDateError(defaultKRDateError);
+														handelTargetValueChange(event);
+													}}
+												/>
+											</div>
+											{defaultKRDashboardDateError.type === 'targetValue' && defaultKRDashboardDateError?.helperText && (
+												<span className='helper-text error'>
+													<ErrorIcon />
+													{defaultKRDashboardDateError?.helperText}
+												</span>
+											)}
+										</div>
+									</div>
+									<div className='group-target-value'>
+										<span className='short-des-text'>
 											{t('ownerStartLabel')}: {krContributorDetail.historyStartValue}
-										</Typography>
-										<Typography className='short-des-text'>
+										</span>
+										<span className='short-des-text'>
 											{t('ownerTargetLabel')}: {krContributorDetail.historyTargetValue}
-										</Typography>
-									</Box>
-								</Box>
+										</span>
+									</div>
+								</div>
 							)}
-						</Box>
-					</Box>
+						</div>
+					</div>
 				</form>
-			</Box>
+			</div>
 		);
 	};
 	return <Fragment>{type === 1 || type === 3 ? getBecomeAContributor() : <>{getBecomeAContributor()}</>}</Fragment>;

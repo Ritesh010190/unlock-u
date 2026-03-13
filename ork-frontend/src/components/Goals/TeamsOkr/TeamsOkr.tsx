@@ -1,10 +1,10 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import noRecordFound from '../../../images/search-placeholder.svg';
-import { Avatar, Box, Typography, Tooltip } from '@material-ui/core';
+import { NativeTooltip as Tooltip } from '../utils/NativeMui';
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { EditTreeIcon } from '../../../config/svg/CommonSvg';
-import { ClickAwayListener } from '@material-ui/core';
-import AlertDialog from '../../Common/Dialog';
+import { useClickAway } from '../hooks/useClickAway';
+import AlertDialog from '../common/GoalsDialog';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
@@ -88,6 +88,9 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		}
 	}, [props.onboardingCount]);
 	const inputRefOkrDescription: any = useRef();
+
+	const clickAwayRef = useClickAway<HTMLDivElement>(handleClose);
+
 	/*useEffect(() => {
 		if (open) {
 			setAnchorElCallouts && setAnchorElCallouts(inputRefOkrDescription.current);
@@ -114,24 +117,20 @@ export const TeamsOkr: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			{open ? (
-				<Box className=' teamPopover'>
-					<ClickAwayListener onClickAway={handleClose}>
-						<Typography
-							component='div'
-							ref={inputRefOkrDescription}
-							className='contributors contibutor-score teams-data'
-						>
-							<Box className='tree-view-popover'>
+				<div className=' teamPopover'>
+					<div ref={clickAwayRef}>
+						<div ref={inputRefOkrDescription} className='contributors contibutor-score teams-data'>
+							<div className='tree-view-popover'>
 								{treeNodesData !== null && treeNodesData.length > 0 ? (
-									<Box>
-										<Box className='k-treeview' id='custom-scroll'>
+									<div>
+										<div className='k-treeview' id='custom-scroll'>
 											{props.myTeams && props.myTeams.length > 0 && (
-												<Typography className='team-tag-popover'>{t('myTeamsLabel')}</Typography>
+												<p className='team-tag-popover'>{t('myTeamsLabel')}</p>
 											)}
 											{treeNodesData.map((item: any) => (
 												<Fragment>
 													{item.isMyTeam && (
-														<Box
+														<div
 															className={`teamsRow ${
 																selectedTeams.length > 0 && selectedTeams[0].id === item.id ? 'e-active' : ''
 															} `}
@@ -142,14 +141,14 @@ export const TeamsOkr: React.FC<any> = (props) => {
 														>
 															{item.membersCount === undefined || parseInt(item.membersCount) === 0 ? (
 																<Tooltip arrow title={t('teamsZeroMember')}>
-																	<Box>
+																	<div>
 																		<UserInfo userInfo={item} chartProps={props} />
-																	</Box>
+																	</div>
 																</Tooltip>
 															) : (
 																<UserInfo userInfo={item} chartProps={props} />
 															)}
-														</Box>
+														</div>
 													)}
 												</Fragment>
 											))}
@@ -159,7 +158,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 													{treeNodesData.map((item: any) => (
 														<Fragment>
 															{!item.isMyTeam && (
-																<Box
+																<div
 																	className={`teamsRow ${
 																		selectedTeams.length > 0 && selectedTeams[0].id == item.id ? 'e-active' : ''
 																	} `}
@@ -170,32 +169,30 @@ export const TeamsOkr: React.FC<any> = (props) => {
 																>
 																	{item.membersCount === undefined || parseInt(item.membersCount) === 0 ? (
 																		<Tooltip arrow title={t('teamsZeroMember')}>
-																			<Box>
+																			<div>
 																				<UserInfo userInfo={item} chartProps={props} />
-																			</Box>
+																			</div>
 																		</Tooltip>
 																	) : (
 																		<UserInfo userInfo={item} chartProps={props} />
 																	)}
-																</Box>
+																</div>
 															)}
 														</Fragment>
 													))}
 												</Fragment>
 											)}
-										</Box>
-									</Box>
+										</div>
+									</div>
 								) : teamsLoading ? (
-									<Box className='teams-loader'>
+									<div className='teams-loader'>
 										<span>{t('loading')}</span>
-									</Box>
+									</div>
 								) : teamDetails && teamDetails.length === 0 ? (
-									<Box className='search-no-record-global owner-search' display='flex' justifyContent='center'>
-										<Box className='no-record-message' textAlign='center'>
-											<Typography variant='h2' component='h2'>
-												{t('NoRecord')}
-											</Typography>
-											<Typography>{t('allDone')}</Typography>
+									<div className='search-no-record-global owner-search flex justify-center'>
+										<div className='no-record-message text-center'>
+											<h2>{t('NoRecord')}</h2>
+											<p>{t('allDone')}</p>
 											<AnimatedIcon
 												className='no-record-img'
 												width='250'
@@ -203,30 +200,34 @@ export const TeamsOkr: React.FC<any> = (props) => {
 												alt={t('globalSearchNoRecord')}
 												imagePath={noRecordFound}
 											/>
-										</Box>
-									</Box>
+										</div>
+									</div>
 								) : (
 									<NoSearchRecord />
 								)}
-							</Box>
-						</Typography>
-					</ClickAwayListener>
-				</Box>
+							</div>
+						</div>
+					</div>
+				</div>
 			) : (
 				<span></span>
 			)}
 			{showChips && selectedTeams.length > 0 ? (
 				<Fragment>
-					<Box className='user-team-wrap'>
+					<div className='user-team-wrap'>
 						{selectedTeams.map((element: any, index: any) => {
 							let selectedTags = (
-								<Box className='user-info user-team-info'>
-									<Box id={`team-avatar-${element.id}`} className='user-img'>
+								<div className='user-info user-team-info'>
+									<div id={`team-avatar-${element.id}`} className='user-img'>
 										{element && element.imagePath ? (
-											<Avatar className='avatar-default' alt={`${element.fullname}`} src={element.imagePath} />
+											<img
+												className='avatar-default rounded-full'
+												alt={`${element.fullname}`}
+												src={element.imagePath}
+											/>
 										) : (
-											<Avatar
-												className='avatar-default'
+											<span
+												className='avatar-default rounded-full'
 												style={{
 													backgroundColor: getRandomBackgroundColor(element?.backGroundColorCode),
 													color: getRandomColor(element?.colorCode),
@@ -237,14 +238,12 @@ export const TeamsOkr: React.FC<any> = (props) => {
 													lastName: '',
 													fullName: element.fullname,
 												})}
-											</Avatar>
+											</span>
 										)}
-									</Box>
-									<Box className='user-info-details'>
-										<Typography id={`team-fullname-${element.id}`} variant='h4'>
-											{element.fullname}
-										</Typography>
-										<Typography id={`team-count-${element.id}`} variant='subtitle2'>
+									</div>
+									<div className='user-info-details'>
+										<h4 id={`team-fullname-${element.id}`}>{element.fullname}</h4>
+										<h6 id={`team-count-${element.id}`}>
 											{element.teamMembersCount !== undefined && element.teamMembersCount !== 0 ? (
 												<span className='secondary-text-span'>{element.teamMembersCount} Members</span>
 											) : element.membersCount !== undefined && element.membersCount !== 0 ? (
@@ -252,9 +251,9 @@ export const TeamsOkr: React.FC<any> = (props) => {
 											) : (
 												<span className='secondary-text-span no-member'>No Member</span>
 											)}
-										</Typography>
-									</Box>
-								</Box>
+										</h6>
+									</div>
+								</div>
 							);
 							if (index < 4) {
 								if (editEnabled) {
@@ -280,7 +279,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 								}
 							}
 						})}
-					</Box>
+					</div>
 				</Fragment>
 			) : (
 				<span></span>
@@ -301,13 +300,14 @@ export const TeamsOkr: React.FC<any> = (props) => {
 export const UserInfo = (props: any) => {
 	let kr = props.userInfo;
 	return (
-		<Box className='user-team-wrap'>
-			<Box className='user-info user-team-info'>
-				<Box id={`team-img-${kr.id}`} className='user-img'>
+		<div className='user-team-wrap'>
+			<div className='user-info user-team-info'>
+				<div id={`team-img-${kr.id}`} className='user-img'>
 					{kr && kr.imagePath ? (
-						<Avatar alt={`${kr.fullname}`} src={kr.imagePath} />
+						<img className='rounded-full' alt={`${kr.fullname}`} src={kr.imagePath} />
 					) : (
-						<Avatar
+						<span
+							className='rounded-full'
 							style={{
 								backgroundColor: getRandomBackgroundColor(kr.backGroundColorCode),
 								color: getRandomColor(kr.colorCode),
@@ -318,15 +318,13 @@ export const UserInfo = (props: any) => {
 								lastName: '',
 								fullName: kr.fullname,
 							})}
-						</Avatar>
+						</span>
 					)}
-				</Box>
+				</div>
 
-				<Box className='user-info-details'>
-					<Typography id={`team-name-${kr.id}`} variant='h4'>
-						{kr.fullname}
-					</Typography>
-					<Typography id={`team-member-${kr.id}`} className='secondary-text-div' variant='subtitle2'>
+				<div className='user-info-details'>
+					<h4 id={`team-name-${kr.id}`}>{kr.fullname}</h4>
+					<h6 id={`team-member-${kr.id}`} className='secondary-text-div'>
 						{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams(s)</span> : ''}
 						{kr.membersCount !== undefined && kr.teamCount !== undefined ? (
 							<span className='secondary-text-span'> | </span>
@@ -338,11 +336,10 @@ export const UserInfo = (props: any) => {
 						) : (
 							<span className='secondary-text-span'>No Member</span>
 						)}
-					</Typography>
+					</h6>
 					{kr.secondaryText && (
-						<Typography
+						<p
 							className='team-text-span'
-							variant='body2'
 							style={{
 								backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
 								color: getRandomColor(kr.parentTeamColorCode),
@@ -350,10 +347,10 @@ export const UserInfo = (props: any) => {
 							id={`team-parent-${kr.id}`}
 						>
 							{kr.secondaryText}
-						</Typography>
+						</p>
 					)}
-				</Box>
-			</Box>
-		</Box>
+				</div>
+			</div>
+		</div>
 	);
 };

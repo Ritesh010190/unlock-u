@@ -157,9 +157,6 @@
 			background: transparent !important;
 		}
 
-		.MuiTouchRipple-root {
-			display: none;
-		}
 	}
 	.import-obj-col {
 		padding-right: 15px;
@@ -531,9 +528,6 @@
 						path {
 							fill: $color-primary1;
 						}
-					}
-					.MuiTouchRipple-root {
-						display: none;
 					}
 				}
 			}

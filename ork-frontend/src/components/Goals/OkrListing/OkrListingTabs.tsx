@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import { Badge, Box, List, ListItem, ListItemAvatar, ListItemText, Tab, Tabs, Tooltip } from '@material-ui/core';
+import { NativeTabs as Tabs, NativeTab as Tab, NativeTooltip as Tooltip } from '../utils/NativeMui';
 import { ObjectiveIcon, TeamIcon, DirectReportsIcon, CheckInsIcon, ArchiveIcon } from '../../../config/svg/MyGoalSvg';
 import { AddIconSvg, AlertInfoIcon, DashIcon, InfoIcon, OrgChartIcon } from '../../../config/svg/CommonSvg';
-import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
+import { PopperMenu } from '../common/GoalsPopperMenu';
 import { BottomArrowIcon, ResetTypeIcon } from '../../../config/svg/CommonSvgIcon';
 import { Enums } from '../../../config/enums';
 import { supportModuleAlignGoals, supportModuleAlignOkr } from '../../Admin/AdminConstant';
@@ -15,15 +15,15 @@ export const OkrTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
 
 	return (
-		<Box
+		<div
 			role='tabpanel'
 			hidden={value !== index}
 			id={`align-tabpanel-${index}`}
 			aria-labelledby={value === index ? `align-tab-${index}` : undefined}
 			{...other}
 		>
-			{value === index && <Box p={0}>{children}</Box>}
-		</Box>
+			{value === index && <div>{children}</div>}
+		</div>
 	);
 };
 
@@ -82,7 +82,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 								{showArchiveList ? (
 									t('archive')
 								) : (
-									<Box className='btn-text-wrap'>
+									<div className='btn-text-wrap'>
 										{/* {props.confidenceAlertData?.isNewOkrAlert || props.confidenceAlertData?.isConfidenceAlert ? ( */}
 										{/* {props.confidenceAlertData?.isNewOkrAlert ? ( */}
 										<Tooltip
@@ -100,11 +100,11 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 											}
 										>
 											{goalConversationAlert?.isConversationRedDotAlert && tabValue !== 6 ? (
-												<Badge
-													className={'badge-icon okr-badge-icon'}
-													overlap='rectangular'
-													badgeContent={<AlertInfoIcon />}
-												></Badge>
+												<span className='MuiBadge-root badge-icon okr-badge-icon'>
+													<span className='MuiBadge-badge'>
+														<AlertInfoIcon />
+													</span>
+												</span>
 											) : (
 												<></>
 											)}
@@ -113,7 +113,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 											''
 										)} */}
 										{t('myOkrsLabel')}
-									</Box>
+									</div>
 								)}
 								{props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID && (
 									<span className='arrowIcon' onClick={handleClick} id='my-okr-dropdown-icon'>
@@ -192,7 +192,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 					<Tab
 						value={6}
 						label={
-							<Box className='btn-text-wrap'>
+							<div className='btn-text-wrap'>
 								{goalConversationAlert?.isConversationRedDotAlert && tabValue !== 6 && (
 									<Tooltip
 										placement='top'
@@ -200,15 +200,15 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 										classes={{ popper: 'tooltip-alert' }}
 										title={goalConversationAlert.conversationRedDotAlert + ' new goal message(s)'}
 									>
-										<Badge
-											className={'badge-icon okr-badge-icon'}
-											overlap='rectangular'
-											badgeContent={<AlertInfoIcon />}
-										></Badge>
+										<span className='MuiBadge-root badge-icon okr-badge-icon'>
+											<span className='MuiBadge-badge'>
+												<AlertInfoIcon />
+											</span>
+										</span>
 									</Tooltip>
 								)}
 								{t('myGoalsLabel')}
-							</Box>
+							</div>
 						}
 						{...a11yProps(6)}
 						id={`align-tab-6`}
@@ -243,7 +243,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 				{...props}
 				children={
 					<>
-						<ListItem
+						<li
 							onClick={(e: any) => {
 								showHideArchiveList(0);
 								handleClose(e);
@@ -252,12 +252,12 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 							className={tabValue === 0 && showArchiveList === false ? 'active' : ''}
 							id='my-okr-link'
 						>
-							<ListItemAvatar>
+							<div className='list-item-avatar'>
 								<ObjectiveIcon />
-							</ListItemAvatar>
-							<ListItemText primary={t('myOkrsLabel')} />
-						</ListItem>
-						<ListItem
+							</div>
+							<span>{t('myOkrsLabel')}</span>
+						</li>
+						<li
 							onClick={(e: any) => {
 								showHideArchiveList(1);
 								handleClose(e);
@@ -266,33 +266,33 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 							className={showArchiveList === true ? 'active' : ''}
 							id='archive-link'
 						>
-							<ListItemAvatar>
+							<div className='list-item-avatar'>
 								<ArchiveIcon />
-							</ListItemAvatar>
-							<ListItemText primary={t('archive')} />
-						</ListItem>
+							</div>
+							<span>{t('archive')}</span>
+						</li>
 					</>
 				}
 			></PopperMenu>
 
 			{tabValue === 4 ? (
-				<Box className='chart-zoom-buttons'>
+				<div className='chart-zoom-buttons'>
 					<Tooltip arrow title={t('zoomInLabel')} placement={'left-end'}>
-						<button className='zoom-button' id='zoom-in'>
+						<button type='button' className='zoom-button' id='zoom-in'>
 							<AddIconSvg />
 						</button>
 					</Tooltip>
 					<Tooltip arrow title={t('zoomOutLabel')} placement={'left-end'}>
-						<button className='zoom-button' id='zoom-out'>
+						<button type='button' className='zoom-button' id='zoom-out'>
 							<DashIcon />
 						</button>
 					</Tooltip>
 					<Tooltip arrow title={t('resetLabel')} placement={'left-end'}>
-						<button className='zoom-button reset-btn' id='zoom-extent'>
+						<button type='button' className='zoom-button reset-btn' id='zoom-extent'>
 							<ResetTypeIcon />
 						</button>
 					</Tooltip>
-				</Box>
+				</div>
 			) : (
 				<></>
 			)}

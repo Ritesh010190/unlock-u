@@ -1,12 +1,13 @@
 import React, { useState, useEffect, Fragment, useCallback } from 'react';
-import { InputBase, Tabs, Tab, ClickAwayListener, Box, Typography, Avatar, Tooltip } from '@material-ui/core';
+import { NativeTabs as Tabs, NativeTab as Tab, NativeTooltip as Tooltip } from './utils/NativeMui';
+import { useClickAway } from './hooks/useClickAway';
 import { SearchIcon, LinkDeleteIcon, SearchBlueIcon, LinkTeamIcon } from '../../config/svg/CommonSvg';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import _ from 'lodash';
 import { Enums } from '../../config/enums';
 import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { OKRButton } from '../Common/OKRButton';
+import { OKRButton } from './common/GoalsButton';
 
 export const LinkObjectivePopover: React.FC<any> = (props) => {
 	const {
@@ -74,6 +75,8 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 			setCurrentPage(1);
 		}
 	};
+
+	const clickAwayRef = useClickAway<HTMLDivElement>(handleClose);
 
 	const onSelectedUser = (selected: any) => {
 		if (selected && selected.employeeId) {
@@ -182,199 +185,196 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Box id='objective-link'>
-			<Box className={` ${linkObjectiveOpen ? 'link-objective-scroll' : ''}`}>
+		<div id='objective-link'>
+			<div className={` ${linkObjectiveOpen ? 'link-objective-scroll' : ''}`}>
 				{linkObjectiveOpen ? (
-					<Box className='link-objective-popover'>
-						<ClickAwayListener onClickAway={handleClose}>
-							<Box className='link_objective_main'>
-								{hideList && initial.selected !== null ? (
-									<Fragment>
-										<Box className='user-info selected-user-link'>
-											<Box className='user-img'>
-												{initial.selected.imagePath ? (
-													<Avatar src={initial.selected.imagePath} />
-												) : (
-													<Avatar
-														style={{
-															backgroundColor: getRandomBackgroundColor(initial.selected.backGroundColorCode),
-															color: getRandomColor(initial.selected.colorCode),
-														}}
-													>
-														{getUserName(initial.selected)}
-													</Avatar>
-												)}
-											</Box>
-											<Box className='user-info-details'>
-												<Box className='user-info-label'>
-													<Typography variant='h4' key={initial.selected.employeeId}>
-														<Box>{`${initial.selected.firstName} ${initial.selected.lastName}`}</Box>
-													</Typography>
-													<Typography variant='subtitle2' color='textSecondary'>
-														{initial.selected.designation}
-													</Typography>
-												</Box>
-											</Box>
-											<Box
-												className='search-user-close-icon'
+					<div className='link-objective-popover'>
+						<div ref={clickAwayRef} className='link_objective_main'>
+							{hideList && initial.selected !== null ? (
+								<Fragment>
+									<div className='user-info selected-user-link'>
+										<div className='user-img'>
+											{initial.selected.imagePath ? (
+												<img className='rounded-full' src={initial.selected.imagePath} alt='' />
+											) : (
+												<span
+													className='rounded-full'
+													style={{
+														backgroundColor: getRandomBackgroundColor(initial.selected.backGroundColorCode),
+														color: getRandomColor(initial.selected.colorCode),
+													}}
+												>
+													{getUserName(initial.selected)}
+												</span>
+											)}
+										</div>
+										<div className='user-info-details'>
+											<div className='user-info-label'>
+												<h4 key={initial.selected.employeeId}>
+													<div>{`${initial.selected.firstName} ${initial.selected.lastName}`}</div>
+												</h4>
+												<span>{initial.selected.designation}</span>
+											</div>
+										</div>
+										<div
+											className='search-user-close-icon'
+											onClick={(e) => {
+												clearSearch();
+												setfilteredList([]);
+												linkSelected(null);
+												fetchUserObjectiveList(null);
+												setHideList(true);
+											}}
+										>
+											<LinkDeleteIcon />
+										</div>
+									</div>
+								</Fragment>
+							) : (
+								<div className='search-link-objective'>
+									<div className='search-btn no-border'>
+										<div className='search-icon'>{searchValue !== '' ? <SearchBlueIcon /> : <SearchIcon />}</div>
+										<input
+											type='text'
+											placeholder='Search employee'
+											className='search-area objective-search no-border'
+											autoFocus={true}
+											onChange={(e) => handleInputThrottled(e.target.value)}
+											onKeyDown={(e: any) => {
+												if (e.keyCode === 13 && initial?.options?.length === 1) {
+													onSelectedUser(initial.options[0]);
+												}
+											}}
+											value={searchValue}
+											id='search-emp'
+										/>
+										{searchValue && searchValue.trim().length > 0 && (
+											<span
 												onClick={(e) => {
 													clearSearch();
-													setfilteredList([]);
-													linkSelected(null);
-													fetchUserObjectiveList(null);
 													setHideList(true);
 												}}
 											>
 												<LinkDeleteIcon />
-											</Box>
-										</Box>
-									</Fragment>
+											</span>
+										)}
+									</div>
+								</div>
+							)}
+							<div className={` ${hideList ? 'disp-none' : ''} link-objective-search-users`} id='custom-scroll'>
+								{initial.options.length > 0 ? (
+									initial.options.map((option: any) => {
+										return (
+											<Fragment>
+												<div
+													onClick={(e) => onSelectedUser(option)}
+													className='user-info'
+													id={`search-user-${option.employeeId}`}
+												>
+													<div className='user-img'>
+														{option.imagePath ? (
+															<img className='rounded-full' src={option.imagePath} alt='' />
+														) : (
+															<span
+																className='rounded-full'
+																style={{
+																	backgroundColor: getRandomBackgroundColor(option.backGroundColorCode),
+																	color: getRandomColor(option.colorCode),
+																}}
+															>
+																{getUserName(option)}
+															</span>
+														)}
+													</div>
+													<div className='user-info-details'>
+														<div className='user-info-label'>
+															<h4 key={option.employeeId} className='info-details'>
+																{`${option.firstName} ${option.lastName}`}
+															</h4>
+															<span>{option.designation}</span>
+														</div>
+													</div>
+												</div>
+												{/* {roleData && roleData?.totalPages !== props.pageIndex && roleData?.roleId > 0 && ( */}
+												{/* )} */}
+											</Fragment>
+										);
+									})
+								) : searchValue !== '' ? (
+									<NoRecordFound />
 								) : (
-									<Box className='search-link-objective'>
-										<div className='search-btn no-border'>
-											<div className='search-icon'>{searchValue !== '' ? <SearchBlueIcon /> : <SearchIcon />}</div>
-											<InputBase
-												placeholder={'Search employee'}
-												className='search-area objective-search no-border'
-												autoFocus={true}
-												onChange={(e) => handleInputThrottled(e.target.value)}
-												onKeyDown={(e: any) => {
-													if (e.keyCode === 13 && initial?.options?.length === 1) {
-														onSelectedUser(initial.options[0]);
-													}
-												}}
-												value={searchValue}
-												id='search-emp'
-											/>
-											{searchValue && searchValue.trim().length > 0 && (
-												<span
-													onClick={(e) => {
-														clearSearch();
-														setHideList(true);
+									''
+								)}
+								{initial.totalPages !== currentPage && (
+									<div className='alignCenter flex justify-center'>
+										<OKRButton
+											id='load-more'
+											className='btn-link'
+											handleClick={() => {
+												setCurrentPage(currentPage + 1);
+											}}
+											text={'Display additional results...'}
+										></OKRButton>
+									</div>
+								)}
+							</div>
+							<div className='linking-objective-content'>
+								{initial.selected === null && (
+									<div className={` ${!hideList ? 'blur-list' : ''} link-objective-tabs`}>
+										<Tabs className='okr-tabs' aria-label='OKR Tabs'>
+											<Tab icon={<LinkTeamIcon />} value={2} label='My Team' />
+										</Tabs>
+									</div>
+								)}
+								<div className={` ${!hideList ? 'blur-list' : ''} link_objective_data`} id='custom-scroll'>
+									{filteredList.length > 0 && !linkObjectiveLoading ? (
+										<ul className='objective-ul'>
+											{filteredList.map((item: any) => (
+												<li
+													className={`objective-li ${item.objectiveId === selectedLink ? 'active' : ''}`}
+													id={`objective-li-${item.objectiveId}`}
+													onClick={() => {
+														linkSelected(item);
+														setLinkObjectiveOpen(false);
 													}}
 												>
-													<LinkDeleteIcon />
-												</span>
-											)}
-										</div>
-									</Box>
-								)}
-								<Box className={` ${hideList ? 'disp-none' : ''} link-objective-search-users`} id='custom-scroll'>
-									{initial.options.length > 0 ? (
-										initial.options.map((option: any) => {
-											return (
-												<Fragment>
-													<Box
-														onClick={(e) => onSelectedUser(option)}
-														className='user-info'
-														id={`search-user-${option.employeeId}`}
-													>
-														<Box className='user-img'>
-															{option.imagePath ? (
-																<Avatar src={option.imagePath} />
-															) : (
-																<Avatar
+													<span className='objective-label'>{item.objectiveName}</span>
+													<span className='objective-chips'>
+														{item.dueCycle && <span className='objective-chip quarter-chip'> {item.dueCycle}</span>}
+														{item.teamName && (
+															<Tooltip title={item.teamName} arrow>
+																<span
+																	className='objective-chip performance-chip'
 																	style={{
-																		backgroundColor: getRandomBackgroundColor(option.backGroundColorCode),
-																		color: getRandomColor(option.colorCode),
+																		backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																		color: getRandomColor(item?.colorCode),
 																	}}
 																>
-																	{getUserName(option)}
-																</Avatar>
-															)}
-														</Box>
-														<Box className='user-info-details'>
-															<Box className='user-info-label'>
-																<Typography variant='h4' key={option.employeeId} className='info-details'>
-																	{`${option.firstName} ${option.lastName}`}
-																</Typography>
-																<Typography variant='subtitle2' color='textSecondary'>
-																	{option.designation}
-																</Typography>
-															</Box>
-														</Box>
-													</Box>
-													{/* {roleData && roleData?.totalPages !== props.pageIndex && roleData?.roleId > 0 && ( */}
-													{/* )} */}
-												</Fragment>
-											);
-										})
-									) : searchValue !== '' ? (
-										<NoRecordFound />
+																	{' '}
+																	{item.teamName}
+																</span>
+															</Tooltip>
+														)}
+														{/*<span className='objective-chip management-chip'>	{item.performance}</span>*/}
+													</span>
+												</li>
+											))}
+										</ul>
+									) : linkObjectiveLoading ? (
+										<div className='teams-loader'>
+											<span>{t('loading')}</span>
+										</div>
 									) : (
-										''
+										<NoRecordFound />
 									)}
-									{initial.totalPages !== currentPage && (
-										<Box className='alignCenter' display={'flex'} justifyContent={'center'}>
-											<OKRButton
-												id='load-more'
-												className='btn-link'
-												handleClick={() => {
-													setCurrentPage(currentPage + 1);
-												}}
-												text={'Display additional results...'}
-											></OKRButton>
-										</Box>
-									)}
-								</Box>
-								<Box className='linking-objective-content'>
-									{initial.selected === null && (
-										<Box className={` ${!hideList ? 'blur-list' : ''} link-objective-tabs`}>
-											<Tabs className='okr-tabs' aria-label='OKR Tabs'>
-												<Tab icon={<LinkTeamIcon />} value={2} label='My Team' />
-											</Tabs>
-										</Box>
-									)}
-									<Box className={` ${!hideList ? 'blur-list' : ''} link_objective_data`} id='custom-scroll'>
-										{filteredList.length > 0 && !linkObjectiveLoading ? (
-											<ul className='objective-ul'>
-												{filteredList.map((item: any) => (
-													<li
-														className={`objective-li ${item.objectiveId === selectedLink ? 'active' : ''}`}
-														id={`objective-li-${item.objectiveId}`}
-														onClick={() => {
-															linkSelected(item);
-															setLinkObjectiveOpen(false);
-														}}
-													>
-														<Typography className='objective-label'>{item.objectiveName}</Typography>
-														<Typography className='objective-chips'>
-															{item.dueCycle && <span className='objective-chip quarter-chip'> {item.dueCycle}</span>}
-															{item.teamName && (
-																<Tooltip title={item.teamName} arrow>
-																	<span
-																		className='objective-chip performance-chip'
-																		style={{
-																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																			color: getRandomColor(item?.colorCode),
-																		}}
-																	>
-																		{' '}
-																		{item.teamName}
-																	</span>
-																</Tooltip>
-															)}
-															{/*<span className='objective-chip management-chip'>	{item.performance}</span>*/}
-														</Typography>
-													</li>
-												))}
-											</ul>
-										) : linkObjectiveLoading ? (
-											<div className='teams-loader'>
-												<span>{t('loading')}</span>
-											</div>
-										) : (
-											<NoRecordFound />
-										)}
-									</Box>
-								</Box>
-							</Box>
-						</ClickAwayListener>
-					</Box>
+								</div>
+							</div>
+						</div>
+					</div>
 				) : (
 					<span></span>
 				)}
-			</Box>
-		</Box>
+			</div>
+		</div>
 	);
 };

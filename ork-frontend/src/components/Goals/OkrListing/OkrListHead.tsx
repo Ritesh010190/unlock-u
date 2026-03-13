@@ -1,9 +1,8 @@
 import React from 'react';
-import { Box, Typography } from '@material-ui/core';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 //import './style.scss';
 import { useTranslation } from 'react-i18next';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRButton } from '../common/GoalsButton';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import { checkPermission } from '../../../config/rolePermission';
 import { createOkrs } from '../../Admin/AdminConstant';
@@ -44,7 +43,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 		getPermissionResult,
 		tabValue,
 		currentRoute,
-		isLocked
+		isLocked,
 	} = props;
 	const dispatch = useDispatch();
 	const userDetail: any = getUserDetails();
@@ -81,33 +80,27 @@ export const OkrListingHead: React.FC<any> = (props) => {
 		}
 	};
 	return (
-		<Box className='okr-listing-head pad-container'>
-			<Box className='okr-listing-head-left'>
-				<Box className='expand-all'>
+		<div className='okr-listing-head pad-container'>
+			<div className='okr-listing-head-left'>
+				<div className='expand-all'>
 					{myGoalList.length > 0 && (
 						<OKRButton
 							className={isExpandAll ? 'expand-all-inner collapse-active' : 'expand-all-inner'}
 							handleClick={() => {
 								showArchiveList ? expandCollapseAll(2) : expandCollapseAll(1);
 							}}
-							title={
-								<Typography variant='body2' className='expand-txt'>
-									{t('expandAndCollapseLabel')}
-								</Typography>
-							}
+							title={<span className='expand-txt'>{t('expandAndCollapseLabel')}</span>}
 							text={<RightArrowIcon />}
 						/>
 					)}
-					<Typography className='sort-obj-title' variant='h2'>
-						{t('OkrLabel')}
-					</Typography>
-				</Box>
-			</Box>
-			<Box className='okr-listing-head-right'>
+					<h2 className='sort-obj-title'>{t('OkrLabel')}</h2>
+				</div>
+			</div>
+			<div className='okr-listing-head-right'>
 				{!showAddGoal && isFutureCycle !== true && (
-					<Box className='goal-okr-filter alignment-map-filter'>
+					<div className='goal-okr-filter alignment-map-filter'>
 						{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
-					</Box>
+					</div>
 				)}
 				{tabValue === 0 || tabValue === 1 ? (
 					<OKRButton
@@ -119,8 +112,8 @@ export const OkrListingHead: React.FC<any> = (props) => {
 				) : (
 					<></>
 				)}
-{/* getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs)				{!isLocked ? (
- */}
+				{/* getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs)				{!isLocked ? (
+				 */}
 				{!isLocked ? (
 					currentRoute !== '/team-view' && (
 						<CreateAlignOkr
@@ -142,7 +135,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 				) : (
 					<></>
 				)}
-			</Box>
-		</Box>
+			</div>
+		</div>
 	);
 };

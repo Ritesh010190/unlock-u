@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Box } from '@material-ui/core';
-import { OKRDrawer } from '../../Common/OKRDrawer';
+import { OKRDrawer } from '../common/GoalsDrawer';
 import { ImportOKR } from '.';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { getUserDetails } from '../../../config/utils';
 
@@ -166,8 +165,8 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 					</>
 				}
 				children={
-					<Box className='drawer-inner-content'>
-						<Box className='drawer-content-panel'>
+					<div className='drawer-inner-content'>
+						<div className='drawer-content-panel'>
 							<ImportOKR
 								{...props}
 								okrKrSelectionData={okrKrSelectionData}
@@ -181,8 +180,8 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 								fromCreateImport={fromCreateImport}
 								titleValue={titleValue}
 							/>
-						</Box>
-					</Box>
+						</div>
+					</div>
 				}
 				isSaveButtonDisabled={Object.keys(okrKrSelectionData).length === 0 || importButtonDisabled}
 				moreButton={false}

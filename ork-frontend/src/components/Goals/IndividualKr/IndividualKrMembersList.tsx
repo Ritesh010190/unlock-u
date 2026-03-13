@@ -1,13 +1,13 @@
 import React, { Children, Fragment, useEffect, useRef, useState } from 'react';
-import { Avatar, Box, Typography, ListItem, Checkbox, ListItemIcon, ListItemText, List } from '@material-ui/core';
+import { NativeCheckbox as Checkbox } from '../utils/NativeMui';
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import _ from 'lodash';
-import { OKRDrawer } from '../../Common/OKRDrawer';
+import { OKRDrawer } from '../common/GoalsDrawer';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { useSnackbar } from 'notistack';
 import noColleaguesImg from '../../../images/search-no-colleagues.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
 import '../../../styles/pages/drawer/assignContributorPanel.scss';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -219,10 +219,10 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 					targetValue === 0 ? '' : { value: targetValue, icon: getCurrencyIconSpan(), krStartValue: krStartValue }
 				}
 				children={
-					<Box className='drawer-inner-content'>
-						<Box className='drawer-content-subpanel assign-contributor-panel-wrap'>
-							<Box className='assign-contributor-panel'>
-								<Box className='drawer-search-field' {...({ ref: letsAssignContributorTitle } as any)}>
+					<div className='drawer-inner-content'>
+						<div className='drawer-content-subpanel assign-contributor-panel-wrap'>
+							<div className='assign-contributor-panel'>
+								<div className='drawer-search-field' ref={letsAssignContributorTitle}>
 									<GlobalSearch
 										{...props}
 										module={'myGoal'}
@@ -233,22 +233,21 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 										customClass={'user-quick-search-type2'}
 										customId={'indv-member-src'}
 									/>
-								</Box>
+								</div>
 
 								{completeOrgData != null && completeOrgData.length > 0 ? (
 									<Fragment>
-										<Box className='teams-nested-list'>
-											<List component='div' disablePadding className='assigned-team-list'>
+										<div className='teams-nested-list'>
+											<div className='assigned-team-list'>
 												{completeOrgData != null && completeOrgData.length > 0 ? (
 													completeOrgData.map((child: any) => (
-														<ListItem
+														<div
 															id={`custom-scroll-id-${child.id}`}
-															button
 															className={`${
 																child.isKrOwner || child.isAlreadyAligned === true ? 'already-aligned-child' : ''
 															}`}
 														>
-															<ListItemIcon>
+															<span className='list-item-icon'>
 																<Checkbox
 																	icon={<BorderCheckboxIcon />}
 																	checkedIcon={<CheckedIcon />}
@@ -259,28 +258,26 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 																	}}
 																	disabled={child.isKrOwner || child.isAlreadyAligned === true ? true : false}
 																/>
-															</ListItemIcon>
-															<ListItemText>
+															</span>
+															<span>
 																<UserInfo {...props} userInfo={child} chartProps={props} />
-															</ListItemText>
-														</ListItem>
+															</span>
+														</div>
 													))
 												) : (
 													<></>
 												)}
-											</List>
-										</Box>
+											</div>
+										</div>
 									</Fragment>
 								) : teamsLoading ? (
-									<Box className='teams-loader'>
+									<div className='teams-loader'>
 										<span>{t('loading')}</span>
-									</Box>
+									</div>
 								) : (
-									<Box className='user-no-record' textAlign='center'>
-										<Typography variant='h4'>{t('searchAddColleague')}</Typography>
-										<Typography variant='h6' className='no-sentence-case'>
-											{t('searchAddMultiColleague')}
-										</Typography>
+									<div className='user-no-record text-center'>
+										<h4>{t('searchAddColleague')}</h4>
+										<h6 className='no-sentence-case'>{t('searchAddMultiColleague')}</h6>
 										<AnimatedIcon
 											className=''
 											width='250'
@@ -288,11 +285,11 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 											alt='No Colleagues'
 											imagePath={noColleaguesImg}
 										/>
-									</Box>
+									</div>
 								)}
-							</Box>
-						</Box>
-					</Box>
+							</div>
+						</div>
+					</div>
 				}
 				moreButton={false}
 				handleDrawerClose={(e: any) => {
@@ -337,12 +334,13 @@ export const UserInfo = (props: any) => {
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 
 	return (
-		<Box className='user-info '>
-			<Box className='user-img' id={`kr-user-img-${kr.employeeId}`}>
+		<div className='user-info '>
+			<div className='user-img' id={`kr-user-img-${kr.employeeId}`}>
 				{kr && kr.imagePath ? (
-					<Avatar alt={`${kr.fullname}`} src={kr.imagePath} />
+					<img alt={`${kr.fullname}`} src={kr.imagePath} className='w-full h-full rounded-full object-cover' />
 				) : (
-					<Avatar
+					<span
+						className='inline-flex items-center justify-center w-full h-full rounded-full text-xs font-medium'
 						style={{
 							backgroundColor: getRandomBackgroundColor(kr.backGroundColorCode),
 							color: getRandomColor(kr.colorCode),
@@ -353,24 +351,21 @@ export const UserInfo = (props: any) => {
 							lastName: '',
 							fullName: kr.fullName,
 						})}
-					</Avatar>
+					</span>
 				)}
-			</Box>
-			<Box className='user-info-details'>
-				<ListItemText className={`contributor-name`}>
-					<Box className='contributor-my-self'>
-						<Typography variant='h4' id={`kr-user-name-${kr.employeeId}`}>
-							{kr.fullName}
-						</Typography>
+			</div>
+			<div className='user-info-details'>
+				<span className={`contributor-name`}>
+					<div className='contributor-my-self'>
+						<h4 id={`kr-user-name-${kr.employeeId}`}>{kr.fullName}</h4>
 						{kr.isKrOwner && (
-							<Box className='owner-tag'>
+							<div className='owner-tag'>
 								<span className='owner-chip'>{t('mySelfTab')}</span>
-							</Box>
+							</div>
 						)}
-					</Box>
+					</div>
 					{/* {kr.isParent && (
-						<Typography
-							variant='subtitle2'
+						<span
 							style={{
 								backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
 								color: getRandomColor(kr.parentTeamColorCode),
@@ -378,13 +373,13 @@ export const UserInfo = (props: any) => {
 							id={`user-desg-${kr.employeeId}`}
 						>
 							{kr.secondaryText}
-						</Typography>
-						<Typography variant='subtitle2'>{kr.emailId}</Typography>
+						</span>
+						<span>{kr.emailId}</span>
 					)}
 					 */}
-				</ListItemText>
+				</span>
 				{kr.isParent ? (
-					<Typography variant='subtitle2' id={`kr-user-member-${kr.employeeId}`}>
+					<span id={`kr-user-member-${kr.employeeId}`}>
 						{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
 						{kr.membersCount !== undefined && kr.teamCount !== undefined ? (
 							<span className='secondary-text-span'> | </span>
@@ -396,16 +391,16 @@ export const UserInfo = (props: any) => {
 						) : (
 							<span className='secondary-text-span'>No Member</span>
 						)}
-					</Typography>
-				) : // <Typography variant='subtitle2' id={`kr-user-sec-${kr.employeeId}`}>
+					</span>
+				) : // <span id={`kr-user-sec-${kr.employeeId}`}>
 				// 	{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
-				// </Typography>
+				// </span>
 				kr.isKrOwner ? (
-					<Typography variant='subtitle2'>{userDetail.emailId}</Typography>
+					<span>{userDetail.emailId}</span>
 				) : (
-					<Typography variant='subtitle2'>{kr.emailId}</Typography>
+					<span>{kr.emailId}</span>
 				)}
-			</Box>
-		</Box>
+			</div>
+		</div>
 	);
 };

@@ -1,19 +1,12 @@
 import React, { Fragment, useState } from 'react';
 import {
-	Box,
-	Avatar,
-	Typography,
-	Grow,
-	Tooltip,
-	Popper,
-	Paper,
-	ClickAwayListener,
-	MenuItem,
-	ListItemText,
-	ListItemAvatar,
-	MenuList,
-	Chip,
-} from '@material-ui/core';
+	NativeChip as Chip,
+	NativePopper as Popper,
+	NativeGrow as Grow,
+	NativePaper as Paper,
+	NativeTooltip as Tooltip,
+} from '../utils/NativeMui';
+import { useClickAway } from '../hooks/useClickAway';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { HOME, PEOPLEMAPS, USER_VIEW } from '../../../config/app-url';
 import {
@@ -25,7 +18,7 @@ import {
 	getUserName,
 } from '../../../config/utils';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
-import ProgressLabel from '../../Common/ProgressLabel';
+import ProgressLabel from '../common/GoalsProgressLabel';
 import { ProgressBar } from '../../Common/ProgressBar';
 import { KeyResultIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 import { Enums } from '../../../config/enums';
@@ -41,6 +34,14 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 	const [scaleValue, setScaleValue] = React.useState<any>(1);
 	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
 	const [anchorElTeam, setAnchorElTeam] = useState<HTMLElement | null>(null);
+
+	const handleCloseTeam = (event: any) => {
+		setAnchorElTeam(null);
+		setOpenTeamMenu(false);
+	};
+
+	const clickAwayRef = useClickAway<HTMLDivElement>(handleCloseTeam);
+
 	/**
 	 * Method to redirect user to people view when click on card
 	 * @param e eventObject
@@ -101,49 +102,45 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 		setAnchorElTeam(event.currentTarget);
 		setOpenTeamMenu(true);
 	};
-	const handleCloseTeam = (event: any) => {
-		setAnchorElTeam(null);
-		setOpenTeamMenu(false);
-	};
 
 	return (
 		<Fragment>
 			<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
-				<Box
+				<div
 					id={cardId || ''}
 					onClick={(e) => {
 						handleCardClick(e, directData);
 					}}
 					className='people-progress-card'
 				>
-					<Box className='people-progress-card-top'>
-						<Box className='user-info v-center'>
-							<Box className='user-img'>
+					<div className='people-progress-card-top'>
+						<div className='user-info v-center'>
+							<div className='user-img'>
 								{directData?.imagePath ? (
-									<Avatar
+									<img
 										className='avatar-default'
 										alt={`${directData?.firstName} ${directData?.lastName}`}
 										src={directData?.imagePath}
 									/>
 								) : (
-									<Avatar className='avatar-default'>
+									<span className='avatar-default'>
 										{getUserName({
 											firstName: directData?.firstName,
 											lastName: directData?.lastName,
 											fullName: directData?.fullname,
 										})}
-									</Avatar>
+									</span>
 								)}
-							</Box>
-							<Box className='user-info-details'>
-								<Box className='user-info-label'>
-									<Typography>{`${directData?.firstName} ${directData?.lastName}`}</Typography>
-								</Box>
-							</Box>
-						</Box>
-						<Box className='people-progress-card-actions'>
+							</div>
+							<div className='user-info-details'>
+								<div className='user-info-label'>
+									<p>{`${directData?.firstName} ${directData?.lastName}`}</p>
+								</div>
+							</div>
+						</div>
+						<div className='people-progress-card-actions'>
 							{props.panelUsed && props?.userSelectedCycle?.cycleStatus !== Enums.PAST_CYCLE_ID && (
-								<Box
+								<div
 									onClick={(e: any) => {
 										e.stopPropagation();
 									}}
@@ -165,40 +162,40 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 										diagramInstance={props.diagramInstance}
 										handleOnClickPerformanceSnapshot={handleOnClickPerformanceSnapshot}
 									/>
-								</Box>
+								</div>
 							)}
-						</Box>
-					</Box>
-					<Box className='people-progress-mid'>
-						<Box className='people-progress-slider'>
+						</div>
+					</div>
+					<div className='people-progress-mid'>
+						<div className='people-progress-slider'>
 							<ProgressBar score={directData.score} t={t} />
-							<Box className='progress-update-txt'>
+							<div className='progress-update-txt'>
 								{directData.isLastProgressDateType ? (
-									<Typography variant='h6'>
+									<h6>
 										{t('lastpProgressOn')}
 										{getMonthDateYearTime(directData.lastProgressDate)}
-									</Typography>
+									</h6>
 								) : (
-									<Typography variant='h6'>
+									<h6>
 										{t('lastpProgressOn')}
 										{directData.lastProgressDate}
-									</Typography>
+									</h6>
 								)}
-							</Box>
-						</Box>
-					</Box>
-					<Box className='people-progress-bottom'>
-						<Box className='people-okr-count'>
-							<Box className='people-obj-count'>
+							</div>
+						</div>
+					</div>
+					<div className='people-progress-bottom'>
+						<div className='people-okr-count'>
+							<div className='people-obj-count'>
 								<ObjectiveIcon />
-								<Typography variant='h6'>{`${directData.okrCount} ${t('objectives')}`}</Typography>
-							</Box>
-							<Box className='people-kr-count'>
+								<h6>{`${directData.okrCount} ${t('objectives')}`}</h6>
+							</div>
+							<div className='people-kr-count'>
 								<KeyResultIcon />
-								<Typography variant='h6'>{`${directData.krCount} ${t('keyResults')}`}</Typography>
-							</Box>
-						</Box>
-						<Box className='user-team-lists'>
+								<h6>{`${directData.krCount} ${t('keyResults')}`}</h6>
+							</div>
+						</div>
+						<div className='user-team-lists'>
 							{directData?.employeeTeams.length > 0 &&
 								directData?.employeeTeams.map(
 									(item: any, index: number) =>
@@ -212,9 +209,10 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 												id={`user-team-chip-${index}`}
 												avatar={
 													item?.logoImagePath ? (
-														<Avatar className='avatar-default' alt={item?.teamName} src={item?.logoImagePath} />
+														<img className='avatar-default' alt={item?.teamName} src={item?.logoImagePath} />
 													) : (
-														<Avatar
+														<span
+															className='avatar-default'
 															style={{
 																backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
 																color: getRandomBackgroundColor(item?.colorcode),
@@ -225,7 +223,7 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 																lastName: '',
 																fullName: item?.teamName,
 															})}
-														</Avatar>
+														</span>
 													)
 												}
 												label={
@@ -241,14 +239,14 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 										)
 								)}
 							{directData?.employeeTeams.length > 1 && (
-								<Box
+								<div
 									className='other-user-team-chip'
 									aria-owns={openTeamMenu ? 'mouse-over-popover' : undefined}
 									aria-haspopup='true'
 									onMouseOver={handleOpenTeam}
 									onMouseLeave={handleCloseTeam}
 								>
-									<Typography variant='body2'>{`${directData?.employeeTeams.length - 1}`}</Typography>
+									<p>{`${directData?.employeeTeams.length - 1}`}</p>
 									<Popper
 										className='popper-menu-list team-filter-list-menu'
 										transition
@@ -257,56 +255,55 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 										placement='bottom-start'
 									>
 										<Paper>
-											<ClickAwayListener onClickAway={handleCloseTeam}>
-												<MenuList id='direct-report-team-list'>
-													{directData?.employeeTeams.length > 0 &&
-														directData?.employeeTeams.map((item: any, index: number) => (
-															<>
-																{index > 0 && (
-																	<MenuItem key={item?.teamId} id={`team-name-${directData?.organizationName}`}>
-																		<ListItemAvatar>
-																			<Avatar
-																				className='team-avatar-small'
-																				style={{
-																					backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																					color: getRandomBackgroundColor(item?.colorCode),
-																				}}
-																				//src={team?.imagePath}
-																			>
-																				{getUserName({
-																					firstName: '',
-																					lastName: '',
-																					fullName: item?.teamName,
-																				})}
-																			</Avatar>
-																		</ListItemAvatar>
-																		<ListItemText
-																			primary={
-																				<Typography variant='h5' className='team-filter-txt'>
-																					{item?.teamName && item?.teamName.length > 12 ? (
-																						<Tooltip arrow title={item?.teamName} aria-label='Teams'>
-																							<Typography>{item?.teamName.substring(0, 12)}...</Typography>
-																						</Tooltip>
-																					) : (
-																						<Typography>{item?.teamName}</Typography>
-																					)}
-																				</Typography>
-																			}
-																		/>
-																		<ProgressLabel percentage={item} />
-																	</MenuItem>
-																)}
-															</>
-														))}
-												</MenuList>
-											</ClickAwayListener>
+											<div role='menu' id='direct-report-team-list' ref={clickAwayRef}>
+												{directData?.employeeTeams.length > 0 &&
+													directData?.employeeTeams.map((item: any, index: number) => (
+														<>
+															{index > 0 && (
+																<div
+																	role='menuitem'
+																	key={item?.teamId}
+																	id={`team-name-${directData?.organizationName}`}
+																>
+																	<div>
+																		<span
+																			className='team-avatar-small'
+																			style={{
+																				backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																				color: getRandomBackgroundColor(item?.colorCode),
+																			}}
+																		>
+																			{getUserName({
+																				firstName: '',
+																				lastName: '',
+																				fullName: item?.teamName,
+																			})}
+																		</span>
+																	</div>
+																	<span>
+																		<h5 className='team-filter-txt'>
+																			{item?.teamName && item?.teamName.length > 12 ? (
+																				<Tooltip arrow title={item?.teamName} aria-label='Teams'>
+																					<p>{item?.teamName.substring(0, 12)}...</p>
+																				</Tooltip>
+																			) : (
+																				<p>{item?.teamName}</p>
+																			)}
+																		</h5>
+																	</span>
+																	<ProgressLabel percentage={item} />
+																</div>
+															)}
+														</>
+													))}
+											</div>
 										</Paper>
 									</Popper>
-								</Box>
+								</div>
 							)}
-						</Box>
-					</Box>
-				</Box>
+						</div>
+					</div>
+				</div>
 			</Grow>
 		</Fragment>
 	);

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { InputBase, ClickAwayListener, Box, Typography, Avatar, Chip } from '@material-ui/core';
+import { NativeChip as Chip } from '../utils/NativeMui';
+import { useClickAway } from '../hooks/useClickAway';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { SearchIcon, LinkDeleteIcon, SearchBlueIcon } from '../../../config/svg/CommonSvg';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
@@ -30,13 +31,11 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 
 	const NoRecordFound = (detail: any) => {
 		return (
-			<Box className='no-record-message' textAlign='center'>
-				<Typography variant='h2' component='h2'>
-					{t('CommonOOPS')}
-				</Typography>
-				<Typography>{t('globalSearchNoRecord')}</Typography>
+			<div className='no-record-message text-center'>
+				<h2>{t('CommonOOPS')}</h2>
+				<p>{t('globalSearchNoRecord')}</p>
 				<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
-			</Box>
+			</div>
 		);
 	};
 	const handleClose = (event: any) => {
@@ -52,6 +51,7 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 			setsearchValue('');
 		}
 	};
+	const clickAwayRef = useClickAway<HTMLDivElement>(handleClose);
 	const handleInputThrottled = (searchString: string) => {
 		setsearchValue(searchString);
 		let filteredLink: any = [];
@@ -82,85 +82,86 @@ export const SearchOwnerPopover: React.FC<any> = (props) => {
 		});
 	};
 	return (
-		<Box id='objective-link'>
-			<Box className={` ${addContributorOpen ? 'link-objective-scroll' : ''} search-owner-popover`}>
+		<div id='objective-link'>
+			<div className={` ${addContributorOpen ? 'link-objective-scroll' : ''} search-owner-popover`}>
 				{addContributorOpen ? (
-					<Box className='contributor-details-popover link-objective-popover pos-abs top0'>
-						<ClickAwayListener onClickAway={handleClose}>
-							<Box className='link_objective_main'>
-								<Box className='search-link-objective'>
-									<div className='search-btn no-border'>
-										<div className='search-icon'>{searchValue !== '' ? <SearchBlueIcon /> : <SearchIcon />}</div>
-										<InputBase
-											placeholder={searchPlaceHolderText}
-											className='search-area objective-search no-border'
-											autoFocus={true}
-											onChange={(e) => handleInputThrottled(e.target.value)}
-											value={searchValue}
-										/>
-										<span
-											onClick={(e) => {
-												clearSearch();
-											}}
-										>
-											<LinkDeleteIcon />
-										</span>
-									</div>
-								</Box>
-								<Box className={`link-objective-search-users`} id='custom-scroll'>
-									{initial.options.length > 0 ? (
-										initial.options.map((option: any) => {
-											return (
-												<Fragment>
-													<Box onClick={(e) => linkSelectedOwner(option)} className='user-info'>
-														<Box className='user-img'>
-															{option.imagePath ? (
-																<Avatar alt={`${option?.firstName} ${option?.lastName}`} src={option.imagePath} />
-															) : (
-																<Avatar>{getUserName(option)}</Avatar>
+					<div className='contributor-details-popover link-objective-popover pos-abs top0'>
+						<div ref={clickAwayRef} className='link_objective_main'>
+							<div className='search-link-objective'>
+								<div className='search-btn no-border'>
+									<div className='search-icon'>{searchValue !== '' ? <SearchBlueIcon /> : <SearchIcon />}</div>
+									<input
+										type='text'
+										placeholder={searchPlaceHolderText}
+										className='search-area objective-search no-border'
+										autoFocus={true}
+										onChange={(e) => handleInputThrottled(e.target.value)}
+										value={searchValue}
+									/>
+									<span
+										onClick={(e) => {
+											clearSearch();
+										}}
+									>
+										<LinkDeleteIcon />
+									</span>
+								</div>
+							</div>
+							<div className={`link-objective-search-users`} id='custom-scroll'>
+								{initial.options.length > 0 ? (
+									initial.options.map((option: any) => {
+										return (
+											<Fragment>
+												<div onClick={(e) => linkSelectedOwner(option)} className='user-info'>
+													<div className='user-img'>
+														{option.imagePath ? (
+															<img
+																className='rounded-full'
+																src={option.imagePath}
+																alt={`${option?.firstName} ${option?.lastName}`}
+															/>
+														) : (
+															<span className='rounded-full'>{getUserName(option)}</span>
+														)}
+													</div>
+													<div className='user-info-details'>
+														<div className='user-info-label'>
+															<h4 key={option.employeeId} className='info-details'>
+																<div>{`${option.firstName} ${option.lastName}`}</div>
+															</h4>
+															<p className='text-secondary'>{option.designation}</p>
+															{option?.self !== true && (
+																<div className='teams-chips'>
+																	<Chip
+																		className='chip'
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(option?.backGroundColorCode),
+																			color: getRandomColor(option?.colorCode),
+																		}}
+																		label={option.organisationName}
+																	/>
+																</div>
 															)}
-														</Box>
-														<Box className='user-info-details'>
-															<Box className='user-info-label'>
-																<Typography variant='h4' key={option.employeeId} className='info-details'>
-																	<Box>{`${option.firstName} ${option.lastName}`}</Box>
-																</Typography>
-																<Typography variant='subtitle2' color='textSecondary'>
-																	{option.designation}
-																</Typography>
-																{option?.self !== true && (
-																	<Box className='teams-chips'>
-																		<Chip
-																			className='chip'
-																			style={{
-																				backgroundColor: getRandomBackgroundColor(option?.backGroundColorCode),
-																				color: getRandomColor(option?.colorCode),
-																			}}
-																			label={option.organisationName}
-																		/>
-																	</Box>
-																)}
-															</Box>
-														</Box>
-													</Box>
-												</Fragment>
-											);
-										})
-									) : searchValue !== '' ? (
-										<NoSearchRecord />
-									) : linkOwnerLoading === true ? (
-										<span className='loader-owner'>{t('loading')}</span>
-									) : (
-										'Type to search'
-									)}
-								</Box>
-							</Box>
-						</ClickAwayListener>
-					</Box>
+														</div>
+													</div>
+												</div>
+											</Fragment>
+										);
+									})
+								) : searchValue !== '' ? (
+									<NoSearchRecord />
+								) : linkOwnerLoading === true ? (
+									<span className='loader-owner'>{t('loading')}</span>
+								) : (
+									'Type to search'
+								)}
+							</div>
+						</div>
+					</div>
 				) : (
 					<span></span>
 				)}
-			</Box>
-		</Box>
+			</div>
+		</div>
 	);
 };

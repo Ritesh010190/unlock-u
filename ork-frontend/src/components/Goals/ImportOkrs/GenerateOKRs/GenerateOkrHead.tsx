@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Collapse, FormLabel, InputAdornment, TextField, Tooltip } from '@material-ui/core';
+import { NativeCollapse as Collapse, NativeTooltip as Tooltip } from '../../utils/NativeMui';
 import { TeamsIcon } from '../../../../config/svg/formElementIcons';
 import {
 	AddIconSvg,
@@ -10,7 +10,7 @@ import {
 	SearchIcon,
 	StrategicObjIcon,
 } from '../../../../config/svg/CommonSvg';
-import { OKRButton } from '../../../Common/OKRButton';
+import { OKRButton } from '../../common/GoalsButton';
 import { SODropdown } from './SODropdown';
 
 export const GenerateOkrHead: React.FC<any> = (props) => {
@@ -57,38 +57,36 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 	};
 	return (
 		<>
-			<Box className='generate-okr-src-head'>
+			<div className='generate-okr-src-head'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
-					<Box className='drawer-form-fields-group'>
-						<Box className='drawer-input-field'>
-							<Box className='search-action-field'>
-								<TextField
-									className='src-field'
-									id='src-field-okr'
-									placeholder={t(
-										'Add keywords to enhance your results. E.g. Business Planning, Geographical expansion '
-									)}
-									fullWidth
-									multiline
-									maxRows={3}
-									value={advanceSearchData?.userInput}
-									onChange={(e: any) => {
-										e.preventDefault();
-										updateSearch('userInput', e.target.value);
-									}}
-									//onChange={(e) => handleInputThrottled(e.target.value, currentCycleSelection)}
-									//value={searchText}
-									//onClick={(e) => checkSelection(e, currentCycleSelection)}
-									InputProps={{
-										startAdornment: (
-											<InputAdornment position='start' className='src-icon'>
-												<SearchIcon />
-											</InputAdornment>
-										),
-									}}
-								/>
-							</Box>
-							<Box className='advanced-src'>
+					<div className='drawer-form-fields-group'>
+						<div className='drawer-input-field'>
+							<div className='search-action-field'>
+								<div className='src-field' id='src-field-okr' style={{ width: '100%' }}>
+									<span style={{ display: 'inline-flex', marginRight: 8 }} className='src-icon'>
+										<SearchIcon />
+									</span>
+									<textarea
+										placeholder={t(
+											'Add keywords to enhance your results. E.g. Business Planning, Geographical expansion '
+										)}
+										value={advanceSearchData?.userInput}
+										onChange={(e: any) => {
+											e.preventDefault();
+											updateSearch('userInput', e.target.value);
+										}}
+										rows={3}
+										style={{
+											border: 'none',
+											outline: 'none',
+											width: '100%',
+											background: 'transparent',
+											resize: 'none',
+										}}
+									/>
+								</div>
+							</div>
+							<div className='advanced-src'>
 								<OKRButton
 									className='btn-toggle'
 									text={t('Advanced Search')}
@@ -96,114 +94,90 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 									handleClick={(e) => handleToggle(e)}
 								/>
 								<Collapse in={collapse} className='toggle-wrap-field '>
-									<Box className='drawer-input-field drawer-input-field-col4'>
+									<div className='drawer-input-field drawer-input-field-col4'>
 										{advanceSearchData?.isSoVisible && (
-											<Box className='field-col2 helperText-bottom'>
-												<FormLabel id='set-a-duration' component='legend'>
+											<div className='field-col2 helperText-bottom'>
+												<label id='set-a-duration'>
 													<StrategicObjIcon />
 													{t('strategicObjLabel')}
-												</FormLabel>
+												</label>
 												<SODropdown
 													{...props}
 													soDetails={advanceSearchData?.soDetails}
 													selectedSo={advanceSearchData.selectedSo}
 													setSoItem={setSoItem}
 												/>
-											</Box>
+											</div>
 										)}
 										<Tooltip arrow title={advanceSearchData?.designation || ''}>
-											<TextField
-												id='firstName'
-												className='field-col2 helperText-bottom'
-												label={
-													<>
-														<DesignationIcon />
-														{t('designationLabel')}
-													</>
-												}
-												placeholder={t('designationLabel')}
-												value={advanceSearchData?.designation}
-												name={t('designationLabel')}
-												//error={''}
-												// helperText={
-												// 	<>
-												// 		<ErrorIcon />
-												// 	</>
-												// }
-												onChange={(e: any) => {
-													e.preventDefault();
-													updateSearch('designation', e.target.value);
-												}}
-												InputLabelProps={{
-													shrink: true,
-												}}
-												InputProps={{ 'aria-label': t('designationLabel'), disableUnderline: true }}
-											/>
+											<div className='field-col2 helperText-bottom'>
+												<label>
+													<DesignationIcon />
+													{t('designationLabel')}
+												</label>
+												<input
+													type='text'
+													id='firstName'
+													placeholder={t('designationLabel')}
+													value={advanceSearchData?.designation}
+													name={t('designationLabel')}
+													aria-label={t('designationLabel')}
+													onChange={(e: any) => {
+														e.preventDefault();
+														updateSearch('designation', e.target.value);
+													}}
+													style={{ border: 'none', outline: 'none', width: '100%', background: 'transparent' }}
+												/>
+											</div>
 										</Tooltip>
 										<Tooltip arrow title={advanceSearchData?.department || ''}>
-											<TextField
-												id='firstName'
-												className='field-col2 helperText-bottom'
-												label={
-													<>
-														<DepartmentIcon />
-														{t('departmentLabel')}
-													</>
-												}
-												placeholder={t('departmentLabel')}
-												value={advanceSearchData?.department}
-												name={t('departmentLabel')}
-												//error={''}
-												// helperText={
-												// 	<>
-												// 		<ErrorIcon />
-												// 	</>
-												// }
-												onChange={(e: any) => {
-													e.preventDefault();
-													updateSearch('department', e.target.value);
-												}}
-												InputLabelProps={{
-													shrink: true,
-												}}
-												InputProps={{ 'aria-label': t('departmentLabel'), disableUnderline: true }}
-											/>
+											<div className='field-col2 helperText-bottom'>
+												<label>
+													<DepartmentIcon />
+													{t('departmentLabel')}
+												</label>
+												<input
+													type='text'
+													id='firstName'
+													placeholder={t('departmentLabel')}
+													value={advanceSearchData?.department}
+													name={t('departmentLabel')}
+													aria-label={t('departmentLabel')}
+													onChange={(e: any) => {
+														e.preventDefault();
+														updateSearch('department', e.target.value);
+													}}
+													style={{ border: 'none', outline: 'none', width: '100%', background: 'transparent' }}
+												/>
+											</div>
 										</Tooltip>
 										<Tooltip arrow title={advanceSearchData?.industry || ''}>
-											<TextField
-												id='firstName'
-												className='field-col2 helperText-bottom'
-												label={
-													<>
-														<TeamsIcon />
-														{t('industryLabel')}
-													</>
-												}
-												placeholder={t('industryLabel')}
-												value={advanceSearchData?.industry}
-												name={t('industryLabel')}
-												//error={''}
-												// helperText={
-												// 	<>
-												// 		<ErrorIcon />
-												// 	</>
-												// }
-												onChange={(e: any) => {
-													e.preventDefault();
-													updateSearch('industry', e.target.value);
-												}}
-												InputLabelProps={{
-													shrink: true,
-												}}
-												InputProps={{ 'aria-label': t('industryLabel'), disableUnderline: true }}
-											/>
+											<div className='field-col2 helperText-bottom'>
+												<label>
+													<TeamsIcon />
+													{t('industryLabel')}
+												</label>
+												<input
+													type='text'
+													id='firstName'
+													placeholder={t('industryLabel')}
+													value={advanceSearchData?.industry}
+													name={t('industryLabel')}
+													aria-label={t('industryLabel')}
+													onChange={(e: any) => {
+														e.preventDefault();
+														updateSearch('industry', e.target.value);
+													}}
+													style={{ border: 'none', outline: 'none', width: '100%', background: 'transparent' }}
+												/>
+											</div>
 										</Tooltip>
-									</Box>
+									</div>
 								</Collapse>
-							</Box>
-						</Box>
+							</div>
+						</div>
 
-						<Box className='drawer-input-field generate-okr-action'>
+						<div className='drawer-input-field generate-okr-action'>
 							{/* <OKRButton className={'btn-link'} text={t('cancelBtn')} id='cancel-btn' /> */}
 							<OKRButton
 								className='btn-primary'
@@ -212,10 +186,10 @@ export const GenerateOkrHead: React.FC<any> = (props) => {
 								handleClick={generateOkrClick}
 								disabled={isButtonEnabled()}
 							/>
-						</Box>
-					</Box>
+						</div>
+					</div>
 				</form>
-			</Box>
+			</div>
 		</>
 	);
 };

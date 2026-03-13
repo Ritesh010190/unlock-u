@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Button, Tooltip, Typography, Link } from '@material-ui/core';
+import { NativeTooltip as Tooltip } from '../utils/NativeMui';
 import clone from 'clone';
 import { useSnackbar } from 'notistack';
 import { OkrListingHead } from './OkrListHead';
@@ -11,7 +11,7 @@ import WelcomeImage from '../../../images/my-goal-bg.svg';
 import { ObjectiveList } from './ObjectiveList';
 import { Enums } from '../../../config/enums';
 import { SearchUserPopover } from '../../Common/SearchUserPopover';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
 import {
 	getFullName,
 	getUserDetails,
@@ -41,7 +41,7 @@ import { createOkrs, supportModuleAlignGoals, supportModuleAlignOkr } from '../.
 import { WeeklyCheckIns } from '../WeeklyCheckIns';
 import OrganisationChart from '../OrganisationChart';
 import { AlignObjectiveIcon, ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRButton } from '../common/GoalsButton';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { BackArrow, BigBackArrowIcon, RightArrowIcon } from '../../../config/svg/GlobalSvg';
 import { useDispatch, useSelector } from 'react-redux';
@@ -1232,7 +1232,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							<Droppable droppableId='list'>
 								{(provided: any) => (
 									<div ref={provided.innerRef} className='pad-container' {...provided.droppableProps}>
-										<Box className='my-obj-listing'>
+										<div className='my-obj-listing'>
 											{myGoalList && myGoalList.length > 0 ? (
 												myGoalList.map((okr: any, index: number) => (
 													<Draggable
@@ -1305,7 +1305,7 @@ export const OkrListing: React.FC<any> = (props) => {
 											) : (
 												<Fragment>{showArchiveList && <NoListFound showSkeleton={false} />}</Fragment>
 											)}
-										</Box>
+										</div>
 									</div>
 								)}
 							</Droppable>
@@ -1315,11 +1315,11 @@ export const OkrListing: React.FC<any> = (props) => {
 					<>
 						{/* {(showAddGoal && Object.keys(cardDashboard).length > 0) ||
 							(props.alignmentFilterData && props.alignmentFilterData.length > 0 && getListHeader())} */}
-						<Box className='welcome-content dashboard' id='welcome-id'>
+						<div className='welcome-content dashboard' id='welcome-id'>
 							{showAddGoal ? (
 								<NoListFound showSkeleton={true} />
 							) : currentUser ? (
-								<Box textAlign='center' className='pad-container'>
+								<div className='pad-container text-center'>
 									<AnimatedIcon
 										className=''
 										width='516'
@@ -1327,11 +1327,11 @@ export const OkrListing: React.FC<any> = (props) => {
 										alt='WelcomeImage'
 										imagePath={WelcomeImage}
 									/>
-									<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
-									<Typography>{t('usersGoalNoDataMsg2')}</Typography>
-								</Box>
+									<h2>{t('usersGoalNoDataMsg1')}</h2>
+									<p>{t('usersGoalNoDataMsg2')}</p>
+								</div>
 							) : prevCycleMsg ? (
-								<Box textAlign='center' className='pad-container'>
+								<div className='pad-container text-center'>
 									<AnimatedIcon
 										className=''
 										width='516'
@@ -1339,11 +1339,11 @@ export const OkrListing: React.FC<any> = (props) => {
 										alt='WelcomeImage'
 										imagePath={WelcomeImage}
 									/>
-									<Typography variant='h2'>{t('NoRecord')}</Typography>
-									<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
-								</Box>
+									<h2>{t('NoRecord')}</h2>
+									<p className='no-record-max'>{t('pastCycleNotFoundText')}</p>
+								</div>
 							) : window?.location?.href?.includes('/team-view') && listOkrResult.myGoalOkrResponses.length === 0 ? (
-								<Box textAlign='center' className='pad-container'>
+								<div className='pad-container text-center'>
 									<AnimatedIcon
 										className=''
 										width='516'
@@ -1351,11 +1351,11 @@ export const OkrListing: React.FC<any> = (props) => {
 										alt='WelcomeImage'
 										imagePath={WelcomeImage}
 									/>
-									<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
-									<Typography>{t('usersGoalNoDataMsg3')}</Typography>
-								</Box>
+									<h2>{t('usersGoalNoDataMsg1')}</h2>
+									<p>{t('usersGoalNoDataMsg3')}</p>
+								</div>
 							) : (
-								<Box
+								<div
 									className={`pad-container ${
 										(cardDashboard && Object.keys(cardDashboard).length > 0) ||
 										(props.alignmentFilterData && props.alignmentFilterData.length > 0)
@@ -1363,23 +1363,21 @@ export const OkrListing: React.FC<any> = (props) => {
 											: 'no-records-area'
 									}`}
 								>
-									<Box className='no-record-message'>
+									<div className='no-record-message'>
 										{(cardDashboard && Object.keys(cardDashboard).length > 0) ||
 										(props.alignmentFilterData && props.alignmentFilterData.length > 0) ? (
 											<>
-												<Typography variant='h2' component='h2'>
-													{t('noOkrFound')}
-												</Typography>
+												<h2>{t('noOkrFound')}</h2>
 												<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
 											</>
 										) : (
-											<Box className='okr-blank-popup' id='no-okr-blank-page'>
-												<Box className='okr-popup-inner'>
-													<Box className='okr-blank-head'>
-														<Typography variant='h2'>Welcome to Unlock:U</Typography>
-													</Box>
-													<Box className='okr-popup-link'>
-														<Box
+											<div className='okr-blank-popup' id='no-okr-blank-page'>
+												<div className='okr-popup-inner'>
+													<div className='okr-blank-head'>
+														<h2>Welcome to Unlock:U</h2>
+													</div>
+													<div className='okr-popup-link'>
+														<div
 															className='create-align-card create-new-obj-card'
 															onClick={(e) => {
 																showAddGoalForm(true);
@@ -1387,23 +1385,23 @@ export const OkrListing: React.FC<any> = (props) => {
 																scrollToTop(e);
 															}}
 														>
-															<Box className='module-icon'>
+															<div className='module-icon'>
 																<ObjectiveIcon />
-															</Box>
-															<Typography variant='h5'>{t('createGoalLabel')}</Typography>
-														</Box>
-														<Box
+															</div>
+															<h5>{t('createGoalLabel')}</h5>
+														</div>
+														<div
 															className={`create-align-card import-okr-card `}
 															onClick={(e) => {
 																handleOpenImportDrawer(e);
 															}}
 														>
-															<Box className='module-icon'>
+															<div className='module-icon'>
 																<GenerateOKRColorIcon />
-															</Box>
-															<Typography variant='h5'>{t('importObjLevel')}</Typography>
-														</Box>
-														<Box
+															</div>
+															<h5>{t('importObjLevel')}</h5>
+														</div>
+														<div
 															className={`create-align-card contribute-to-colleague-card ${
 																addContributorAnchorEl1 ? 'active' : ''
 															}`}
@@ -1411,39 +1409,39 @@ export const OkrListing: React.FC<any> = (props) => {
 																onHandleAddUserClick(e);
 															}}
 														>
-															<Box className='module-icon'>
+															<div className='module-icon'>
 																<AlignObjectiveIcon />
-															</Box>
-															<Typography variant='h5'>{t('contributeToColleague')}</Typography>
-														</Box>
+															</div>
+															<h5>{t('contributeToColleague')}</h5>
+														</div>
 														{soPermissionDetails && soPermissionDetails?.isSoVisibilityRights ? (
-															<Box
+															<div
 																className='create-align-card so-obj-crd'
 																onClick={(e) => {
 																	dispatch(currentDashboardTabForSO(true));
 																}}
 															>
-																<Box className='module-icon'>
+																<div className='module-icon'>
 																	<StrategicObjColorIcon />
-																</Box>
-																<Typography variant='h5'>{t('strategicObjLabel')}</Typography>
-															</Box>
+																</div>
+																<h5>{t('strategicObjLabel')}</h5>
+															</div>
 														) : soPermissionDetails && soPermissionDetails?.isMissionVissionAdded ? (
-															<Box
+															<div
 																className='create-align-card so-obj-crd'
 																onClick={(e) => {
 																	dispatch(currentDashboardTabForSO(true));
 																}}
 															>
-																<Box className='module-icon'>
+																<div className='module-icon'>
 																	<StrategicObjColorIcon />
-																</Box>
-																<Typography variant='h5'>{t('missionVisionLabel')}</Typography>
-															</Box>
+																</div>
+																<h5>{t('missionVisionLabel')}</h5>
+															</div>
 														) : (
 															<></>
 														)}
-													</Box>
+													</div>
 													<SearchUserPopover
 														{...props}
 														popperAddClassName={'popperPosition'}
@@ -1462,13 +1460,13 @@ export const OkrListing: React.FC<any> = (props) => {
 														isTeamSearch={true}
 														customId={'align-okr-src-field1'}
 													/>
-												</Box>
-											</Box>
+												</div>
+											</div>
 										)}
-									</Box>
-								</Box>
+									</div>
+								</div>
 							)}
-						</Box>
+						</div>
 					</>
 				) : (
 					<></>
@@ -2015,7 +2013,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	const getListHeader = () => (
-		<Box>
+		<div>
 			<OkrListingHead
 				sortGoalList={props.sortGoalList}
 				sortingColumn={props.sortingColumn}
@@ -2045,7 +2043,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				currentRoute={currentRoute}
 				{...props}
 			/>
-		</Box>
+		</div>
 	);
 
 	const checkRedirectToUrl = async () => {
@@ -2371,7 +2369,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			)}
 
 			{!currentUser && currentRoute !== '/team-view' && (
-				<Box
+				<div
 					className='page-subheader page-subheader-home'
 					id='obj-header'
 					// style={{
@@ -2379,13 +2377,11 @@ export const OkrListing: React.FC<any> = (props) => {
 					// 		readOnlyView === true ? 'hidden' : !currentUser && props.listOkrSuccess !== '' ? 'visible' : 'hidden',
 					// }}
 				>
-					<Box className='page-subheader-inner'>
-						<Box className='page-subheader-left'>
-							<Box className='page-subheader-title'>
-								<Typography variant='h2'>{`${
-									isGoalTabs() ? t('kpisLabel') : isKpiTabs() ? t('kpisLabel') : t('okrsLabel')
-								}`}</Typography>
-							</Box>
+					<div className='page-subheader-inner'>
+						<div className='page-subheader-left'>
+							<div className='page-subheader-title'>
+								<h2>{`${isGoalTabs() ? t('kpisLabel') : isKpiTabs() ? t('kpisLabel') : t('okrsLabel')}`}</h2>
+							</div>
 
 							<OkrListingTabs
 								t={t}
@@ -2401,15 +2397,15 @@ export const OkrListing: React.FC<any> = (props) => {
 								{...props}
 							/>
 							{/* {!showAddGoal && isFutureCycle !== true && tabValue === 2 && (
-								<Box className='goal-okr-filter alignment-map-filter header-filter'>
+								<div className='goal-okr-filter alignment-map-filter header-filter'>
 									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
-								</Box>
+								</div>
 							)} */}
-						</Box>
-						<Box className='page-subheader-right'>
+						</div>
+						<div className='page-subheader-right'>
 							<Header {...props} fromTab={true} />
-							<Box className='page-subheader-btns'>
-								<Box>
+							<div className='page-subheader-btns'>
+								<div>
 									{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
 										<Tooltip
 											title={`${
@@ -2425,13 +2421,13 @@ export const OkrListing: React.FC<any> = (props) => {
 											}}
 											arrow
 										>
-											<Button
+											<button
 												disabled={currentUser ? true : false}
 												className='btn-circle-white lockPurple'
 												onClick={() => sendUnlockRequest()}
 											>
 												<LockIcon />
-											</Button>
+											</button>
 										</Tooltip>
 									)}
 
@@ -2465,39 +2461,38 @@ export const OkrListing: React.FC<any> = (props) => {
 									soPermissionDetails?.isSoVisibilityRights &&
 									soPermissionDetails?.isCreatorRights ? (
 										<Tooltip title={`${t('createStrategicObjLabel')}`} arrow>
-											<Button
+											<button
 												className={'add-btn'}
-												color='primary'
 												id='create-okr-bn'
 												onClick={handleSoCreateDrawerOpen}
 											>
 												<AddIconSvg />
-											</Button>
+											</button>
 										</Tooltip>
 									) : (
 										<></>
 									)} */}
-								</Box>
-							</Box>
-						</Box>
-					</Box>
-				</Box>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
 			)}
 			{props.userSelectedCycle?.label &&
 				(isFutureCycle === true || isPastCycle) &&
 				!currentUser &&
 				!dashboardCurrentTabForSO && (
 					<>
-						<Box className='back-to-main cycle-back'>
-							<Typography variant='body2'>
-								<Link id='back-btn' onClick={handleBackBtn}>
+						<div className='back-to-main cycle-back'>
+							<p>
+								<button type='button' id='back-btn' onClick={handleBackBtn}>
 									<BackArrow />
 									{t('back')}
-								</Link>
+								</button>
 
 								{t('watchingOKRS', { name: `${props.userSelectedCycle?.label}` })}
-							</Typography>
-						</Box>
+							</p>
+						</div>
 					</>
 				)}
 			{props.dashboardProgressData &&
@@ -2558,7 +2553,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				</Fragment>
 			)}
 			{currentRoute !== 'team-view' && (
-				<Box className='okr-tab-panel'>
+				<div className='okr-tab-panel'>
 					{currentUser ? (
 						getListing()
 					) : (
@@ -2609,7 +2604,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								/>
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={2}>
-								<Box className='pad-container'>
+								<div className='pad-container'>
 									<PeopleProgress
 										directReportFilter={directReportFilter}
 										userDetail={userDetail}
@@ -2626,10 +2621,10 @@ export const OkrListing: React.FC<any> = (props) => {
 										directReportStateChange={directReportStateChange}
 										{...props}
 									/> */}
-								</Box>
+								</div>
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={3}>
-								<Box className='pad-container'>
+								<div className='pad-container'>
 									<WeeklyCheckIns
 										{...props}
 										userDetail={userDetail}
@@ -2637,15 +2632,15 @@ export const OkrListing: React.FC<any> = (props) => {
 										cycleId={currentCycleId}
 										showApiMsgs={showApiMsgs}
 									/>
-								</Box>
+								</div>
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={4}>
-								<Box className='pad-container'>
+								<div className='pad-container'>
 									<OrganisationChart {...props} isOrgDashboard={true} />
-								</Box>
+								</div>
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={5}>
-								<Box className='pad-container'>
+								<div className='pad-container'>
 									{/* <AlignmentMap
 										directReportFilter={directReportFilter}
 										userDetail={userDetail}
@@ -2654,36 +2649,36 @@ export const OkrListing: React.FC<any> = (props) => {
 										{...props}
 									/> */}
 									<AlignmentRoot tabMainValue={tabValue} />
-								</Box>
+								</div>
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={6}>
-								<Box className='pad-container'>
+								<div className='pad-container'>
 									<PerformanceGoals {...props} setLoader={setLoader} drUserData={userDetail} />
-								</Box>
+								</div>
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={7}>
-								<Box className='pad-container'>
+								<div className='pad-container'>
 									<PerformanceTeamGoals {...props} setLoader={setLoader} drUserData={userDetail} />
-								</Box>
+								</div>
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={9}>
-								<Box className='pad-container'>
+								<div className='pad-container'>
 									<MyKpis {...props} setLoader={setLoader} drUserData={userDetail} tabValue={tabValue} />
-								</Box>
+								</div>
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={10}>
-								<Box className='pad-container'>
+								<div className='pad-container'>
 									<KpiPeopleProgress {...props} setLoader={setLoader} drUserData={userDetail} />
-								</Box>
+								</div>
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={11}>
-								<Box className='pad-container'>
+								<div className='pad-container'>
 									<KpiOverallProgress {...props} setLoader={setLoader} drUserData={userDetail} />
-								</Box>
+								</div>
 							</OkrTabPanel>
 						</>
 					)}
-				</Box>
+				</div>
 			)}
 			{modalProps.open && (
 				<AlertDialog

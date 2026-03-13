@@ -1,5 +1,5 @@
 import React from 'react';
-import { Avatar, Box, Link, Slider, Typography, Tooltip } from '@material-ui/core';
+import { NativeSlider as Slider, NativeTooltip as Tooltip } from '../utils/NativeMui';
 import '../../../styles/dashboard.scss';
 import '../style.scss';
 import {
@@ -46,39 +46,39 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 		const { cardName, cardData, cardClassName, cardType, cardId } = cardDetails;
 
 		return (
-			<Box
+			<div
 				className={cardDashboard[cardType] ? 'progress-card active' : 'progress-card'}
 				onClick={(e) => handleCardClick(e, cardType)}
 				id={cardId}
 			>
-				<Box className='progress-card-top'>
+				<div className='progress-card-top'>
 					{cardData && cardData[0] && cardData[0].score ? (
-						<Box className='user-progress-text'>
-							<Typography variant='h2' id={`score-${cardId}`}>
+						<div className='user-progress-text'>
+							<h2 id={`score-${cardId}`}>
 								{`${cardData[0].score}`}
 								<sup>%</sup>
-							</Typography>
+							</h2>
 							{/* {cardData[0]?.isDeltaVisible &&
 								(cardData[0].lastSevenDaysProgress && cardData[0].lastSevenDaysProgress > 0 ? (
-									<Typography variant='body2' className='progress-started' id={`delta-score-${cardId}`}>
+									<p className='progress-started' id={`delta-score-${cardId}`}>
 										<ProgressUpArrow />
 										{`${cardData[0].lastSevenDaysProgress}%`}
-									</Typography>
+									</p>
 								) : (
 									<></>
 								))} */}
-						</Box>
+						</div>
 					) : (
-						<Typography variant='h2'>
+						<h2>
 							0<sup>%</sup>
-						</Typography>
+						</h2>
 					)}
-					<Box className={`progress-card-name ${cardClassName}`}>
+					<div className={`progress-card-name ${cardClassName}`}>
 						<span>{cardName}</span>
-					</Box>
-				</Box>
-				<Box className='progress-card-bottom'>
-					<Box className='progress-bar'>
+					</div>
+				</div>
+				<div className='progress-card-bottom'>
+					<div className='progress-bar'>
 						<Slider
 							className={cardClassName || ''}
 							id={`prgbar-${cardId}`}
@@ -88,15 +88,15 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 							marks={false}
 							disabled
 						/>
-					</Box>
-					<Box className='okrs-count'>
-						<Typography variant='h6'>{t('okrsLabel')}</Typography>
-						<Typography variant='h6' id={`okr-count-${cardId}`}>
+					</div>
+					<div className='okrs-count'>
+						<h6>{t('okrsLabel')}</h6>
+						<h6 id={`okr-count-${cardId}`}>
 							{cardData && cardData[0] && cardData[0].objectiveCount ? cardData[0].objectiveCount : 0}
-						</Typography>
-					</Box>
-				</Box>
-			</Box>
+						</h6>
+					</div>
+				</div>
+			</div>
 		);
 	};
 	const redirectToPeoplePage = (event: any, _team: any) => {
@@ -121,49 +121,50 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 		}
 	};
 	return (
-		<Box className='pad-container'>
-			<Box className='progress-cards team-progress-cards' id='dashboard'>
-				<Box className='okr-tabpanel-card' id='team-progress-card'>
-					<Box className='okr-tabpanel-card-top'>
-						<Box className='user-info user-team-info'>
-							<Box className='user-img'>
+		<div className='pad-container'>
+			<div className='progress-cards team-progress-cards' id='dashboard'>
+				<div className='okr-tabpanel-card' id='team-progress-card'>
+					<div className='okr-tabpanel-card-top'>
+						<div className='user-info user-team-info'>
+							<div className='user-img'>
 								{teamsOKRDetails?.teamLogo ? (
-									<Avatar
+									<img
+										className='w-10 h-10 rounded-full object-cover'
 										alt={`${teamsOKRDetails?.firstName} ${teamsOKRDetails?.lastName}`}
 										src={teamsOKRDetails?.teamLogo}
 									/>
 								) : (
-									<Avatar
-										className='avatar-default'
+									<span
+										className='w-10 h-10 rounded-full inline-flex items-center justify-center text-sm font-medium avatar-default'
 										style={{
 											backgroundColor: getRandomBackgroundColor(teamsOKRDetails?.backGroundColorCode),
 											color: getRandomColor(teamsOKRDetails?.colorCode),
 										}}
 									>
 										{getUserName({ firstName: '', lastName: '', fullName: teamsOKRDetails?.teamName || '' })}
-									</Avatar>
+									</span>
 								)}
-							</Box>
-							<Box className='user-info-details'>
-								<Box className='card-team-name'>
-									<Typography variant='h6'>{teamsOKRDetails.teamName} </Typography>
-									<Typography variant='h2' id='team-okr-progress'>
+							</div>
+							<div className='user-info-details'>
+								<div className='card-team-name'>
+									<h6>{teamsOKRDetails.teamName} </h6>
+									<h2 id='team-okr-progress'>
 										{`${
 											teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0
 												? teamsOKRDetails?.teamAvgScore || 0
 												: 0
 										}`}
 										<sup>%</sup>
-									</Typography>
-								</Box>
+									</h2>
+								</div>
 
-								<Typography variant='subtitle2'>
+								<h6>
 									{`Leader - `}
 									{teamsOKRDetails?.leaderEmployeeId === 0 ? (
 										teamsOKRDetails?.leaderName
 									) : (
-										<Link
-											href='#'
+										<button
+											className='link-button'
 											onClick={(event: any) => {
 												event.preventDefault();
 												event.stopPropagation();
@@ -171,36 +172,34 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 											}}
 										>
 											{teamsOKRDetails?.leaderName}
-										</Link>
+										</button>
 									)}
-								</Typography>
-							</Box>
-						</Box>
-						<Box className='okr-tabpanel-card-actions'>
+								</h6>
+							</div>
+						</div>
+						<div className='okr-tabpanel-card-actions'>
 							{/* {teamsOKRDetails.isDeltaVisible && (
 								<>
 									{teamsOKRDetails?.deltaProgress > 0 ? (
 										<Tooltip title={`${t('deltaProgressHover')}`} arrow classes={{ popper: 'tooltip-layout9' }}>
-											<Typography
-												variant='body2'
+											<p
 												id='team-delta-prg-started'
 												className='progress-started'
 												onClick={handleProgressOpen}
 											>
 												<ProgressUpArrow />
 												{`${teamsOKRDetails?.deltaProgress}%`}
-											</Typography>
+											</p>
 										</Tooltip>
 									) : (
 										<Tooltip title={`${t('deltaProgressHover')}`} arrow classes={{ popper: 'tooltip-layout9' }}>
-											<Typography
+											<p
 												id='team-delta-prg-not-started'
-												variant='body2'
 												className='progress-not-started progress-started'
 											>
 												{teamsOKRDetails?.deltaProgress < 0 && <ProgressDownArrow />}
 												{teamsOKRDetails?.deltaProgress}%
-											</Typography>
+											</p>
 										</Tooltip>
 									)}
 								</>
@@ -213,10 +212,10 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 								isTeamsDashboard={true}
 								handleMenuAction={handleMenuAction}
 							/>
-						</Box>
-					</Box>
-					<Box className='okr-tabpanel-card-bottom'>
-						<Box className='user-progress-bar'>
+						</div>
+					</div>
+					<div className='okr-tabpanel-card-bottom'>
+						<div className='user-progress-bar'>
 							<Slider
 								className={`linear-slider ${getCardColor(teamsOKRDetails?.progressCode)}`}
 								value={
@@ -228,31 +227,29 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 								disabled
 								id='team-avg-progress-bar'
 							/>
-						</Box>
-						<Box className='tabpanel-okr-counts'>
-							<Box className='okr-counts-text'>
-								<Typography variant='h6' id='okr-count'>
+						</div>
+						<div className='tabpanel-okr-counts'>
+							<div className='okr-counts-text'>
+								<h6 id='okr-count'>
 									<ObjectiveIcon />
 									{`${teamsOKRDetails?.okrCount || 0} Objective(s)`}
-								</Typography>
-								<Typography variant='h6' id='kr-count'>
+								</h6>
+								<h6 id='kr-count'>
 									<KeyResultIcon />
 									{`${teamsOKRDetails?.keyCount || 0} Key Result(s)`}
-								</Typography>
-							</Box>
-							<Box className='user-count-txt'>
+								</h6>
+							</div>
+							<div className='user-count-txt'>
 								<Tooltip title={`${t('contributorsLabel')}`} arrow>
 									<span>
 										<ProfileIcon />
-										<Typography variant='h6' id='team-emp-count'>
-											{teamsOKRDetails?.teamEmployeeCount || 0}
-										</Typography>
+										<h6 id='team-emp-count'>{teamsOKRDetails?.teamEmployeeCount || 0}</h6>
 									</span>
 								</Tooltip>
-							</Box>
-						</Box>
-					</Box>
-				</Box>
+							</div>
+						</div>
+					</div>
+				</div>
 				<ProgressCard
 					cardType={'onTrack'}
 					cardName={'On Track'}
@@ -281,7 +278,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 					cardClassName={'grey'}
 					cardId={'team-not-started-card'}
 				/>
-			</Box>
-		</Box>
+			</div>
+		</div>
 	);
 };

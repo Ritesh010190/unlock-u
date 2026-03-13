@@ -1,22 +1,11 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import {
-	Box,
-	List,
-	ListItem,
-	TextField,
-	Typography,
-	InputAdornment,
-	FormLabel,
-	Avatar,
-	Chip,
-	Tooltip,
-	MenuList,
-	MenuItem,
-	Badge,
-	FormControlLabel,
-	Switch,
-} from '@material-ui/core';
-import { OKRButton } from '../../Common/OKRButton';
+	NativeSwitch as Switch,
+	NativeFormControlLabel as FormControlLabel,
+	NativeChip as Chip,
+	NativeTooltip as Tooltip,
+} from '../utils/NativeMui';
+import { OKRButton } from '../common/GoalsButton';
 import { AlertInfoIcon, DeleteIcon, EditIcon, ExternalContributorIcon, SortIcon } from '../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import {
@@ -35,7 +24,8 @@ import '../../../styles/pages/drawer/contributorsListPanel.scss';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import { Enums } from '../../../config/enums';
 import { checkNumber } from '../../../config/utils';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
+import { cn } from '../utils/cn';
 
 export const KrContributorList: React.FC<any> = (props) => {
 	const {
@@ -242,12 +232,12 @@ export const KrContributorList: React.FC<any> = (props) => {
 	// const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	return (
 		<>
-			<Box className='drawer-inner-content'>
-				<Box className='drawer-content-subpanel okr-drawer-form-area'>
-					<Box className='contributors-list-panel' {...({ ref: refcontributorList } as any)}>
+			<div className='drawer-inner-content'>
+				<div className='drawer-content-subpanel okr-drawer-form-area'>
+					<div className='contributors-list-panel' ref={refcontributorList}>
 						{(keyAttribute?.importedId === Enums.ZERO && keyAttribute?.id?.includes('-')) ||
 						(keyAttribute?.importedId === Enums.ZERO && !keyAttribute?.id?.includes('-') && keyAttribute?.goalKeyId) ? (
-							<Box className='group-target-switch'>
+							<div className='group-target-switch'>
 								<FormControlLabel
 									control={
 										<Switch
@@ -262,42 +252,40 @@ export const KrContributorList: React.FC<any> = (props) => {
 									labelPlacement='end'
 									className='toggle-label'
 								/>
-							</Box>
+							</div>
 						) : (
 							<></>
 						)}
-						<Box className='target-assignment-msg'>
-							{/* <Typography variant='h5' className='under-assigned'>
+						<div className='target-assignment-msg'>
+							{/* <h5 className='under-assigned'>
 							{t('underAssigned')}
-						</Typography> */}
+						</h5> */}
 							{!isGroupTarget && keyAttribute?.keyValueDeviation > 0 && (
-								<Typography variant='h5' className='over-assigned'>
+								<h5 className='over-assigned'>
 									{t('overAssigned')} {getMetricCurrencyIconString(keyAttribute?.keyValueDeviation)}
-								</Typography>
+								</h5>
 							)}
-						</Box>
+						</div>
 						{filteredConList && filteredConList.length ? (
-							<Box
-								className={`kr-contributor-listing ${isGroupTarget ? 'group-contributor-listing' : ''}`}
+							<div
+								className={cn('kr-contributor-listing', isGroupTarget && 'group-contributor-listing')}
 								onClick={() => {}}
 							>
-								<Box className='kr-contributor-list-head'>
-									<List component='ul' disablePadding>
-										<ListItem className='user-col1'>
-											<Typography
-												variant='body2'
+								<div className='kr-contributor-list-head'>
+									<ul>
+										<li className='user-col1'>
+											<p
 												className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 												onClick={(e) => sortContributorsList(e, 'firstName')}
 											>
 												<span className='sortable-label'>
 													<span className='txt-wrap'>{t('nameLabel')}</span> <SortIcon />
 												</span>
-											</Typography>
-										</ListItem>
+											</p>
+										</li>
 										{isGroupTarget ? null : (
-											<ListItem className='user-col2'>
-												<Typography
-													variant='body2'
+											<li className='user-col2'>
+												<p
 													className={sortingColumn === 'targetValue' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 													onClick={(e) => sortContributorsList(e, 'targetValue')}
 												>
@@ -305,12 +293,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 														<span className='txt-wrap'>{t('startTarget')}</span>
 														<SortIcon />
 													</span>
-												</Typography>
-											</ListItem>
+												</p>
+											</li>
 										)}
-										<ListItem className='user-col3'>
-											<Typography
-												variant='body2'
+										<li className='user-col3'>
+											<p
 												className={sortingColumn === 'dueDate' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 												onClick={(e) => sortContributorsList(e, 'dueDate')}
 											>
@@ -318,25 +305,23 @@ export const KrContributorList: React.FC<any> = (props) => {
 													<span className='txt-wrap'>{t('dueDate')}</span>
 													<SortIcon />
 												</span>
-											</Typography>
-										</ListItem>
-										{/* <ListItem className='user-col4'></ListItem> */}
-									</List>
-								</Box>
-								<Box className='kr-contributor-list-content'>
+											</p>
+										</li>
+										{/* <li className='user-col4'></li> */}
+									</ul>
+								</div>
+								<div className='kr-contributor-list-content'>
 									{filteredConList.length ? (
 										filteredConList.map((item: any, itemIndex: number) => (
-											<Box
+											<div
 												key={item.employeeId}
-												className={`kr-contributor-list-row`}
+												className='kr-contributor-list-row'
 												id={`kr-contributor-list-${item.employeeId}`}
 											>
-												<Box
-													className={`contributor-expand-collapse-view ${item.isActive === false ? 'disabled' : ''}`}
-												>
-													<List component='ul'>
-														<ListItem className='user-col1'>
-															<Box className='user-info'>
+												<div className={cn('contributor-expand-collapse-view', item.isActive === false && 'disabled')}>
+													<ul>
+														<li className='user-col1'>
+															<div className='user-info'>
 																{item.isActive === false ? (
 																	<Tooltip
 																		placement='top'
@@ -344,11 +329,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 																		classes={{ popper: 'tooltip-alert' }}
 																		title={t('pendingTargetDistributionMsg')}
 																	>
-																		<Badge
-																			className={'badge-icon okr-badge-icon'}
-																			overlap='rectangular'
-																			badgeContent={<AlertInfoIcon />}
-																		></Badge>
+																		<span className='MuiBadge-root badge-icon okr-badge-icon'>
+																			<span className='MuiBadge-badge'>
+																				<AlertInfoIcon />
+																			</span>
+																		</span>
 																	</Tooltip>
 																) : (
 																	<></>
@@ -361,70 +346,66 @@ export const KrContributorList: React.FC<any> = (props) => {
 																	avatarGroupClassName='contributor-user-avatar'
 																	max={1}
 																/>
-																<Box className='user-info-details'>
+																<div className='user-info-details'>
 																	{item?.fullName ? (
 																		item?.fullName.length > 22 && !isGroupTarget ? (
 																			<Tooltip title={item?.fullName} arrow>
-																				<Typography variant='h4'>{item.fullName.substring(0, 22) + '...'}</Typography>
+																				<h4>{item.fullName.substring(0, 22) + '...'}</h4>
 																			</Tooltip>
 																		) : (
-																			<Typography variant='h4'>{item.fullName}</Typography>
+																			<h4>{item.fullName}</h4>
 																		)
 																	) : item?.firstName ? (
 																		(item?.firstName + item?.lastName).length > 22 && !isGroupTarget ? (
 																			<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
-																				<Typography variant='h4'>
-																					{(item?.firstName + ' ' + item?.lastName).substring(0, 22)}...
-																				</Typography>
+																				<h4>{(item?.firstName + ' ' + item?.lastName).substring(0, 22)}...</h4>
 																			</Tooltip>
 																		) : (
-																			<Typography variant='h4'>{`${item?.firstName} ${item?.lastName}`}</Typography>
+																			<h4>{`${item?.firstName} ${item?.lastName}`}</h4>
 																		)
 																	) : (
 																		<></>
 																	)}
-																	{/* <Typography variant='h4'>
+																	{/* <h4>
 																	{item.fullName ? item.fullName : `${item?.firstName} ${item?.lastName}`}
-																</Typography> */}
+																</h4> */}
 																	{!item.isKrOwner &&
 																		(item?.emailId && item?.emailId.length > 30 && !isGroupTarget ? (
 																			<Tooltip title={item.emailId} arrow>
-																				<Typography variant='subtitle2'>
-																					{item.emailId.substring(0, 30) + '...'}
-																				</Typography>
+																				<span className='subtitle2'>{item.emailId.substring(0, 30) + '...'}</span>
 																			</Tooltip>
 																		) : (
-																			<Typography variant='subtitle2'>{item.emailId}</Typography>
+																			<span className='subtitle2'>{item.emailId}</span>
 																		))}
 																	{/* {item?.designation && item?.designation.length > 25 ? (
 																	<Tooltip title={item.designation} arrow>
-																		<Typography variant='subtitle2'>
+																		<span className='subtitle2'>
 																			{item.designation.substring(0, 25) + '...'}
-																		</Typography>
+																		</span>
 																	</Tooltip>
 																) : (
-																	<Typography variant='subtitle2'>{item.designation}</Typography>
+																	<span className='subtitle2'>{item.designation}</span>
 																)} */}
 																	{item.isKrOwner ? (
 																		<>
 																			{userDetail?.emailId && userDetail?.emailId.length > 25 && !isGroupTarget ? (
 																				<Tooltip title={userDetail.emailId} arrow>
-																					<Typography variant='subtitle2'>
+																					<span className='subtitle2'>
 																						{userDetail.emailId.substring(0, 25) + '...'}
-																					</Typography>
+																					</span>
 																				</Tooltip>
 																			) : (
-																				<Typography variant='subtitle2'>{userDetail.emailId}</Typography>
+																				<span className='subtitle2'>{userDetail.emailId}</span>
 																			)}
-																			<Box className='owner-tag'>
+																			<div className='owner-tag'>
 																				<span className='owner-chip'>{t('mySelfTab')}</span>
-																			</Box>
+																			</div>
 																		</>
 																	) : (
 																		item &&
 																		item?.teamName &&
 																		item?.isExternal && (
-																			<Box className='teams-chips' id={`kr-contributor-team-${item.employeeId}`}>
+																			<div className='teams-chips' id={`kr-contributor-team-${item.employeeId}`}>
 																				<Tooltip
 																					title={
 																						!getLocalStorageItem('showCallouts') || anchorElCallouts === null
@@ -438,11 +419,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 																						<ExternalContributorIcon />{' '}
 																					</span>
 																				</Tooltip>
-																			</Box>
+																			</div>
 																		)
 																	)}
 																	{/* {item && item.teamName && (
-																	<Box className='teams-chips'>
+																	<div className='teams-chips'>
 																		{item?.isExternal && (
 																			<Tooltip
 																				title={
@@ -475,79 +456,78 @@ export const KrContributorList: React.FC<any> = (props) => {
 																				label={item.teamName}
 																			/>
 																		</Tooltip>
-																	</Box>
+																	</div>
 																)} */}
-																</Box>
-															</Box>
-														</ListItem>
+																</div>
+															</div>
+														</li>
 														{isGroupTarget ? null : (
-															<ListItem className='user-col2'>
+															<li className='user-col2'>
 																{/* added assign target input field start here*/}
-																<Box className='manage-contributor-metric-field'>
-																	<Box className='kr-metrics-fileds kr-metrics-full-width'>
-																		<Box className='kr-metrics-fileds-inner'>
-																			<Box display='flex'>
-																				<TextField
-																					className='current-value helperText-bottom'
-																					id='current-value'
-																					placeholder={'0'}
-																					value={item.startValue}
-																					fullWidth
-																					onChange={(event: any) => {
-																						updateValue('startValue', event.target.value, itemIndex);
-																					}}
-																					inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-																					InputProps={{
-																						startAdornment: (
-																							<InputAdornment position='start'>
-																								{getMetricCurrencyIcon(item)}
-																							</InputAdornment>
-																						),
-																					}}
-																					error={item.startErrorText}
-																					helperText={
-																						item.startErrorText && (
-																							<>
-																								<ErrorIcon /> {item.startErrorText}
-																							</>
-																						)
-																					}
-																					disabled={isLocked || item.isActive === false ? true : false}
-																				/>
-																				<Box className='matrics-field-seprator' component='span'>
-																					{'/'}
-																				</Box>
-																				<TextField
-																					className='target-value helperText-bottom'
-																					id='target-value'
-																					placeholder={'0'}
-																					value={item.targetValue}
-																					fullWidth
-																					onChange={(event: any) => {
-																						updateValue('targetValue', event.target.value, itemIndex);
-																					}}
-																					inputProps={{}}
-																					InputProps={{
-																						startAdornment: (
-																							<InputAdornment position='start'>
-																								{getMetricCurrencyIcon(item)}
-																							</InputAdornment>
-																						),
-																					}}
-																					error={item.targetErrorText}
-																					helperText={
-																						item.targetErrorText && (
-																							<>
-																								<ErrorIcon /> {item.targetErrorText}
-																							</>
-																						)
-																					}
-																					disabled={isLocked || item.isActive === false ? true : false}
-																				/>
-																			</Box>
-																		</Box>
-																	</Box>
-																</Box>
+																<div className='manage-contributor-metric-field'>
+																	<div className='kr-metrics-fileds kr-metrics-full-width'>
+																		<div className='kr-metrics-fileds-inner'>
+																			<div className='flex'>
+																				<div
+																					className={cn(
+																						'current-value helperText-bottom',
+																						item.startErrorText && 'Mui-error'
+																					)}
+																				>
+																					<div className='MuiInputBase-root'>
+																						<span className='MuiInputAdornment-root MuiInputAdornment-positionStart'>
+																							{getMetricCurrencyIcon(item)}
+																						</span>
+																						<input
+																							className='MuiInputBase-input'
+																							id='current-value'
+																							placeholder='0'
+																							value={item.startValue}
+																							maxLength={Enums.MAX_LENGTH_CURRENT_TARGET as number}
+																							onChange={(event: any) => {
+																								updateValue('startValue', event.target.value, itemIndex);
+																							}}
+																							disabled={isLocked || item.isActive === false ? true : false}
+																						/>
+																					</div>
+																					{item.startErrorText && (
+																						<p className='MuiFormHelperText-root Mui-error'>
+																							<ErrorIcon /> {item.startErrorText}
+																						</p>
+																					)}
+																				</div>
+																				<span className='matrics-field-seprator'>{'/'}</span>
+																				<div
+																					className={cn(
+																						'target-value helperText-bottom',
+																						item.targetErrorText && 'Mui-error'
+																					)}
+																				>
+																					<div className='MuiInputBase-root'>
+																						<span className='MuiInputAdornment-root MuiInputAdornment-positionStart'>
+																							{getMetricCurrencyIcon(item)}
+																						</span>
+																						<input
+																							className='MuiInputBase-input'
+																							id='target-value'
+																							placeholder='0'
+																							value={item.targetValue}
+																							onChange={(event: any) => {
+																								updateValue('targetValue', event.target.value, itemIndex);
+																							}}
+																							disabled={isLocked || item.isActive === false ? true : false}
+																						/>
+																					</div>
+																					{item.targetErrorText && (
+																						<p className='MuiFormHelperText-root Mui-error'>
+																							<ErrorIcon /> {item.targetErrorText}
+																						</p>
+																					)}
+																				</div>
+																			</div>
+																		</div>
+																	</div>
+																</div>
 																{/* added assign target input field start here*/}
 																{/* <Tooltip
 															title={
@@ -557,21 +537,19 @@ export const KrContributorList: React.FC<any> = (props) => {
 															}
 															arrow
 														>
-															<Typography variant='body1'>{getMetricCurrencyIcon(item)}</Typography>
+															<p>{getMetricCurrencyIcon(item)}</p>
 														</Tooltip> */}
-															</ListItem>
+															</li>
 														)}
-														<ListItem className='user-col3'>
-															<Box className='date'>
-																<Typography variant='body1'>
-																	{getMonthDate(item?.dueDate || objectiveEndDate)}
-																</Typography>
-																<Typography variant='h6'>
+														<li className='user-col3'>
+															<div className='date'>
+																<p>{getMonthDate(item?.dueDate || objectiveEndDate)}</p>
+																<h6>
 																	{props.goalDetail && props.goalDetail?.okr?.goalTypeId
 																		? props.goalDetail.okr.dueCycle
 																		: props.userSelectedCycle?.symbol + ', ' + props.userSelectedCycle?.year}
-																</Typography>
-															</Box>
+																</h6>
+															</div>
 															{!isLocked && !item.isKrOwner && (
 																<OKRButton
 																	className='delete-btn'
@@ -586,10 +564,10 @@ export const KrContributorList: React.FC<any> = (props) => {
 																	}
 																/>
 															)}
-														</ListItem>
+														</li>
 
-														{/* <ListItem className='user-col4'>
-														<Box className='btn-wrap'>
+														{/* <li className='user-col4'>
+														<div className='btn-wrap'>
 															<OKRButton
 																className='edit-btn'
 																id={`kr-contributor-edit-${item.employeeId}`}
@@ -612,23 +590,23 @@ export const KrContributorList: React.FC<any> = (props) => {
 																	!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('delete') : ''
 																}
 															/>
-														</Box>
-													</ListItem> */}
-													</List>
-												</Box>
-											</Box>
+														</div>
+													</li> */}
+													</ul>
+												</div>
+											</div>
 										))
 									) : (
 										<></>
 									)}
-								</Box>
-							</Box>
+								</div>
+							</div>
 						) : (
 							<></>
 						)}
-					</Box>
-				</Box>
-			</Box>
+					</div>
+				</div>
+			</div>
 			{groupTargetChangeProps && groupTargetChangeProps?.open && (
 				<AlertDialog
 					module='myGoal'

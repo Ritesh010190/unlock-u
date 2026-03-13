@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Badge, Box, Tab, Tabs, Tooltip } from '@material-ui/core';
+import { NativeTabs as Tabs, NativeTab as Tab, NativeTooltip as Tooltip } from '../utils/NativeMui';
 import { useTranslation } from 'react-i18next';
 import { ConversationIcon, NotesIcon, TasksIcon } from '../../../config/svg/CommonSvg';
 import { getCurrentUserDetails, isConversationDisabled, isConversationUnread } from '../../../config/utils';
@@ -9,15 +9,15 @@ export const CfrTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
 
 	return (
-		<Box
+		<div
 			role='tabpanel'
 			hidden={value !== index}
 			id={`cfr-tab-${index}`}
 			aria-labelledby={value === index ? `cfr-tab-${index}` : undefined}
 			{...other}
 		>
-			{value === index && <Box p={0}>{children}</Box>}
-		</Box>
+			{value === index && <div>{children}</div>}
+		</div>
 	);
 };
 
@@ -45,7 +45,7 @@ export const CfrTabs: React.FC<any> = (props) => {
 		<Tabs className='okr-drawer-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Cfr Tabs'>
 			{isConversationDisabled(type, okr, kr, currentUser) ? (
 				<Tooltip arrow title={`${t('conversationDisabledDrawer')} `}>
-					<Box className='drawer-conversation-tab'>
+					<div className='drawer-conversation-tab'>
 						<Tab
 							// icon={
 							// 	<Badge
@@ -58,42 +58,50 @@ export const CfrTabs: React.FC<any> = (props) => {
 							// 	</Badge>
 							// }
 							label={
-								<Badge
-									variant='dot'
-									className='dot-bubble'
-									color='secondary'
-									invisible={isConversationUnread(type, okr, kr) ? false : true}
-								>
+								<span className='MuiBadge-root dot-bubble' style={{ position: 'relative', display: 'inline-flex' }}>
 									{t('conversationLabel')}
-								</Badge>
+									{isConversationUnread(type, okr, kr) && (
+										<span
+											className='MuiBadge-dot MuiBadge-anchorOriginTopRightRectangle'
+											style={{
+												position: 'absolute',
+												top: 0,
+												right: 0,
+												width: 6,
+												height: 6,
+												borderRadius: '50%',
+												backgroundColor: '#f50057',
+											}}
+										/>
+									)}
+								</span>
 							}
 							value={0}
 							disabled={isConversationDisabled(type, okr, kr, currentUser)}
 							{...a11yProps(0)}
 						/>
-					</Box>
+					</div>
 				</Tooltip>
 			) : (
 				<Tab
-					// icon={
-					// 	<Badge
-					// 		variant='dot'
-					// 		className='dot-bubble'
-					// 		color='secondary'
-					// 		invisible={isConversationUnread(type, okr, kr) ? false : true}
-					// 	>
-					// 		<ConversationIcon />
-					// 	</Badge>
-					// }
 					label={
-						<Badge
-							variant='dot'
-							className='dot-bubble'
-							color='secondary'
-							invisible={isConversationUnread(type, okr, kr) ? false : true}
-						>
+						<span className='MuiBadge-root dot-bubble' style={{ position: 'relative', display: 'inline-flex' }}>
 							{t('conversationLabel')}
-						</Badge>
+							{isConversationUnread(type, okr, kr) && (
+								<span
+									className='MuiBadge-dot MuiBadge-anchorOriginTopRightRectangle'
+									style={{
+										position: 'absolute',
+										top: 0,
+										right: 0,
+										width: 6,
+										height: 6,
+										borderRadius: '50%',
+										backgroundColor: '#f50057',
+									}}
+								/>
+							)}
+						</span>
 					}
 					value={0}
 					disabled={isConversationDisabled(type, okr, kr, currentUser)}
@@ -111,13 +119,7 @@ export const CfrTabs: React.FC<any> = (props) => {
 					// }
 					label={
 						<>
-							<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>
-								{t('tasksLabel')}
-							</Badge>
-
-							{/* <span className='count-text'>
-								({taskCount.taskCompleted}/{taskCount.totalTask})
-							</span> */}
+							<span className='MuiBadge-root dot-bubble'>{t('tasksLabel')}</span>
 						</>
 					}
 					value={2}
@@ -126,18 +128,9 @@ export const CfrTabs: React.FC<any> = (props) => {
 			)}
 			{!onlyConversationVisible() && (
 				<Tab
-					// icon={
-					// 	<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>
-					// 		<NotesIcon />
-					// 	</Badge>
-					// }
 					label={
 						<>
-							<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>
-								{t('notesLabel')}
-							</Badge>
-
-							{/* <span className='count-text'>({notesCount})</span> */}
+							<span className='MuiBadge-root dot-bubble'>{t('notesLabel')}</span>
 						</>
 					}
 					value={3}

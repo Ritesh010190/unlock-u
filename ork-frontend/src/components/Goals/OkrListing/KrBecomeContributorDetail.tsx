@@ -1,21 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import clone from 'clone';
-import {
-	Box,
-	FormLabel,
-	ListItemAvatar,
-	TextField,
-	MenuItem,
-	Typography,
-	MenuList,
-	InputAdornment,
-	List,
-	ListItem,
-	Menu,
-	ButtonGroup,
-} from '@material-ui/core';
 import DatePicker from '../../Common/DatePicker';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRButton } from '../common/GoalsButton';
 import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import { getCurrencyIcon, getMonthDate } from '../../../config/utils';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
@@ -122,45 +108,35 @@ export const KrBecomeContributorDetail: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Box className='okr-drawer-content'>
-			<Box className='okr-drawer-content-inner'>
+		<div className='okr-drawer-content'>
+			<div className='okr-drawer-content-inner'>
 				<form
 					className='okr-attributes-form kr-accept-attributes-form become-contributor-form'
 					noValidate
 					autoComplete='off'
 				>
-					<Box className='kr-field-row kr-assign-type'>
-						<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
-						<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
+					<div className='kr-field-row kr-assign-type'>
+						<label className='MuiFormLabel-root'>{t('KRAssignmentType')}</label>
+						<div className='button-group kr-btn-group'>
 							<OKRButton key={'type'} text={'Standalone'} />
 							<OKRButton key={'type'} text={'With Parent Objective'} />
-						</ButtonGroup>
-					</Box>
+						</div>
+					</div>
 
-					<Box className='kr-field-row'>
-						<TextField
-							className='kr-text-field'
-							value=''
-							multiline
-							rows={2}
-							label='Objective'
-							InputProps={{ 'aria-label': 'Objective', disableUnderline: true }}
-							fullWidth
-						/>
-					</Box>
+					<div className='kr-field-row'>
+						<div className='kr-text-field'>
+							<label className='MuiFormLabel-root'>Objective</label>
+							<textarea className='kr-text-field' value='' rows={2} aria-label='Objective' readOnly />
+						</div>
+					</div>
 
-					<Box className='kr-field-row'>
-						<TextField
-							className='kr-text-field'
-							value=''
-							multiline
-							rows={2}
-							label='Key Result'
-							InputProps={{ 'aria-label': 'key result', disableUnderline: true }}
-							fullWidth
-						/>
-					</Box>
-					<Box className='kr-field-row date-settings'>
+					<div className='kr-field-row'>
+						<div className='kr-text-field'>
+							<label className='MuiFormLabel-root'>Key Result</label>
+							<textarea className='kr-text-field' value='' rows={2} aria-label='key result' readOnly />
+						</div>
+					</div>
+					<div className='kr-field-row date-settings'>
 						<DatePicker
 							id={'kr-contributor-start-date'}
 							value='03/23/2019'
@@ -187,10 +163,10 @@ export const KrBecomeContributorDetail: React.FC<any> = (props) => {
 							open={openCalender}
 							module='key-attribute'
 						/>
-					</Box>
-					<Box className='kr-field-row kr-measure-unit'>
-						<FormLabel component='legend'>How will you measure progress?</FormLabel>
-						<Box display='flex'>
+					</div>
+					<div className='kr-field-row kr-measure-unit'>
+						<label className='MuiFormLabel-root'>How will you measure progress?</label>
+						<div className='flex'>
 							<OKRButton
 								className={`measure-btn active`}
 								icon={
@@ -214,128 +190,112 @@ export const KrBecomeContributorDetail: React.FC<any> = (props) => {
 							{/*orphanKRData && (orphanKRData?.metricName === 'NoUnits' || orphanKRData?.metricName === 'Boolean') ? (
 								<></>
 							) : ( */}
-							<Box className='kr-metrics-fileds'>
-								<Box className='kr-metrics-fileds-inner'>
-									<TextField
-										value={orphanKRData.startValue || '0'}
-										onChange={(event: any) => {
-											event.preventDefault();
-											event.stopPropagation();
-											const { value } = event?.target;
-											setOrphanKRData({ ...orphanKRData, startValue: checkNumber(value) });
-											setIsAcceptKRFormUpdated(true);
-										}}
-										className='current-value'
-										id={'start-value'}
-										label='Current'
-										placeholder='0'
-										fullWidth
-										error={(krAttrDateError.type === 'startValue' && krAttrDateError?.error) || ''}
-										helperText={(krAttrDateError.type === 'startValue' && krAttrDateError?.helperText) || ''}
-										InputLabelProps={{
-											shrink: true,
-										}}
-										inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-										InputProps={{
-											startAdornment: (
-												<InputAdornment position='start'>
-													{orphanKRData?.metricName === 'Percentage' ? (
-														<PercentageIcon />
-													) : orphanKRData?.metricName === 'Numbers' ? (
-														<NumbersIcon />
-													) : (
-														getCurrencyIcon(orphanKRData?.currencyName ? orphanKRData.currencyName : 'Dollar')
-													)}
-												</InputAdornment>
-											),
-										}}
-									/>
-									<Box className='matrics-field-seprator' component='span'>
-										{'/'}
-									</Box>
-									<TextField
-										value={orphanKRData.targetValue || '0'}
-										onChange={(event: any) => {
-											event.preventDefault();
-											event.stopPropagation();
-											const { value } = event?.target;
-											setOrphanKRData({ ...orphanKRData, targetValue: checkNumber(value) });
-											setIsAcceptKRFormUpdated(true);
-										}}
-										className='target-value'
-										id={'target-value'}
-										label='Target'
-										placeholder='0'
-										fullWidth
-										error={(krAttrDateError.type === 'targetValue' && krAttrDateError?.error) || ''}
-										helperText={(krAttrDateError.type === 'targetValue' && krAttrDateError?.helperText) || ''}
-										InputLabelProps={{
-											shrink: true,
-										}}
-										inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-										InputProps={{
-											startAdornment: (
-												<InputAdornment position='start'>
-													{orphanKRData?.metricName === 'Percentage' ? (
-														<PercentageIcon />
-													) : orphanKRData?.metricName === 'Numbers' ? (
-														<NumbersIcon />
-													) : (
-														getCurrencyIcon(orphanKRData?.currencyName ? orphanKRData.currencyName : 'Dollar')
-													)}
-												</InputAdornment>
-											),
-										}}
-									/>
-								</Box>
-							</Box>
+							<div className='kr-metrics-fileds'>
+								<div className='kr-metrics-fileds-inner'>
+									<div className='current-value'>
+										<label className='MuiFormLabel-root' htmlFor='start-value'>
+											Current
+										</label>
+										{krAttrDateError.type === 'startValue' && krAttrDateError?.error && (
+											<span className='field-error'>{krAttrDateError.helperText}</span>
+										)}
+										<div className='input-with-icon'>
+											{orphanKRData?.metricName === 'Percentage' ? (
+												<PercentageIcon />
+											) : orphanKRData?.metricName === 'Numbers' ? (
+												<NumbersIcon />
+											) : (
+												getCurrencyIcon(orphanKRData?.currencyName ? orphanKRData.currencyName : 'Dollar')
+											)}
+											<input
+												type='text'
+												value={orphanKRData.startValue || '0'}
+												onChange={(event: any) => {
+													event.preventDefault();
+													event.stopPropagation();
+													const { value } = event?.target;
+													setOrphanKRData({ ...orphanKRData, startValue: checkNumber(value) });
+													setIsAcceptKRFormUpdated(true);
+												}}
+												className='current-value'
+												id='start-value'
+												placeholder='0'
+												maxLength={Enums.MAX_LENGTH_CURRENT_TARGET as number}
+											/>
+										</div>
+									</div>
+									<span className='matrics-field-seprator'>{'/'}</span>
+									<div className='target-value'>
+										<label className='MuiFormLabel-root' htmlFor='target-value'>
+											Target
+										</label>
+										{krAttrDateError.type === 'targetValue' && krAttrDateError?.error && (
+											<span className='field-error'>{krAttrDateError.helperText}</span>
+										)}
+										<div className='input-with-icon'>
+											{orphanKRData?.metricName === 'Percentage' ? (
+												<PercentageIcon />
+											) : orphanKRData?.metricName === 'Numbers' ? (
+												<NumbersIcon />
+											) : (
+												getCurrencyIcon(orphanKRData?.currencyName ? orphanKRData.currencyName : 'Dollar')
+											)}
+											<input
+												type='text'
+												value={orphanKRData.targetValue || '0'}
+												onChange={(event: any) => {
+													event.preventDefault();
+													event.stopPropagation();
+													const { value } = event?.target;
+													setOrphanKRData({ ...orphanKRData, targetValue: checkNumber(value) });
+													setIsAcceptKRFormUpdated(true);
+												}}
+												className='target-value'
+												id='target-value'
+												placeholder='0'
+												maxLength={Enums.MAX_LENGTH_CURRENT_TARGET as number}
+											/>
+										</div>
+									</div>
+								</div>
+							</div>
 							{/*})*/}
-						</Box>
-					</Box>
-					<Box className='kr-field-row'>
-						<TextField
-							className='kr-text-field'
-							value=''
-							multiline
-							rows={2}
-							label='Message'
-							InputProps={{ 'aria-label': 'Message', disableUnderline: true }}
-							fullWidth
-						/>
-					</Box>
+						</div>
+					</div>
+					<div className='kr-field-row'>
+						<div className='kr-text-field'>
+							<label className='MuiFormLabel-root'>Message</label>
+							<textarea className='kr-text-field' value='' rows={2} aria-label='Message' readOnly />
+						</div>
+					</div>
 
-					<Box className='kr-field-row add-objective-dropdown'>
-						<FormLabel component='legend'>Would you like to move this Key Result in an existing Objective</FormLabel>
-						<List
-							component='ul'
-							aria-label='Device settings'
-							className='add-objective-select'
-							onClick={handleClickListItem}
-						>
+					<div className='kr-field-row add-objective-dropdown'>
+						<label className='MuiFormLabel-root'>Would you like to move this Key Result in an existing Objective</label>
+						<ul aria-label='Device settings' className='add-objective-select' onClick={handleClickListItem}>
 							{selectedGoalData === null ? (
-								<ListItem className='choose-txt'>
-									<Typography variant='body1'>{'Choose an Objective to add this Key Result...'}</Typography>
-								</ListItem>
+								<li className='choose-txt'>
+									<p>{'Choose an Objective to add this Key Result...'}</p>
+								</li>
 							) : (
-								<ListItem aria-haspopup='true' className='add-objective-select-list'>
-									<Box className='kr-add-objective-left'>
-										<Box className='obj-head-title'>
-											<Typography variant='h4'>{selectedGoalData?.objectiveName || ''}</Typography>
-										</Box>
-										<Box className='kr-short-info'>
+								<li aria-haspopup='true' className='add-objective-select-list'>
+									<div className='kr-add-objective-left'>
+										<div className='obj-head-title'>
+											<h4>{selectedGoalData?.objectiveName || ''}</h4>
+										</div>
+										<div className='kr-short-info'>
 											<OKRButton
 												className='btn-grey-border'
 												text={`${
 													selectedGoalData.myGoalsDetails ? selectedGoalData.myGoalsDetails.length : ''
 												} Key Result`}
 											/>
-											<Typography variant='body2'>
+											<p className='body2'>
 												{getMonthDate(selectedGoalData.dueDate)}, Cycle: {selectedGoalData.dueCycle}
-											</Typography>
-										</Box>
-									</Box>
-									<Box className='kr-add-objective-right'>
-										<ListItemAvatar>
+											</p>
+										</div>
+									</div>
+									<div className='kr-add-objective-right'>
+										<div>
 											<UserAvatarGroup
 												contributorDetails={
 													selectedGoalData.contributors && selectedGoalData.contributors.length
@@ -351,71 +311,71 @@ export const KrBecomeContributorDetail: React.FC<any> = (props) => {
 												loginUserAvatar={selectedGoalData}
 												max={3}
 											/>
-										</ListItemAvatar>
-									</Box>
-								</ListItem>
+										</div>
+									</div>
+								</li>
 							)}
-						</List>
-						<Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
-							<MenuItem className='kr-add-objective kr-add-existing-objective'>
-								<MenuList className='kr-add-objective-wrap-list'>
-									{filterGoal &&
-										filterGoal.map((item: any, index: any) => (
-											<MenuItem
-												className=''
-												key={item}
-												selected={item?.goalObjectiveId === selectedGoalData?.goalObjectiveId}
-												onClick={(event: any) => handleMenuItemClick(event, item)}
-											>
-												<Box className='kr-add-objective-left'>
-													<Box className='obj-head-title'>
-														<Typography variant='h4'>{item.objectiveName}</Typography>
-													</Box>
-													<Box className='kr-short-info'>
-														<OKRButton
-															className='btn-grey-border'
-															text={`${item.myGoalsDetails ? item.myGoalsDetails.length : ''} Key Result`}
-														/>
-														<Typography variant='body2'>
-															{getMonthDate(item.dueDate)}, Cycle: {item.dueCycle}
-														</Typography>
-													</Box>
-												</Box>
-												<Box className='kr-add-objective-right'>
-													<ListItemAvatar>
-														<UserAvatarGroup
-															contributorDetails={item.contributors}
-															avatarClassName='contributor-people-img'
-															isButtonVisible={false}
-															isButtonDisable={true}
-															avatarGroupClassName='contributor-user-avatar'
-															loginUserAvatar={item}
-															max={3}
-														/>
-													</ListItemAvatar>
-												</Box>
+						</ul>
+						{Boolean(anchorEl) && (
+							<div className='MuiMenu-root' onClick={handleClose}>
+								<div role='menuitem' className='kr-add-objective kr-add-existing-objective'>
+									<div role='menu' className='kr-add-objective-wrap-list'>
+										{filterGoal &&
+											filterGoal.map((item: any, index: any) => (
+												<div
+													role='menuitem'
+													className={item?.goalObjectiveId === selectedGoalData?.goalObjectiveId ? 'selected' : ''}
+													key={item}
+													onClick={(event: any) => handleMenuItemClick(event, item)}
+												>
+													<div className='kr-add-objective-left'>
+														<div className='obj-head-title'>
+															<h4>{item.objectiveName}</h4>
+														</div>
+														<div className='kr-short-info'>
+															<OKRButton
+																className='btn-grey-border'
+																text={`${item.myGoalsDetails ? item.myGoalsDetails.length : ''} Key Result`}
+															/>
+															<p className='body2'>
+																{getMonthDate(item.dueDate)}, Cycle: {item.dueCycle}
+															</p>
+														</div>
+													</div>
+													<div className='kr-add-objective-right'>
+														<div>
+															<UserAvatarGroup
+																contributorDetails={item.contributors}
+																avatarClassName='contributor-people-img'
+																isButtonVisible={false}
+																isButtonDisable={true}
+																avatarGroupClassName='contributor-user-avatar'
+																loginUserAvatar={item}
+																max={3}
+															/>
+														</div>
+													</div>
+												</div>
+											))}
+									</div>
+									{/* Date-25-02-2020 - Currently Not in scope */}
+									{/* <MenuList>
+											<MenuItem disabled className='create-new-object select-create-new-object'>
+												<OKRButton
+													className='create-obj-btn'
+													icon={<AddIconSvg />}
+													text={'Create New Objective to associate with.'}
+													title={'Align with Goal or Create new'}
+												/>
 											</MenuItem>
-										))}
-								</MenuList>
-								{/* Date-25-02-2020 - Currently Not in scope */}
-								{/* <MenuList>
-										<MenuItem disabled className='create-new-object select-create-new-object'>
-											<OKRButton
-												className='create-obj-btn'
-												icon={<AddIconSvg />}
-												text={'Create New Objective to associate with.'}
-												title={'Align with Goal or Create new'}
-											/>
-										</MenuItem>
-									</MenuList> */}
-							</MenuItem>
-						</Menu>
-						<Typography variant='body1' className='add-objective-short-des'>
-							If you are not sure leave it as is.
-						</Typography>
-					</Box>
+										</MenuList> */}
+								</div>
+							</div>
+						)}
+						<p className='add-objective-short-des'>If you are not sure leave it as is.</p>
+					</div>
 				</form>
-			</Box>
-		</Box>
+			</div>
+		</div>
 	);
 };

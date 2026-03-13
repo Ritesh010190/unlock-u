@@ -1,21 +1,15 @@
 import {
-	Box,
-	Checkbox,
-	FormControlLabel,
-	InputAdornment,
-	List,
-	ListItem,
-	Tab,
-	Tabs,
-	TextField,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
+	NativeCheckbox as Checkbox,
+	NativeFormControlLabel as FormControlLabel,
+	NativeTabs as Tabs,
+	NativeTab as Tab,
+	NativeTooltip as Tooltip,
+} from '../utils/NativeMui';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { SearchIcon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRButton } from '../common/GoalsButton';
 
 export const PeopleProgressLists = (props: any) => {
 	const {
@@ -66,38 +60,42 @@ export const PeopleProgressLists = (props: any) => {
 			<Tabs className='okr-tabs drawer-tabs' value={0} aria-label='Other Teams Tabs'>
 				<Tab label={t('selectTeamLabel')} value={0} />
 			</Tabs>
-			<Box className='drawer-tabs-panel'>
-				<Box className='users-progress-listing'>
-					<Box className='users-progress-list-notes'>
-						<Typography variant='h6' className='font-weight-normal'>
+			<div className='drawer-tabs-panel'>
+				<div className='users-progress-listing'>
+					<div className='users-progress-list-notes'>
+						<h6 className='font-weight-normal'>
 							<sup>*</sup> {t('asOnTodayMssg')}
-						</Typography>
-					</Box>
-					<Box className='users-progress-listing-top'>
-						<Box className='team-count'>
-							<Typography variant='subtitle2'>{`${t('totalTeams')} (${totalRecords})`}</Typography>
-						</Box>
-						<Box className='user-search'>
-							<TextField
-								className='search-text-field'
-								id='user-src-field'
-								placeholder={t('searchText')}
-								fullWidth
-								value={searchValue}
-								InputProps={{
-									startAdornment: (
-										<InputAdornment position='start'>
-											<SearchIcon />
-										</InputAdornment>
-									),
-								}}
-								onChange={(e: any) => handleInputThrottled(e.target.value)}
-							/>
+						</h6>
+					</div>
+					<div className='users-progress-listing-top'>
+						<div className='team-count'>
+							<h6>{`${t('totalTeams')} (${totalRecords})`}</h6>
+						</div>
+						<div className='user-search'>
+							<div className='search-text-field' style={{ display: 'flex', alignItems: 'center', background: '#fff' }}>
+								<span style={{ display: 'inline-flex', marginRight: 8 }}>
+									<SearchIcon />
+								</span>
+								<input
+									type='text'
+									id='user-src-field'
+									placeholder={t('searchText')}
+									value={searchValue}
+									onChange={(e: any) => handleInputThrottled(e.target.value)}
+									style={{
+										border: 'none',
+										outline: 'none',
+										width: '100%',
+										background: 'transparent',
+										fontSize: 'inherit',
+									}}
+								/>
+							</div>
 
 							{/* {searchTextArray && (
-								<Box className='user-search-chip'>
-									<List>
-										<ListItem>
+								<div className='user-search-chip'>
+									<ul>
+										<li>
 											{searchTextArray.length > 20 ? (
 												<Tooltip title={searchTextArray} arrow>
 													<Chip
@@ -121,15 +119,15 @@ export const PeopleProgressLists = (props: any) => {
 													}
 												/>
 											)}
-										</ListItem>
-									</List>
-								</Box>
+										</li>
+									</ul>
+								</div>
 							)} */}
-						</Box>
-					</Box>
-					<Box className='okr-list-panel-head'>
-						<List component='ul' disablePadding>
-							<ListItem className='users-progress-col1'>
+						</div>
+					</div>
+					<div className='okr-list-panel-head'>
+						<ul style={{ padding: 0, margin: 0, listStyle: 'none' }}>
+							<li className='users-progress-col1'>
 								<FormControlLabel
 									control={
 										<Checkbox
@@ -149,12 +147,11 @@ export const PeopleProgressLists = (props: any) => {
 									}
 									label=''
 								/>
-								<Typography
-									variant='body2'
-									onClick={(e) => sortList(e, 'teamName', sorting.order === 'asc' ? 'desc' : 'asc')}
+								<span
 									className={`sort-title ${
 										sorting.sortingText === 'teamName' && sorting.order === 'asc' ? 'desc' : ''
 									}`}
+									onClick={(e: any) => sortList(e, 'teamName', sorting.order === 'asc' ? 'desc' : 'asc')}
 									id='sort-name'
 								>
 									<span className='sortable-label'>
@@ -162,30 +159,28 @@ export const PeopleProgressLists = (props: any) => {
 											{t('teamNameLabel')} <SortingIcon />
 										</span>
 									</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='users-progress-col2'>
-								<Typography
-									onClick={(e) => sortList(e, 'parentTeamName', sorting.order === 'asc' ? 'desc' : 'asc')}
+								</span>
+							</li>
+							<li className='users-progress-col2'>
+								<span
+									onClick={(e: any) => sortList(e, 'parentTeamName', sorting.order === 'asc' ? 'desc' : 'asc')}
 									className={`sort-title ${
 										sorting.sortingText === 'parentTeamName' && sorting.order === 'asc' ? 'desc' : ''
 									}`}
-									variant='body2'
 								>
 									<span className='sortable-label'>
 										<span className='txt-wrap'>
 											{t('parentTeamNameLabel')} <SortingIcon />
 										</span>
 									</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='users-progress-col3'>
-								<Typography
-									onClick={(e) => sortList(e, 'employeeCount', sorting.order === 'asc' ? 'desc' : 'asc')}
+								</span>
+							</li>
+							<li className='users-progress-col3'>
+								<span
+									onClick={(e: any) => sortList(e, 'employeeCount', sorting.order === 'asc' ? 'desc' : 'asc')}
 									className={`sort-title ${
 										sorting.sortingText === 'employeeCount' && sorting.order === 'asc' ? 'desc' : ''
 									}`}
-									variant='body2'
 								>
 									<span className={`sortable-label `}>
 										<span className='txt-wrap'>
@@ -193,98 +188,99 @@ export const PeopleProgressLists = (props: any) => {
 											<SortingIcon />
 										</span>
 									</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='users-progress-col4'>
-								<Typography
-									onClick={(e) => sortList(e, 'score', sorting.order === 'asc' ? 'desc' : 'asc')}
+								</span>
+							</li>
+							<li className='users-progress-col4'>
+								<span
+									onClick={(e: any) => sortList(e, 'score', sorting.order === 'asc' ? 'desc' : 'asc')}
 									className={`sort-title ${sorting.sortingText === 'score' && sorting.order === 'asc' ? 'desc' : ''}`}
-									variant='body2'
 								>
 									<span className={`sortable-label `}>
 										<span className='txt-wrap'>
 											{t('aggregatedProgress')} <SortingIcon />
 										</span>
 									</span>
-								</Typography>
-							</ListItem>
-						</List>
-					</Box>
-					<Box className='users-progress-list-content'>
+								</span>
+							</li>
+						</ul>
+					</div>
+					<div className='users-progress-list-content'>
 						{drOtherData.map((item: any, index: any) => (
-							<>
-								<Box
-									className='users-list-row'
-									key={`selected_user_progress_index_${index}`}
-									id={`selected_user_progress_index_${index}`}
-								>
-									<List component='ul' disablePadding>
-										<ListItem className='users-progress-col1'>
-											<FormControlLabel
-												control={
-													<Checkbox
-														checked={selectedUsers[item.teamId] !== undefined}
-														onChange={(e) => onUserSelect(e, item, index)}
-														icon={<BorderCheckboxIcon />}
-														checkedIcon={<CheckedIcon />}
-														indeterminateIcon={<UnCheckedIcon />}
-														//disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
-													/>
-												}
-												label=''
-											/>
-											<Tooltip arrow title={item.teamName}>
-												<Typography>{item.teamName}</Typography>
+							<div
+								className='users-list-row'
+								key={`selected_user_progress_index_${index}`}
+								id={`selected_user_progress_index_${index}`}
+							>
+								<ul style={{ padding: 0, margin: 0, listStyle: 'none' }}>
+									<li className='users-progress-col1'>
+										<FormControlLabel
+											control={
+												<Checkbox
+													checked={selectedUsers[item.teamId] !== undefined}
+													onChange={(e) => onUserSelect(e, item, index)}
+													icon={<BorderCheckboxIcon />}
+													checkedIcon={<CheckedIcon />}
+													indeterminateIcon={<UnCheckedIcon />}
+													//disabled={goalCycleData?.status === EnumPerformanceGoalCycleStatus.Completed}
+												/>
+											}
+											label=''
+										/>
+										<Tooltip arrow title={item.teamName}>
+											<span style={{ textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>
+												{item.teamName}
+											</span>
+										</Tooltip>
+									</li>
+									<li className='users-progress-col2'>
+										{item.parentTeamName ? (
+											<Tooltip arrow title={item.parentTeamName}>
+												<span style={{ textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>
+													{item.parentTeamName}
+												</span>
 											</Tooltip>
-										</ListItem>
-										<ListItem className='users-progress-col2'>
-											{item.parentTeamName ? (
-												<Tooltip arrow title={item.parentTeamName}>
-													<Typography>{item.parentTeamName}</Typography>
-												</Tooltip>
-											) : (
-												<Typography>--</Typography>
-											)}
-										</ListItem>
-										<ListItem className='users-progress-col3'>
-											<Typography variant='body1'>{item.employeeCount}</Typography>
-										</ListItem>
-										<ListItem className='users-progress-col4'>
-											<Typography variant='subtitle1'>
-												{item.score}
-												<sup>%</sup>
-											</Typography>
-										</ListItem>
-									</List>
-								</Box>
-							</>
+										) : (
+											<span>--</span>
+										)}
+									</li>
+									<li className='users-progress-col3'>
+										<span>{item.employeeCount}</span>
+									</li>
+									<li className='users-progress-col4'>
+										<h6>
+											{item.score}
+											<sup>%</sup>
+										</h6>
+									</li>
+								</ul>
+							</div>
 						))}
 						{showLoadMore && (
-							<Box className='view-more-teams'>
+							<div className='view-more-teams'>
 								<OKRButton
-									handleClick={(e) => {
+									handleClick={(e: any) => {
 										loadMore(pageIndex + 1 || 1);
 									}}
 									className={`load-more-btn btn-link-type1`}
 									text={t('viewMoreTeams')}
 								/>
-							</Box>
+							</div>
 						)}
-					</Box>
-				</Box>
+					</div>
+				</div>
 				{selectedUsers && selectedUsers?.length > 1 ? (
-					<Box className='bulk-user-edit-bar'>
-						<Box className='bulk-user-selected'>
-							<Typography variant='body1'>
+					<div className='bulk-user-edit-bar'>
+						<div className='bulk-user-selected'>
+							<span>
 								<TickIcon />
 								{selectedUsers?.length} {t('selectedLabel')}
-							</Typography>
-						</Box>
-					</Box>
+							</span>
+						</div>
+					</div>
 				) : (
 					<></>
 				)}
-			</Box>
+			</div>
 		</>
 	);
 };

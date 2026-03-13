@@ -1,6 +1,6 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import clone from 'clone';
-import { OKRDrawer } from '../../Common/OKRDrawer';
+import { OKRDrawer } from '../common/GoalsDrawer';
 import { KrBecomeContributorDetail } from './KrBecomeContributorDetail';
 import './style.scss';
 import { Enums } from '../../../config/enums';

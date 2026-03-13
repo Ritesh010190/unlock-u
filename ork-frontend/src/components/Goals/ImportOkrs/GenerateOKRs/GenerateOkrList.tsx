@@ -1,17 +1,14 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-	Avatar,
-	Box,
-	Collapse,
-	FormControlLabel,
-	Switch,
-	TablePagination,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
+	NativeSwitch as Switch,
+	NativeFormControlLabel as FormControlLabel,
+	NativeCollapse as Collapse,
+	NativeTablePagination as TablePagination,
+	NativeTooltip as Tooltip,
+} from '../../utils/NativeMui';
 import { GenerateOKRColorIcon, UpdateIcon } from '../../../../config/svg/CommonSvg';
-import { OKRButton } from '../../../Common/OKRButton';
+import { OKRButton } from '../../common/GoalsButton';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { SelectedParameterTooltip } from './SelectedParameterTooltip';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
@@ -86,191 +83,195 @@ export const GenerateOkrList: React.FC<any> = (props) => {
 	return (
 		<>
 			{/* section row repeat start*/}
-			{okrListData && okrListData.map((section: any, index: any) => {
-				const dataArray = section.objectives;
-				const totalItems = dataArray.length;
-				const totalPages = Math.ceil(totalItems / pageSize);
-				const pageNumber = pageNumbers[index];
-				const startIndex = (pageNumber - 1) * pageSize;
-				const items = dataArray.slice(startIndex, startIndex + pageSize);
-				return (
-					<Box className='generate-okr-row'>
-						<Box className='generate-section-head'>
-							<Box className='user-info v-center'>
-								<Box className='user-img'>
-									{section.isDefaultSection ? (
-										<Avatar className='recommended-default'>
-											<GenerateOKRColorIcon />
-										</Avatar>
-									) : (
-										<>
-											{loggedInUserDetail && loggedInUserDetail.imagePath ? (
-												<Avatar
-													className='avatar-default'
-													alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-													src={loggedInUserDetail.imagePath}
-												/>
-											) : (
-												<Avatar className='avatar-default'>
-													{getUserName({
-														firstName: loggedInUserDetail.firstName,
-														lastName: loggedInUserDetail.lastName,
-														fullName: loggedInUserDetail.fullname,
-													})}
-												</Avatar>
-											)}
-										</>
-									)}
-								</Box>
-								<Box className='user-info-details'>
-									<Typography variant='body2'>
+			{okrListData &&
+				okrListData.map((section: any, index: any) => {
+					const dataArray = section.objectives;
+					const totalItems = dataArray.length;
+					const totalPages = Math.ceil(totalItems / pageSize);
+					const pageNumber = pageNumbers[index];
+					const startIndex = (pageNumber - 1) * pageSize;
+					const items = dataArray.slice(startIndex, startIndex + pageSize);
+					return (
+						<div className='generate-okr-row'>
+							<div className='generate-section-head'>
+								<div className='user-info v-center'>
+									<div className='user-img'>
 										{section.isDefaultSection ? (
-											<span>Unlock Recommended</span>
+											<span className='recommended-default rounded-full'>
+												<GenerateOKRColorIcon />
+											</span>
 										) : (
 											<>
-												{section.sectionName ? (
-													<span>{section.sectionName}</span>
+												{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+													<img
+														className='avatar-default rounded-full'
+														alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+														src={loggedInUserDetail.imagePath}
+													/>
 												) : (
-													<>
-														<span>Based on searched parameters</span>
-													</>
+													<span className='avatar-default rounded-full'>
+														{getUserName({
+															firstName: loggedInUserDetail.firstName,
+															lastName: loggedInUserDetail.lastName,
+															fullName: loggedInUserDetail.fullname,
+														})}
+													</span>
 												)}
 											</>
 										)}
-										<SelectedParameterTooltip {...props} okrRecommendationRequest={section.okrRecommendationRequest} />
-									</Typography>
-								</Box>
-							</Box>
-						</Box>
-						<Box className='generate-section-content'>
-							<Box className='gen-more-okr'>
-								<OKRButton
-									className={'btn-link-type1'}
-									text={t('generateMoreOKRs')}
-									icon={<UpdateIcon />}
-									handleClick={(e) => getMoreOkrData(section.sectionId)}
-									disabled={moreOkrApiPending !== ''}
-								/>
-								<TablePagination
-									component='div'
-									className='user-list-pagination'
-									count={section.objectives.length}
-									page={pageNumber - 1}
-									onPageChange={(e, newPage: number) => {
-										handlePageChange(newPage + 1, index);
-									}}
-									rowsPerPage={pageSize}
-									rowsPerPageOptions={[]}
-
-									//onRowsPerPageChange={handleChangeRowsPerPage}
-									// SelectProps={{
-									// 	MenuProps: {
-									// 		PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
-									// 	},
-									// }}
-								/>
-							</Box>
-
-							{moreOkrApiPending !== section.sectionId ? (
-								<>
-									{items.map((item: any) => (
-										<Box
-											className={`import-okr-list import-myokr-list ${
-												expandedKr.indexOf(item.objectiveId) !== -1 ? 'expanded-okr' : ''
-											}`}
-										>
-											<Box className='import-obj-row'>
-												<Box className='import-obj-col'>
-													<Box className='obj-title-section'>
-														<Box className='import-obj-title'>
-															<Typography variant='h4'>{item.objective}</Typography>
-														</Box>
-														<Box className='import-okr-actions'>
-															<OKRButton
-																className={`btn-blue-chip ${
-																	expandedKr.indexOf(item.objectiveId) !== -1 ? 'expand' : 'collapse'
-																}`}
-																icon={<RightArrowIcon />}
-																text={`${item.keyResults.length} ${t('keyResultTab')}`}
-																handleClick={(e) => handleExpandKr(e, item)}
-															/>
-														</Box>
-													</Box>
-												</Box>
-												<Box className='import-obj-progress-col'>
-													<Box className='link-toggle'>
-														<Tooltip arrow title={okrToggle.indexOf(item.objectiveId) !== -1 ? 'Remove' : 'Add'}>
-															<FormControlLabel
-																control={
-																	<Switch
-																		checked={okrToggle.indexOf(item.objectiveId) !== -1}
-																		onChange={(e) => handleOkrToggle(e, item)}
-																		disabled={toggleDisabled}
-																	/>
-																}
-																label={''}
-																className='toggle-label toggle-no-label'
-															/>
-														</Tooltip>
-													</Box>
-												</Box>
-											</Box>
-
-											<Collapse
-												className='department-kr-collapsible-content'
-												in={expandedKr.indexOf(item.objectiveId) !== -1}
-												timeout='auto'
-												unmountOnExit
-											>
-												{item.keyResults.map((kr: any, index: any) => (
-													<Box className='import-kr-list'>
-														<Box className='import-kr-content'>
-															<Box className='import-kr-row'>
-																<Box className='import-kr-col'>
-																	<Box className='kr-title-section'>
-																		<Typography>{kr?.keyResult}</Typography>
-																	</Box>
-																</Box>
-																<Box className='import-kr-progress-col'>
-																	<Box className='link-toggle'>
-																		<Tooltip arrow title={krToggle.indexOf(kr.krId) !== -1 ? 'Remove' : 'Add'}>
-																			<FormControlLabel
-																				control={
-																					<Switch
-																						checked={krToggle.indexOf(kr.krId) !== -1}
-																						onChange={(e) => handleKrToggle(e, kr, item)}
-																						disabled={toggleDisabled}
-																					/>
-																				}
-																				label={''}
-																				className='toggle-label toggle-no-label'
-																			/>
-																		</Tooltip>
-																	</Box>
-																</Box>
-															</Box>
-														</Box>
-													</Box>
-												))}
-											</Collapse>
-										</Box>
-									))}
-								</>
-							) : (
-								<Box className='generate-okr-loader'>
-									<AnimatedIcon
-										className=''
-										width='300'
-										type='image/svg+xml'
-										alt={t('globalSearchNoRecord')}
-										imagePath={noRecordFound}
+									</div>
+									<div className='user-info-details'>
+										<span>
+											{section.isDefaultSection ? (
+												<span>Unlock Recommended</span>
+											) : (
+												<>
+													{section.sectionName ? (
+														<span>{section.sectionName}</span>
+													) : (
+														<>
+															<span>Based on searched parameters</span>
+														</>
+													)}
+												</>
+											)}
+											<SelectedParameterTooltip
+												{...props}
+												okrRecommendationRequest={section.okrRecommendationRequest}
+											/>
+										</span>
+									</div>
+								</div>
+							</div>
+							<div className='generate-section-content'>
+								<div className='gen-more-okr'>
+									<OKRButton
+										className={'btn-link-type1'}
+										text={t('generateMoreOKRs')}
+										icon={<UpdateIcon />}
+										handleClick={(e) => getMoreOkrData(section.sectionId)}
+										disabled={moreOkrApiPending !== ''}
 									/>
-								</Box>
-							)}
-						</Box>
-					</Box>
-				);
-			})}
+									<TablePagination
+										component='div'
+										className='user-list-pagination'
+										count={section.objectives.length}
+										page={pageNumber - 1}
+										onPageChange={(e, newPage: number) => {
+											handlePageChange(newPage + 1, index);
+										}}
+										rowsPerPage={pageSize}
+										rowsPerPageOptions={[]}
+
+										//onRowsPerPageChange={handleChangeRowsPerPage}
+										// SelectProps={{
+										// 	MenuProps: {
+										// 		PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+										// 	},
+										// }}
+									/>
+								</div>
+
+								{moreOkrApiPending !== section.sectionId ? (
+									<>
+										{items.map((item: any) => (
+											<div
+												className={`import-okr-list import-myokr-list ${
+													expandedKr.indexOf(item.objectiveId) !== -1 ? 'expanded-okr' : ''
+												}`}
+											>
+												<div className='import-obj-row'>
+													<div className='import-obj-col'>
+														<div className='obj-title-section'>
+															<div className='import-obj-title'>
+																<h4>{item.objective}</h4>
+															</div>
+															<div className='import-okr-actions'>
+																<OKRButton
+																	className={`btn-blue-chip ${
+																		expandedKr.indexOf(item.objectiveId) !== -1 ? 'expand' : 'collapse'
+																	}`}
+																	icon={<RightArrowIcon />}
+																	text={`${item.keyResults.length} ${t('keyResultTab')}`}
+																	handleClick={(e) => handleExpandKr(e, item)}
+																/>
+															</div>
+														</div>
+													</div>
+													<div className='import-obj-progress-col'>
+														<div className='link-toggle'>
+															<Tooltip arrow title={okrToggle.indexOf(item.objectiveId) !== -1 ? 'Remove' : 'Add'}>
+																<FormControlLabel
+																	control={
+																		<Switch
+																			checked={okrToggle.indexOf(item.objectiveId) !== -1}
+																			onChange={(e) => handleOkrToggle(e, item)}
+																			disabled={toggleDisabled}
+																		/>
+																	}
+																	label={''}
+																	className='toggle-label toggle-no-label'
+																/>
+															</Tooltip>
+														</div>
+													</div>
+												</div>
+
+												<Collapse
+													className='department-kr-collapsible-content'
+													in={expandedKr.indexOf(item.objectiveId) !== -1}
+													timeout='auto'
+													unmountOnExit
+												>
+													{item.keyResults.map((kr: any, index: any) => (
+														<div className='import-kr-list'>
+															<div className='import-kr-content'>
+																<div className='import-kr-row'>
+																	<div className='import-kr-col'>
+																		<div className='kr-title-section'>
+																			<span>{kr?.keyResult}</span>
+																		</div>
+																	</div>
+																	<div className='import-kr-progress-col'>
+																		<div className='link-toggle'>
+																			<Tooltip arrow title={krToggle.indexOf(kr.krId) !== -1 ? 'Remove' : 'Add'}>
+																				<FormControlLabel
+																					control={
+																						<Switch
+																							checked={krToggle.indexOf(kr.krId) !== -1}
+																							onChange={(e) => handleKrToggle(e, kr, item)}
+																							disabled={toggleDisabled}
+																						/>
+																					}
+																					label={''}
+																					className='toggle-label toggle-no-label'
+																				/>
+																			</Tooltip>
+																		</div>
+																	</div>
+																</div>
+															</div>
+														</div>
+													))}
+												</Collapse>
+											</div>
+										))}
+									</>
+								) : (
+									<div className='generate-okr-loader'>
+										<AnimatedIcon
+											className=''
+											width='300'
+											type='image/svg+xml'
+											alt={t('globalSearchNoRecord')}
+											imagePath={noRecordFound}
+										/>
+									</div>
+								)}
+							</div>
+						</div>
+					);
+				})}
 			{/* section row repeat end*/}
 		</>
 	);

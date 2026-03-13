@@ -9,8 +9,7 @@ import { StandaloneKrList } from '../OkrListing/StandaloneKrList';
 import { getFullName, getUserDetails, GAevent, isTrialVersion } from '../../../config/utils';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import { NoListFound } from '../NoListFound';
-import { Box } from '@material-ui/core';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
 import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../config/svg/MyGoalSvg';
 import { BecomeContributor } from '../../Common/assignment/BecomeContributor';
@@ -1048,12 +1047,12 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<Box className='teamOkrListing'>
+			<div className='teamOkrListing'>
 				<DragDropContext onDragEnd={onDragEnd}>
 					<Droppable droppableId='list'>
 						{(provided: any) => (
 							<div ref={provided.innerRef} {...provided.droppableProps}>
-								<Box className='my-obj-listing'>
+								<div className='my-obj-listing'>
 									{myGoalList && myGoalList.length ? (
 										myGoalList.map((okr: any, index: number) => (
 											<Draggable
@@ -1147,12 +1146,12 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 									) : (
 										<Fragment>{!showArchiveList && <NoListFound showSkeleton={false} />}</Fragment>
 									)}
-								</Box>
+								</div>
 							</div>
 						)}
 					</Droppable>
 				</DragDropContext>
-			</Box>
+			</div>
 			{objectiveModalProps.open && (
 				<AlertDialog
 					module={objectiveModalProps.module ? objectiveModalProps.module : 'goals'}

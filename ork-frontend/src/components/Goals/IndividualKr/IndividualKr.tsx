@@ -1,7 +1,6 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import { Box } from '@material-ui/core';
 import { ContributorList } from '../TeamsKr/ContributorList';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
 import { IndividualKrMembersList } from './IndividualKrMembersList';
 import { Enums } from '../../../config/enums';
 
@@ -255,7 +254,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			{open ? (
-				<Box
+				<div
 					className={
 						keyAttribute && !keyAttribute.goalKeyId ? 'createdPopover' : 'contributor-details-popover teams-section-kr'
 					}
@@ -312,7 +311,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 							isLocked={isLocked}
 						/>
 					)}
-				</Box>
+				</div>
 			) : (
 				<span></span>
 			)}

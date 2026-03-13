@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
-import { Avatar, Box, ClickAwayListener, Link, Tooltip, Typography } from '@material-ui/core';
+import { NativeTooltip as Tooltip } from '../utils/NativeMui';
 import Select from 'react-select';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import '../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
@@ -22,20 +22,21 @@ import {
 import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
 import { useCallback } from 'react';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
 import _ from 'lodash';
 import { useDispatch, useSelector } from 'react-redux';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRButton } from '../common/GoalsButton';
 import { LeftArrow, RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { CrossIcon, SettingIcon } from '../../../config/svg/CommonSvgIcon';
 import { getKrListing } from '../../../action/myGoal';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { AlertInfoIcon, TeamIcon } from '../../../config/svg/CommonSvg';
-import { OKRDrawer } from '../../Common/OKRDrawer';
+import { OKRDrawer } from '../common/GoalsDrawer';
 import { CheckInVisibilitySettings } from './CheckInVisibilitySettings';
 import { CheckInVisibilitySettingsDrawer } from './CheckInVisibilitySettingsDrawer';
 import { fetchGlobalTaskPending, getAllGlobalTask, getRecentAssignee } from '../../../action/globalTask';
 import { Visibility } from '../../../config/svg/ProfileSvg';
+import { useClickAway } from '../hooks/useClickAway';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const {
@@ -97,6 +98,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const handleClickAway = () => {
 		setOpen(false);
 	};
+
+	const clickAwayRef = useClickAway<HTMLDivElement>(handleClickAway);
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		if (newValue !== tabSelected) {
@@ -741,19 +744,17 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 
 	return (
 		<>
-			<Box className='weekly-check-ins-wrap'>
-				<Box className='check-ins-head'>
-					<Box className='check-ins-head-left'>
-						<Typography variant='h2'>{t('weeklyCheckInsHead')}</Typography>
-						<Box className={`check-ins-info ${checkInResult?.isAlert ? 'alert-active' : ''}`}>
+			<div className='weekly-check-ins-wrap'>
+				<div className='check-ins-head'>
+					<div className='check-ins-head-left'>
+						<h2>{t('weeklyCheckInsHead')}</h2>
+						<div className={`check-ins-info ${checkInResult?.isAlert ? 'alert-active' : ''}`}>
 							{checkInResult?.isAlert ? <AlertInfoIcon /> : ''}
-							<Typography variant='h6' className={checkInResult?.isAlert ? 'red' : ''}>
-								{checkInResult.remainingDays}
-							</Typography>
-						</Box>
-					</Box>
+							<h6 className={checkInResult?.isAlert ? 'red' : ''}>{checkInResult.remainingDays}</h6>
+						</div>
+					</div>
 					{checkInResult?.isChangeCheckInVisibilty && checkinVisibility ? (
-						<Box className='check-ins-head-right'>
+						<div className='check-ins-head-right'>
 							<OKRButton
 								icon={<Visibility />}
 								title={t('checkInsVisibilitySettings')}
@@ -761,16 +762,16 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 								handleClick={handleOpenSettingDrawer}
 								text={t('visibilitySettings')}
 							/>
-						</Box>
+						</div>
 					) : (
 						''
 					)}
-				</Box>
-				{/* <Box>
+				</div>
+				{/* <div>
 					<TextField value={createTaskValue} onChange={handleTaskChange} />
 					{linkedKr && linkedKr?.krTitle}
 					{openKrList && (
-						<ClickAwayListener onClickAway={handleKrListClickAway}>
+						<div>
 							<List>
 								{krList.map((item: any, index: number) => (
 									<ListItem key={index} onClick={(e) => handleKRLink(e, item)}>
@@ -778,50 +779,52 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									</ListItem>
 								))}
 							</List>
-						</ClickAwayListener>
+						</div>
 					)}
-				</Box> */}
-				<Box className='check-ins-content'>
-					<Box className='col-one'>
-						<Box className='check-ins-content-head'>
+				</div> */}
+				<div className='check-ins-content'>
+					<div className='col-one'>
+						<div className='check-ins-content-head'>
 							{checkIfNotLoggedInUser() && (
-								<Box className='back-to-main'>
-									<Typography variant='body2'>
-										<Link onClick={handleGoBack} className='back-to-main-link'>
+								<div className='back-to-main'>
+									<p>
+										<button type='button' onClick={handleGoBack} className='back-to-main-link'>
 											<BackArrow /> {t('back')}
-										</Link>
+										</button>
 										{t('watchingCheckins', { name: `${selectedUser.firstName} ${selectedUser.lastName}` })}
-									</Typography>
-								</Box>
+									</p>
+								</div>
 							)}
-							<Box className='user-info'>
-								<Box className='user-img'>
+							<div className='user-info'>
+								<div className='user-img'>
 									{selectedUser && selectedUser.imagePath && selectedUser.imagePath.trim() !== '' ? (
-										<Avatar className='user-avatar' key={`user-avtar`} src={selectedUser.imagePath} />
+										<span className='user-avatar' key={`user-avtar`}>
+											<img src={selectedUser.imagePath} alt={getUserName(selectedUser)} />
+										</span>
 									) : selectedUser && selectedUser.firstName ? (
-										<Avatar className='user-avatar' key={`user-avtar`}>
+										<span className='user-avatar' key={`user-avtar`}>
 											{getUserName(selectedUser)}
-										</Avatar>
+										</span>
 									) : (
-										<Avatar className='user-avatar' key={`user-avtar`}></Avatar>
+										<span className='user-avatar' key={`user-avtar`}></span>
 									)}
-								</Box>
-								<Box className='user-info-details'>
+								</div>
+								<div className='user-info-details'>
 									{(selectedUser?.firstName + selectedUser?.lastName).length > 20 ? (
 										<Tooltip title={selectedUser?.firstName + ' ' + selectedUser?.lastName} arrow>
-											<Typography variant='h5'>
+											<h5>
 												{(selectedUser?.firstName + ' ' + selectedUser?.lastName).substring(0, 20) + '...'}
 												...
-											</Typography>
+											</h5>
 										</Tooltip>
 									) : (
-										<Typography variant='h5'>
+										<h5>
 											{selectedUser.firstName} {selectedUser.lastName}
-										</Typography>
+										</h5>
 									)}
-									<Typography variant='subtitle2'>{selectedUser.designation}</Typography>
-								</Box>
-							</Box>
+									<p className='text-subtitle2'>{selectedUser.designation}</p>
+								</div>
+							</div>
 							{checkInDates && checkInDates.length > 0 && (
 								<WeekRangeTabs
 									{...props}
@@ -840,7 +843,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									checkInFutureDates={checkInFutureDates}
 								/>
 							)}
-						</Box>
+						</div>
 						<WeekRangeTabPanel>
 							{isDataLoaded ? (
 								<QuesAns
@@ -888,59 +891,55 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									checkIfNotLoggedInUser={checkIfNotLoggedInUser}
 								/>
 							) : (
-								<Box className='loading-center'>
-									<Typography>{t('loading')}</Typography>
-								</Box>
+								<div className='loading-center'>
+									<span>{t('loading')}</span>
+								</div>
 							)}
 						</WeekRangeTabPanel>
-					</Box>
-					<ClickAwayListener onClickAway={handleClickAway}>
-						<Box className={`check-ins-right-sidebar`}>
-							{!open && (
-								<OKRButton
-									icon={open ? <CrossIcon /> : <TeamIcon />}
-									className={`action-btn  ${open ? 'cancel-icon' : 'right-icon'} `}
-									handleClick={handleClick}
-									title={t('checkInsArrow')}
-									tooltipPlacement={'right'}
-									//tooltipOpen={`${open ? 'false' : ''}`}
-									//tooltipClassName={`${open ? '' : 'tooltip-layout2'}`}
+					</div>
+					<div ref={clickAwayRef} className={`check-ins-right-sidebar`}>
+						{!open && (
+							<OKRButton
+								icon={open ? <CrossIcon /> : <TeamIcon />}
+								className={`action-btn  ${open ? 'cancel-icon' : 'right-icon'} `}
+								handleClick={handleClick}
+								title={t('checkInsArrow')}
+								tooltipPlacement={'right'}
+								//tooltipOpen={`${open ? 'false' : ''}`}
+								//tooltipClassName={`${open ? '' : 'tooltip-layout2'}`}
+							/>
+						)}
+						{open && <OKRButton icon={<RightArrowIcon />} className={`drawer-close-btn`} handleClick={handleClick} />}
+						<div
+							className={`check-ins-direct-reportees ${open ? 'active' : ''} ${activeClass ? 'redirect-active' : ''}`}
+						>
+							<h4 className='checkins-head'>{t('checkInsArrow')}</h4>
+							<div className='member-list-wrap'>
+								<GlobalSearch
+									{...props}
+									module={'myGoal'}
+									fetchCycleUsers={true}
+									customClass={'user-quick-search-type2'}
+									placeHolderText={t('searchPeopleText')}
+									onSelectedUser={onSelectedUser}
+									customId={'weekly-checkins-src'}
+									showApiMsgs={showApiMsgs}
+									userDetail={userDetail}
 								/>
-							)}
-							{open && <OKRButton icon={<RightArrowIcon />} className={`drawer-close-btn`} handleClick={handleClick} />}
-							<Box
-								className={`check-ins-direct-reportees ${open ? 'active' : ''} ${activeClass ? 'redirect-active' : ''}`}
-							>
-								<Typography variant='h4' className='checkins-head'>
-									{t('checkInsArrow')}
-								</Typography>
-								<Box className='member-list-wrap'>
-									<GlobalSearch
-										{...props}
-										module={'myGoal'}
-										fetchCycleUsers={true}
-										customClass={'user-quick-search-type2'}
-										placeHolderText={t('searchPeopleText')}
-										onSelectedUser={onSelectedUser}
-										customId={'weekly-checkins-src'}
-										showApiMsgs={showApiMsgs}
-										userDetail={userDetail}
-									/>
-									<MembersList
-										{...props}
-										directReporteesLoaded={directReporteesLoaded}
-										directReportees={directReportees}
-										getUserName={getUserName}
-										handleUserClick={onSelectedUser}
-										showApiMsgs={showApiMsgs}
-										userDetail={userDetail}
-									/>
-								</Box>
-							</Box>
-						</Box>
-					</ClickAwayListener>
-				</Box>
-			</Box>
+								<MembersList
+									{...props}
+									directReporteesLoaded={directReporteesLoaded}
+									directReportees={directReportees}
+									getUserName={getUserName}
+									handleUserClick={onSelectedUser}
+									showApiMsgs={showApiMsgs}
+									userDetail={userDetail}
+								/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
 
 			{modalProps && modalProps.open && (
 				<AlertDialog

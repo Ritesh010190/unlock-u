@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { Avatar, Box, Typography } from '@material-ui/core';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRButton } from '../common/GoalsButton';
 import NofoundImg from '../../../images/no-found-conversation.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { EditIcon } from '../../../config/svg/CommonSvgIcon';
@@ -59,35 +58,35 @@ export const PeopleSearch: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Box className='drawer-form-fields'>
+		<div className='drawer-form-fields'>
 			{Object.keys(selectedPeople).length > 0 ? (
-				<Box className='drawer-input-field import-src-people'>
-					<Box className='searched-people'>
-						<Box className='user-info'>
-							<Box className='user-img'>
+				<div className='drawer-input-field import-src-people'>
+					<div className='searched-people'>
+						<div className='user-info'>
+							<div className='user-img'>
 								{selectedPeople && selectedPeople?.imagePath ? (
-									<Avatar
-										className='avatar-default'
+									<img
+										className='avatar-default rounded-full'
 										alt={`${selectedPeople?.firstName} ${selectedPeople?.lastName}`}
 										src={selectedPeople?.imagePath}
 									/>
 								) : (
-									<Avatar className='avatar-default'>
+									<span className='avatar-default rounded-full'>
 										{getUserName({
 											firstName: selectedPeople?.firstName,
 											lastName: selectedPeople?.lastName,
 											fullName: selectedPeople?.fullname,
 										})}
-									</Avatar>
+									</span>
 								)}
-							</Box>
-							<Box className='user-info-details'>
-								<Typography variant='h4'>
+							</div>
+							<div className='user-info-details'>
+								<h4>
 									{selectedPeople?.firstName} {selectedPeople?.lastName}
-								</Typography>
-								<Typography variant='h6'>{selectedPeople?.emailId}</Typography>
-							</Box>
-						</Box>
+								</h4>
+								<h6>{selectedPeople?.emailId}</h6>
+							</div>
+						</div>
 						<OKRButton
 							handleClick={handlePeopleEdit}
 							className='editIcon'
@@ -95,10 +94,10 @@ export const PeopleSearch: React.FC<any> = (props) => {
 							title={t('editLabel')}
 							tooltipPlacement={'top'}
 						/>
-					</Box>
-				</Box>
+					</div>
+				</div>
 			) : (
-				<Box className='drawer-input-field '>
+				<div className='drawer-input-field '>
 					<GlobalSearch
 						{...props}
 						module={'peopleSearch'}
@@ -108,7 +107,7 @@ export const PeopleSearch: React.FC<any> = (props) => {
 						fetchCycleUsers={true}
 						onSelectedUser={onSelectedUser}
 					/>
-				</Box>
+				</div>
 			)}
 
 			{Object.keys(selectedPeople).length > 0 ? (
@@ -126,13 +125,11 @@ export const PeopleSearch: React.FC<any> = (props) => {
 					/>
 				</>
 			) : (
-				<Box className='search-no-record-global'>
+				<div className='search-no-record-global'>
 					{/* First Load Screen*/}
-					<Box className='no-record-message'>
-						<Typography variant='h2' component='h2'>
-							{t('peopleOkrHead')}
-						</Typography>
-						<Typography dangerouslySetInnerHTML={{ __html: t('peopleOkrDes') }}></Typography>
+					<div className='no-record-message'>
+						<h2>{t('peopleOkrHead')}</h2>
+						<span dangerouslySetInnerHTML={{ __html: t('peopleOkrDes') }}></span>
 						<AnimatedIcon
 							className=''
 							width='230'
@@ -140,9 +137,9 @@ export const PeopleSearch: React.FC<any> = (props) => {
 							alt={t('globalSearchNoRecord')}
 							imagePath={NofoundImg}
 						/>
-					</Box>
-				</Box>
+					</div>
+				</div>
 			)}
-		</Box>
+		</div>
 	);
 };

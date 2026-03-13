@@ -1,17 +1,14 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-	Avatar,
-	Box,
-	Collapse,
-	FormControlLabel,
-	Switch,
-	TablePagination,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
+	NativeSwitch as Switch,
+	NativeFormControlLabel as FormControlLabel,
+	NativeCollapse as Collapse,
+	NativeTablePagination as TablePagination,
+	NativeTooltip as Tooltip,
+} from '../../utils/NativeMui';
 import { GenerateOKRColorIcon, UpdateIcon } from '../../../../config/svg/CommonSvg';
-import { OKRButton } from '../../../Common/OKRButton';
+import { OKRButton } from '../../common/GoalsButton';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { SelectedParameterTooltip } from './SelectedParameterTooltip';
 import { getUserDetails, getUserName } from '../../../../config/utils';
@@ -59,36 +56,36 @@ export const GenerateKrList: React.FC<any> = (props) => {
 				const startIndex = (pageNumber - 1) * pageSize;
 				const items = dataArray.slice(startIndex, startIndex + pageSize);
 				return (
-					<Box className='generate-okr-row'>
-						<Box className='generate-section-head'>
-							<Box className='user-info v-center'>
-								<Box className='user-img'>
+					<div className='generate-okr-row'>
+						<div className='generate-section-head'>
+							<div className='user-info v-center'>
+								<div className='user-img'>
 									{section.isDefaultSection ? (
-										<Avatar className='recommended-default'>
+										<span className='recommended-default rounded-full'>
 											<GenerateOKRColorIcon />
-										</Avatar>
+										</span>
 									) : (
 										<>
 											{loggedInUserDetail && loggedInUserDetail.imagePath ? (
-												<Avatar
-													className='avatar-default'
+												<img
+													className='avatar-default rounded-full'
 													alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
 													src={loggedInUserDetail.imagePath}
 												/>
 											) : (
-												<Avatar className='avatar-default'>
+												<span className='avatar-default rounded-full'>
 													{getUserName({
 														firstName: loggedInUserDetail.firstName,
 														lastName: loggedInUserDetail.lastName,
 														fullName: loggedInUserDetail.fullname,
 													})}
-												</Avatar>
+												</span>
 											)}
 										</>
 									)}
-								</Box>
-								<Box className='user-info-details'>
-									<Typography variant='body2'>
+								</div>
+								<div className='user-info-details'>
+									<span>
 										{section.isDefaultSection ? (
 											<span>Unlock Recommended</span>
 										) : (
@@ -103,12 +100,12 @@ export const GenerateKrList: React.FC<any> = (props) => {
 											</>
 										)}
 										<SelectedParameterTooltip {...props} okrRecommendationRequest={section.okrRecommendationRequest} />
-									</Typography>
-								</Box>
-							</Box>
-						</Box>
-						<Box className='generate-section-content'>
-							<Box className='gen-more-okr'>
+									</span>
+								</div>
+							</div>
+						</div>
+						<div className='generate-section-content'>
+							<div className='gen-more-okr'>
 								<OKRButton
 									className={'btn-link-type1'}
 									text={t('generateMoreKRs')}
@@ -134,22 +131,22 @@ export const GenerateKrList: React.FC<any> = (props) => {
 									// 	},
 									// }}
 								/>
-							</Box>
+							</div>
 							{moreOkrApiPending !== section.sectionId ? (
 								<>
 									{items.map((item: any) => (
-										<Box className={`import-okr-list import-myokr-list`}>
+										<div className={`import-okr-list import-myokr-list`}>
 											{/* row repeat start */}
-											<Box className='import-kr-list'>
-												<Box className='import-kr-content'>
-													<Box className='import-kr-row'>
-														<Box className='import-kr-col'>
-															<Box className='kr-title-section'>
-																<Typography>{item.keyResult}</Typography>
-															</Box>
-														</Box>
-														<Box className='import-kr-progress-col'>
-															<Box className='link-toggle'>
+											<div className='import-kr-list'>
+												<div className='import-kr-content'>
+													<div className='import-kr-row'>
+														<div className='import-kr-col'>
+															<div className='kr-title-section'>
+																<span>{item.keyResult}</span>
+															</div>
+														</div>
+														<div className='import-kr-progress-col'>
+															<div className='link-toggle'>
 																<Tooltip arrow title={t('addDashboard')}>
 																	<FormControlLabel
 																		control={
@@ -162,16 +159,16 @@ export const GenerateKrList: React.FC<any> = (props) => {
 																		className='toggle-label toggle-no-label'
 																	/>
 																</Tooltip>
-															</Box>
-														</Box>
-													</Box>
-												</Box>
-											</Box>
-										</Box>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
 									))}
 								</>
 							) : (
-								<Box className='generate-okr-loader'>
+								<div className='generate-okr-loader'>
 									<AnimatedIcon
 										className=''
 										width='300'
@@ -179,10 +176,10 @@ export const GenerateKrList: React.FC<any> = (props) => {
 										alt={t('globalSearchNoRecord')}
 										imagePath={noRecordFound}
 									/>
-								</Box>
+								</div>
 							)}
-						</Box>
-					</Box>
+						</div>
+					</div>
 				);
 			})}
 		</>

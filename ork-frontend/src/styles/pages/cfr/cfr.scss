@@ -994,9 +994,6 @@
 						&:hover {
 							background: transparent;
 						}
-						.MuiTouchRipple-root {
-							display: none;
-						}
 					}
 				}
 				.cfr-reply-btm-right {
@@ -1045,9 +1042,6 @@
 								cursor: pointer;
 								&:hover {
 									background: transparent;
-								}
-								.MuiTouchRipple-root {
-									display: none;
 								}
 							}
 						}
@@ -1107,9 +1101,6 @@
 							&:hover {
 								background: transparent;
 							}
-							.MuiTouchRipple-root {
-								display: none;
-							}
 						}
 					}
 				}
@@ -1135,9 +1126,6 @@
 			background: $color-white;
 			&:hover {
 				background: $color-white;
-			}
-			.MuiTouchRipple-root {
-				display: none;
 			}
 		}
 		&::before {

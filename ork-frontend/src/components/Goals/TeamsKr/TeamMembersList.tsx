@@ -1,23 +1,13 @@
 import React, { Fragment, useState, useEffect, useRef } from 'react';
-import {
-	Avatar,
-	Box,
-	Typography,
-	ListItem,
-	Checkbox,
-	ListItemIcon,
-	ListItemText,
-	Collapse,
-	List,
-} from '@material-ui/core';
+import { NativeCheckbox as Checkbox, NativeCollapse as Collapse } from '../utils/NativeMui';
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import _ from 'lodash';
-import { OKRDrawer } from '../../Common/OKRDrawer';
+import { OKRDrawer } from '../common/GoalsDrawer';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { LinkDeleteIcon, ExternalContributorIcon } from '../../../config/svg/CommonSvg';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
 import '../../../styles/pages/drawer/assignContributorPanel.scss';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
@@ -352,12 +342,12 @@ export const TeamMembersList: React.FC<any> = (props) => {
 					targetValue === 0 ? '' : { value: targetValue, icon: getCurrencyIconSpan(), krStartValue: krStartValue }
 				}
 				children={
-					<Box className='drawer-inner-content'>
-						<Box className='drawer-content-subpanel assign-contributor-panel-wrap'>
-							<Box className='assign-contributor-panel' {...({ ref: letsAssignContributorTitle } as any)}>
+					<div className='drawer-inner-content'>
+						<div className='drawer-content-subpanel assign-contributor-panel-wrap'>
+							<div className='assign-contributor-panel' {...({ ref: letsAssignContributorTitle } as any)}>
 								{treeNodesData !== null && treeNodesData.length > 0 ? (
 									<Fragment>
-										<Box className='drawer-search-field'>
+										<div className='drawer-search-field'>
 											<GlobalSearch
 												{...props}
 												module={'myGoal'}
@@ -367,9 +357,9 @@ export const TeamMembersList: React.FC<any> = (props) => {
 												customClass={'user-quick-search-type2'}
 												customId={'team-member-src'}
 											/>
-										</Box>
-										<Box className='teams-nested-list'>
-											<List component='div' disablePadding className='assigned-team-list'>
+										</div>
+										<div className='teams-nested-list'>
+											<ul className='assigned-team-list'>
 												{treeNodesData !== null && treeNodesData.length > 0 ? (
 													treeNodesData.map((item: any) =>
 														item.id !== 'external' || item.children.length > 0 ? (
@@ -379,14 +369,13 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																		<ExternalContributorIcon /> {t('externalContributor')}
 																	</span>
 																) : (
-																	<ListItem
-																		button
+																	<li
 																		className={`${
 																			item.children.length === 0 ? 'teamCountZero assigned-team' : 'assigned-team'
 																		}`}
 																		id={`custom-scroll-id-${item.id}`}
 																	>
-																		<ListItemIcon>
+																		<span className='list-item-icon'>
 																			<Checkbox
 																				icon={<BorderCheckboxIcon />}
 																				checkedIcon={<CheckedIcon />}
@@ -408,25 +397,24 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																						: false
 																				}
 																			/>
-																		</ListItemIcon>
-																		<ListItemText className='teams-select-all'>
+																		</span>
+																		<span className='teams-select-all'>
 																			<UserInfo {...props} userInfo={item} chartProps={props} />
-																		</ListItemText>
-																	</ListItem>
+																		</span>
+																	</li>
 																)}
 																<Collapse in={open} timeout='auto' unmountOnExit className='assigned-team-members'>
-																	<List component='div' disablePadding>
+																	<ul>
 																		{item.children.map((child: any) => (
-																			<ListItem
+																			<li
 																				id={`custom-scroll-id-${child.id}`}
-																				button
 																				className={`${
 																					child.isKrOwner || child.isAlreadyAligned === true
 																						? 'already-aligned-child'
 																						: ''
 																				}`}
 																			>
-																				<ListItemIcon>
+																				<span className='list-item-icon'>
 																					<Checkbox
 																						icon={<BorderCheckboxIcon />}
 																						checkedIcon={<CheckedIcon />}
@@ -437,23 +425,23 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																						}}
 																						disabled={child.isKrOwner || child.isAlreadyAligned === true ? true : false}
 																					/>
-																				</ListItemIcon>
-																				<Box className='display-flex-space-between'>
+																				</span>
+																				<div className='display-flex-space-between'>
 																					<UserInfo {...props} userInfo={child} chartProps={props} />
 																					{child.isExternal === true && (
-																						<Box
+																						<div
 																							className='search-user-close-icon'
 																							onClick={(e) => {
 																								removeChild(child);
 																							}}
 																						>
 																							<LinkDeleteIcon />
-																						</Box>
+																						</div>
 																					)}
-																				</Box>
-																			</ListItem>
+																				</div>
+																			</li>
 																		))}
-																	</List>
+																	</ul>
 																</Collapse>
 															</Fragment>
 														) : (
@@ -463,19 +451,19 @@ export const TeamMembersList: React.FC<any> = (props) => {
 												) : (
 													<></>
 												)}
-											</List>
-										</Box>
+											</ul>
+										</div>
 									</Fragment>
 								) : teamsLoading ? (
-									<Box className='teams-loader'>
+									<div className='teams-loader'>
 										<span>{t('loading')}</span>
-									</Box>
+									</div>
 								) : (
 									<NoSearchRecord />
 								)}
-							</Box>
-						</Box>
-					</Box>
+							</div>
+						</div>
+					</div>
 				}
 				moreButton={false}
 				handleDrawerClose={(e: any) => {
@@ -536,12 +524,13 @@ export const UserInfo = (props: any) => {
 	const { t } = props;
 	let kr = props.userInfo;
 	return (
-		<Box className='user-info '>
-			<Box className='user-img' id={`kr-team-img-${kr.employeeId}`}>
+		<div className='user-info '>
+			<div className='user-img' id={`kr-team-img-${kr.employeeId}`}>
 				{kr && kr.imagePath ? (
-					<Avatar alt={`${kr.fullname}`} src={kr.imagePath} />
+					<img className='rounded-full' alt={`${kr.fullname}`} src={kr.imagePath} />
 				) : (
-					<Avatar
+					<span
+						className='rounded-full'
 						style={{
 							backgroundColor: getRandomBackgroundColor(kr.backGroundColorCode),
 							color: getRandomColor(kr.colorCode),
@@ -552,42 +541,24 @@ export const UserInfo = (props: any) => {
 							lastName: '',
 							fullName: kr.fullName,
 						})}
-					</Avatar>
+					</span>
 				)}
-			</Box>
-			<Box className='user-info-details'>
-				<ListItemText className={`contributor-name`}>
-					<Box display='flex' alignItems='center' className='contributor-my-self'>
-						<Typography variant='h4' id={`kr-team-name-${kr.employeeId}`}>
-							{kr.fullName}
-						</Typography>
-						{kr.isAlreadyAligned === true && (
-							<Typography className='already-aligned-tag' variant='body2'>
-								{t('alreadyAssignedLabel')}
-							</Typography>
-						)}
+			</div>
+			<div className='user-info-details'>
+				<span className={`contributor-name`}>
+					<div className='contributor-my-self flex items-center'>
+						<h4 id={`kr-team-name-${kr.employeeId}`}>{kr.fullName}</h4>
+						{kr.isAlreadyAligned === true && <p className='already-aligned-tag'>{t('alreadyAssignedLabel')}</p>}
 						{kr.isKrOwner && (
-							<Box className='owner-tag'>
+							<div className='owner-tag'>
 								<span className='owner-chip'>{t('mySelfTab')}</span>
-							</Box>
+							</div>
 						)}
-					</Box>
-					{kr.isParent && (
-						// <Typography
-						// 	variant='subtitle2'
-						// 	style={{
-						// 		backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
-						// 		color: getRandomColor(kr.parentTeamColorCode),
-						// 	}}
-						// 	id={`kr-parent-name-${kr.employeeId}`}
-						// >
-						// 	{kr.secondaryText}
-						// </Typography>
-						<Typography variant='subtitle2'>{kr.emailId}</Typography>
-					)}
-				</ListItemText>
+					</div>
+					{kr.isParent && <h6>{kr.emailId}</h6>}
+				</span>
 				{kr.isParent ? (
-					<Typography variant='subtitle2' id={`kr-team-count-${kr.employeeId}`}>
+					<h6 id={`kr-team-count-${kr.employeeId}`}>
 						{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
 						{kr.membersCount !== undefined && kr.teamCount !== undefined ? (
 							<span className='secondary-text-span'> | </span>
@@ -599,14 +570,11 @@ export const UserInfo = (props: any) => {
 						) : (
 							<span className='secondary-text-span'>{t('noMemberLabel')}</span>
 						)}
-					</Typography>
+					</h6>
 				) : (
-					// <Typography variant='subtitle2' id={`kr-sec-text-${kr.employeeId}`}>
-					// 	{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
-					// </Typography>
-					<Typography variant='subtitle2'>{kr.emailId}</Typography>
+					<h6>{kr.emailId}</h6>
 				)}
-			</Box>
-		</Box>
+			</div>
+		</div>
 	);
 };

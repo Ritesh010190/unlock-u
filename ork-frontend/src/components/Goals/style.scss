@@ -43,9 +43,6 @@
 				fill: $color-primary1;
 			}
 		}
-		.MuiTouchRipple-root {
-			display: none;
-		}
 		&:hover {
 			background-color: transparent;
 		}
@@ -55,35 +52,6 @@
 					fill: rgba($color-primary2, 0.5);
 				}
 			}
-		}
-	}
-}
-.calender-toolbar {
-	max-width: 350px;
-	min-width: 350px;
-	padding: 0.75em;
-	@include flex;
-	flex-wrap: wrap;
-	button {
-		flex: 0 calc(50% - 1em);
-		margin: 0.5em;
-		@include border-radius(30px);
-		background: $color-white;
-		padding: 0 1em;
-		@include transition-default;
-		border: 1px solid rgba($color-input-field, 0.5);
-		font-size: $font-size-h6 !important;
-		color: $color-primary2 !important;
-		font-weight: $font-weight-bold !important;
-		line-height: 1.7 !important;
-		text-transform: uppercase !important;
-		&:hover {
-			background-color: $color-white;
-			@include box-shadow(6px 9px 26px rgba($color-input-field, 0.2));
-		}
-		&.Mui-disabled {
-			color: $color-hover;
-			border: 1px solid $color-hover;
 		}
 	}
 }
@@ -154,9 +122,6 @@
 			}
 			&:hover {
 				background: none;
-			}
-			.MuiTouchRipple-root {
-				display: none;
 			}
 		}
 	}
@@ -381,13 +346,6 @@
 	}
 }
 
-.self-text {
-	background: rgba($color-primary2, 0.1);
-	padding: 0.125em 0.625em;
-	color: $color-primary2 !important;
-	@include border-radius(3px);
-	font-weight: $font-weight-bold !important;
-}
 .MuiPopover-root.contributor-popup {
 	z-index: 9991 !important;
 	.contributor-popup-inner {
@@ -433,9 +391,6 @@
 					border-radius: 100%;
 					&:hover {
 						background: none;
-					}
-					.MuiTouchRipple-root {
-						display: none;
 					}
 				}
 				.cancel-btn {
@@ -587,11 +542,6 @@
 			}
 		}
 	}
-}
-.no-data-found {
-	background: rgba(0, 0, 0, 0.02);
-	padding: 2em 1em;
-	border-radius: 0.25em;
 }
 .okr-progress {
 	button {
@@ -764,98 +714,6 @@
 	}
 }
 
-.okr-card-inner {
-	width: 100%;
-	grid-template-columns: repeat(4, 1fr);
-	grid-column-gap: 1.875rem;
-	display: grid;
-	.okr-card-progress {
-		min-width: 150px;
-		position: relative;
-	}
-	.obj-progress .MuiLinearProgress-root {
-		height: 7px;
-	}
-	.bottom-div {
-		position: absolute;
-		width: 80%;
-		bottom: 8px;
-		.progress-main p:first-child {
-			flex: 1;
-			width: auto;
-		}
-	}
-}
-#loader {
-	color: #008cff;
-	height: 40px;
-	left: 45%;
-	position: absolute;
-	top: 45%;
-	width: 30%;
-}
-
-#treeparent {
-	display: block;
-	max-width: 350px;
-	max-height: 350px;
-	margin: auto;
-	overflow: auto;
-	border: 1px solid #dddddd;
-	border-radius: 3px;
-}
-
-.custom .e-list-item .e-fullrow {
-	height: 72px;
-}
-.custom .e-list-item .e-list-text {
-	line-height: normal;
-}
-.eimage {
-	float: left;
-	padding: 11px 16px 11px 0;
-}
-.ename {
-	font-size: 16px;
-	padding: 14px 0 0;
-}
-.ejob {
-	font-size: 14px;
-	opacity: 0.87;
-}
-
-.e-accordion .e-acrdn-item .e-acrdn-header {
-	padding: 0;
-}
-.e-accordion .e-tgl-collapse-icon::before {
-	content: '';
-}
-.e-acrdn-header-content {
-	color: black;
-}
-.e-accordion,
-.e-accordion .e-active,
-.e-accordion .e-acrdn-item.e-selected.e-select.e-expand-state > .e-acrdn-header:focus,
-.e-accordion .e-acrdn-item.e-expand-state.e-select:not(.e-selected) > .e-acrdn-header:focus,
-.e-treeview .e-list-item.e-active > .e-fullrow,
-.e-accordion .e-acrdn-item.e-expand-state.e-select,
-.e-accordion .e-acrdn-item.e-select.e-selected.e-expand-state > .e-acrdn-header,
-.e-accordion .e-acrdn-item.e-select.e-expand-state > .e-acrdn-header {
-	background: unset !important;
-	background-color: unset !important;
-	border-color: unset !important;
-	border: none !important;
-}
-.team-expanded-form {
-	.date-settings {
-		.MuiTextField-root {
-			padding-right: 2.5em;
-		}
-	}
-}
-.e-treeview .e-list-item.e-active > .e-text-content .e-list-text {
-	width: 100%;
-}
 
 .kr-attribute-avatar-list {
 	.contributor-list .MuiAvatarGroup-avatar {
@@ -901,47 +759,8 @@
 	}
 }
 
-.dispFlex {
-	@include flex;
-}
 
-.user-avatar-main {
-	//margin: 1.5em 3.75em;
-	.user-avatar-inner {
-		//@include flex;
-		.user-info-label {
-			@include flex;
-			.btn-gray-chip {
-				margin-left: 0.625em;
-			}
-		}
-	}
-}
-.accept-drawer {
-	.drawer-area .drawer-footer-actions {
-		padding: 1em 2.5em 1.5em;
-		@include justify-content(space-between);
-	}
-}
-.teamCountZero {
-	opacity: 0.4;
-}
 
-.refreshDashboard {
-	z-index: 999999;
-	background-color: #fff;
-	position: fixed;
-	transition: 1s ease-in;
-	top: calc(50% - 0.625em);
-	left: calc(50% - 5em);
-	width: 12.5em;
-	padding: 0.5em;
-	text-align: center;
-	font-size: $font-size-h5;
-	box-shadow: 0px 10px 30px rgba($color-primary2, 0.2);
-	border: #ccc 1px solid;
-	border-radius: 4em;
-}
 
 .search-dialog.signalR {
 	z-index: 9999 !important;

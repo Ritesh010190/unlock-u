@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Tab, Tabs } from '@material-ui/core';
+import { NativeTabs as Tabs, NativeTab as Tab } from '../utils/NativeMui';
 import { ImportOkrTabs, ImportOkrTabPanel } from './ImportOkrTabs';
 import { OkrLibrary } from './OkrLibrary';
 import { MyOkrs } from './MyOkrs';
@@ -62,13 +62,13 @@ export const ImportOKR: React.FC<any> = (props) => {
 					<></>
 				)}
 			</Tabs>
-			<Box className='drawer-tabs-panel generate-okr-tabpanel'>
+			<div className='drawer-tabs-panel generate-okr-tabpanel'>
 				{mainTabSelected === 0 ? (
 					<GenerateOKRs {...props} mainTabSelected={mainTabSelected} />
 				) : mainTabSelected === 1 ? (
 					<>
 						<ImportOkrTabs t={t} tabSelected={tabSelected} handleTabChange={handleTabChange} {...props} />
-						<Box className='import-okr-tabpanel'>
+						<div className='import-okr-tabpanel'>
 							<ImportOkrTabPanel value={tabSelected} index={0} className='my-okrs-tab'>
 								<MyOkrs {...props} t={t} />
 							</ImportOkrTabPanel>
@@ -78,12 +78,12 @@ export const ImportOKR: React.FC<any> = (props) => {
 							<ImportOkrTabPanel value={tabSelected} index={2} className='okr-library-tab'>
 								<OkrLibrary {...props} t={t} />
 							</ImportOkrTabPanel>
-						</Box>
+						</div>
 					</>
 				) : (
 					<></>
 				)}
-			</Box>
+			</div>
 		</>
 	);
 };

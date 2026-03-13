@@ -1,7 +1,6 @@
-import { Box } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
-import { OKRButton } from '../../../Common/OKRButton';
+import { OKRButton } from '../../common/GoalsButton';
 import { useTranslation } from 'react-i18next';
 import { saveCommentsPost } from '../../../../action/recognize';
 import { showLoader } from '../../../../action/common';
@@ -10,7 +9,7 @@ import CkEditor from '../../../Common/CkEditor/CkEditor';
 import { enableTaggingWithImage } from '../../../Common/CkEditor/CkEditorEnums';
 import { globalSearchAPIWithTeam, recognitionSearch } from '../../../../action/search';
 import { useSnackbar } from 'notistack';
-import { DialogComponent } from '../../../Admin/CommonComponent/DialogComponent';
+import { DialogComponent } from '../../common/GoalsDialogComponent';
 import {
 	addConversation,
 	addConversationTaskReply,
@@ -154,11 +153,11 @@ export const CreateReply = (props: any) => {
 	};
 	return (
 		<>
-			<Box id='create-reply-box'>
-				<Box className='cfr-reply-list-content'>
+			<div id='create-reply-box'>
+				<div className='cfr-reply-list-content'>
 					{' '}
-					<Box className='editor-pane'>
-						<Box className='cfr-control-section' id='rteImage'>
+					<div className='editor-pane'>
+						<div className='cfr-control-section' id='rteImage'>
 							<CkEditor
 								{...props}
 								enableTagging={true}
@@ -189,18 +188,18 @@ export const CreateReply = (props: any) => {
 								globalSearchAPIWithTeam={searchCustomEmployee}
 								showEmoticons={true}
 							/>
-						</Box>
-					</Box>
-				</Box>
-				<Box className='cfr-add-post-action'>
+						</div>
+					</div>
+				</div>
+				<div className='cfr-add-post-action'>
 					<OKRButton
 						className='btn-primary'
 						text={t('reply')}
 						handleClick={saveReply}
 						disabled={!postText || saveClicked ? true : false}
 					/>
-				</Box>
-			</Box>
+				</div>
+			</div>
 			{modalOpen.open && (
 				<DialogComponent
 					module='information'

@@ -1,11 +1,10 @@
 import React from 'react';
-import { Avatar, Box, Button, List, ListItem, Typography } from '@material-ui/core';
-import { AvatarGroup, Skeleton } from '@material-ui/lab';
+import { NativeSkeleton as Skeleton, NativeAvatarGroup as AvatarGroup } from './utils/NativeMui';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { useTranslation } from 'react-i18next';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import { AddIconSvg } from '../../config/svg/CommonSvg';
-import { OKRButton } from '../Common/OKRButton';
+import { OKRButton } from './common/GoalsButton';
 import { NewFilterIcon } from '../../config/svg/CommonSvgIcon';
 import { DownArrowIcon } from '../../config/svg/ArrowSvg';
 
@@ -13,18 +12,16 @@ export const NoListFound: React.FC<any> = (props) => {
 	const { showSkeleton } = props;
 	const { t } = useTranslation();
 	return (
-		<Box className='my-obj-listing pad-container'>
+		<div className='my-obj-listing pad-container'>
 			{showSkeleton ? (
-				<Box className='my-obj-listing-content no-okr-listing'>
-					<Box className='okr-listing-head '>
-						<Box className='okr-listing-head-left'>
-							<Box className='expand-all'>
-								<Typography className='sort-obj-title' variant='h2'>
-									{t('OkrLabel')}
-								</Typography>
-							</Box>
-						</Box>
-						<Box className='okr-listing-head-right'>
+				<div className='my-obj-listing-content no-okr-listing'>
+					<div className='okr-listing-head '>
+						<div className='okr-listing-head-left'>
+							<div className='expand-all'>
+								<h2 className='sort-obj-title'>{t('OkrLabel')}</h2>
+							</div>
+						</div>
+						<div className='okr-listing-head-right'>
 							<OKRButton
 								className={`list-filter-btn`}
 								icon={<NewFilterIcon />}
@@ -37,93 +34,91 @@ export const NoListFound: React.FC<any> = (props) => {
 								id='dashboard-filter-btn'
 							/>
 
-							<Button className={'add-btn'} color='primary' id='cokr-bn'>
+							<button type='button' className={'add-btn'} id='cokr-bn'>
 								<AddIconSvg />
-							</Button>
-						</Box>
-					</Box>
-					<Box className='my-obj-listing-inner'>
-						<Box className='okr-head'>
-							<List component='ul'>
-								<ListItem className='okr-col1 okr-drag-wrap'>
-									<Box className='okr-objective'>
+							</button>
+						</div>
+					</div>
+					<div className='my-obj-listing-inner'>
+						<div className='okr-head'>
+							<ul>
+								<li className='okr-col1 okr-drag-wrap'>
+									<div className='okr-objective'>
 										<Skeleton width='85%' animation={false}>
-											<Typography>.</Typography>
+											<span>.</span>
 										</Skeleton>
 										<Skeleton width='50%' animation={false}>
-											<Typography>.</Typography>
+											<span>.</span>
 										</Skeleton>
-										<Box className='okr-objective-bottom'>
+										<div className='okr-objective-bottom'>
 											<Skeleton width='10%' animation={false}>
-												<Typography>.</Typography>
+												<span>.</span>
 											</Skeleton>
 											<Skeleton width='5%' animation={false}>
-												<Typography>.</Typography>
+												<span>.</span>
 											</Skeleton>
 											<Skeleton width='10%' animation={false}>
-												<Typography>.</Typography>
+												<span>.</span>
 											</Skeleton>
-										</Box>
-									</Box>
-								</ListItem>
-								<ListItem className='okr-col2'>
-									<Box className='okr-list-progressbar'>
-										<Box className='okr-list-progressbar-inner'>
-											<Box className='okr-list-progress-head'>
-												<Box className='contributor-avatar-section'>
+										</div>
+									</div>
+								</li>
+								<li className='okr-col2'>
+									<div className='okr-list-progressbar'>
+										<div className='okr-list-progressbar-inner'>
+											<div className='okr-list-progress-head'>
+												<div className='contributor-avatar-section'>
 													<Skeleton variant='circle' animation={false}>
-														<Avatar className='contributor-owner' />
+														<div className='rounded-full contributor-owner' />
 													</Skeleton>
-												</Box>
-												<Box className='progress-bar-section'>
-													<Box className='progress-slider'>
+												</div>
+												<div className='progress-bar-section'>
+													<div className='progress-slider'>
 														<Skeleton width='100%' animation={false}>
-															<Typography>.</Typography>
+															<span>.</span>
 														</Skeleton>
-													</Box>
-													<Box className='progress-time'>
+													</div>
+													<div className='progress-time'>
 														<Skeleton variant='circle' animation={false}>
-															<Avatar />
+															<div className='rounded-full' />
 														</Skeleton>
-													</Box>
-												</Box>
-											</Box>
-										</Box>
-									</Box>
-									{/* <Box className='contributors'>
-										<Box className='contributors-avatar-group'>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									{/* <div className='contributors'>
+										<div className='contributors-avatar-group'>
 											<Skeleton variant='circle' animation={false}>
-												<Avatar className='contributor-owner' />
+												<div className='rounded-full contributor-owner' />
 											</Skeleton>
 											<AvatarGroup max={3} className='contributor-list'>
 												<Skeleton variant='circle' animation={false}>
-													<Avatar />
+													<div className='rounded-full' />
 												</Skeleton>
 												<Skeleton variant='circle' animation={false}>
-													<Avatar />
+													<div className='rounded-full' />
 												</Skeleton>
 												<Skeleton variant='circle' animation={false}>
-													<Avatar />
+													<div className='rounded-full' />
 												</Skeleton>
 											</AvatarGroup>
-										</Box>
+										</div>
 										<Skeleton variant='circle' width={30} height={30} animation={false}>
-											<Button className='add-btn2'></Button>
+											<button type='button' className='add-btn2'></button>
 										</Skeleton>
-									</Box> */}
-								</ListItem>
-							</List>
-						</Box>
-					</Box>
-				</Box>
+									</div> */}
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
 			) : (
-				<Box display='flex' justifyContent='center'>
-					<Box className='no-record-message' textAlign='center'>
-						<Typography variant='h2' component='h2'>
-							{t('NoRecord')}
-						</Typography>
-						<Typography>{t('allDone')}</Typography>
-						{/* <Typography>{t('noOkr')}</Typography> */}
+				<div className='flex justify-center'>
+					<div className='no-record-message text-center'>
+						<h2>{t('NoRecord')}</h2>
+						<span>{t('allDone')}</span>
+						{/* <span>{t('noOkr')}</span> */}
 						<AnimatedIcon
 							className='no-record-img'
 							width='500'
@@ -131,9 +126,9 @@ export const NoListFound: React.FC<any> = (props) => {
 							alt={t('globalSearchNoRecord')}
 							imagePath={noRecordFound}
 						/>
-					</Box>
-				</Box>
+					</div>
+				</div>
 			)}
-		</Box>
+		</div>
 	);
 };

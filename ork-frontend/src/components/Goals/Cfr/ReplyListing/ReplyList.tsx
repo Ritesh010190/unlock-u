@@ -1,8 +1,8 @@
-import { Box, Avatar, List, ListItem, ListItemAvatar, ListItemText, Typography, Tooltip } from '@material-ui/core';
+import { NativeTooltip as Tooltip } from '../../utils/NativeMui';
 import React, { useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvgIcon';
-import { OKRButton } from '../../../Common/OKRButton';
+import { OKRButton } from '../../common/GoalsButton';
 import { useTranslation } from 'react-i18next';
 import {
 	getRandomBackgroundColor,
@@ -18,10 +18,10 @@ import {
 	getLikesList,
 	likeRecognization,
 } from '../../../../action/recognize';
-import { PopperMenu } from '../../../Admin/CommonComponent/PopperMenu';
+import { PopperMenu } from '../../common/GoalsPopperMenu';
 import { useSnackbar } from 'notistack';
 import { CreateReply } from './CreateReply';
-import AlertDialog from '../../../Common/Dialog';
+import AlertDialog from '../../common/GoalsDialog';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import LikeImg from '../../../../images/Like.svg';
@@ -289,33 +289,33 @@ export const ReplyList = (props: any) => {
 				replyListData.map((item: any) => {
 					return (
 						<>
-							<Box
+							<div
 								className={`cfr-reply-list-info ${savedId === item.conversationId ? 'highlight' : ''}`}
 								id={`${'commentPost-' + item.conversationId}`}
 							>
-								<Box className='cfr-reply-list-content'>
+								<div className='cfr-reply-list-content'>
 									{item.imagePath ? (
-										<Avatar className={'user-avtar'} src={item.imagePath} />
+										<img className='user-avtar rounded-full' src={item.imagePath} alt={item.fullName} />
 									) : (
-										<Avatar
-											className={'user-avtar'}
+										<span
+											className='user-avtar rounded-full'
 											style={{
 												backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
 												color: getRandomColor(item.colorCode),
 											}}
 										>
 											{getUserName(item)}
-										</Avatar>
+										</span>
 									)}
-									<Box className='comment-section'>
-										<Box className='cfr-list-inner'>
-											<Box className='cfr-list-content'>
-												<Typography className='author-name'>{item.fullName}</Typography>
-												<Box className='timestamp'>
-													<Typography variant='body2'>{getTime(item.createdOn)}</Typography>{' '}
-													{item.isEdited ? <Typography variant='body2'>{t('editedLabel')}</Typography> : <></>}
-												</Box>
-												<Box className='collapse-content'>
+									<div className='comment-section'>
+										<div className='cfr-list-inner'>
+											<div className='cfr-list-content'>
+												<span className='author-name'>{item.fullName}</span>
+												<div className='timestamp'>
+													<span>{getTime(item.createdOn)}</span>{' '}
+													{item.isEdited ? <span>{t('editedLabel')}</span> : <></>}
+												</div>
+												<div className='collapse-content'>
 													{editedConversation?.conversationId &&
 													item.conversationId === editedConversation.conversationId &&
 													conversationAction !== 'delete' ? (
@@ -338,8 +338,8 @@ export const ReplyList = (props: any) => {
 													) : (
 														<ReadMore {...props} text={item.description} isHtmlContent={true} />
 													)}
-												</Box>
-											</Box>
+												</div>
+											</div>
 											{loggedInUserDetail.employeeId === item.createdBy && (
 												<OKRButton
 													title={t('moreOptions')}
@@ -352,9 +352,9 @@ export const ReplyList = (props: any) => {
 													icon={<KebabIcon />}
 												/>
 											)}
-										</Box>
-										<Box className='cfr-reply-action'>
-											<Box className='cfr-reply-btm-left'>
+										</div>
+										<div className='cfr-reply-action'>
+											<div className='cfr-reply-btm-left'>
 												{!item.isLiked ? (
 													<OKRButton
 														className='like-btn'
@@ -364,7 +364,7 @@ export const ReplyList = (props: any) => {
 														text={t('likeLevel')}
 													/>
 												) : (
-													<Box className='like-filled-btn'>
+													<div className='like-filled-btn'>
 														<OKRButton
 															className={`like-btn ${likeAnimation === item.conversationId ? 'btn-anim' : ''}`}
 															icon={
@@ -386,7 +386,7 @@ export const ReplyList = (props: any) => {
 																setLikeAnimation(0);
 															}}
 														/>
-													</Box>
+													</div>
 												)}
 
 												<OKRButton
@@ -398,11 +398,11 @@ export const ReplyList = (props: any) => {
 														scrollTo('create-reply-box');
 													}}
 												/>
-											</Box>
-											<Box className='cfr-reply-btm-right'>
-												<List disablePadding>
+											</div>
+											<div className='cfr-reply-btm-right'>
+												<ul>
 													{
-														<ListItem
+														<li
 															aria-owns={open ? 'mouse-over-popover' : undefined}
 															aria-haspopup='true'
 															onMouseEnter={(e: any) => {
@@ -411,15 +411,12 @@ export const ReplyList = (props: any) => {
 															onMouseLeave={handleClose}
 															className={item.totalLikeCount > 0 ? 'active' : ''}
 														>
-															<ListItemText
-																className={item.totalLikeCount > 0 ? 'like-popup' : ''}
-																primary={`${item.totalLikeCount} ${
-																	item.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')
-																}`}
-															/>
+															<span className={item.totalLikeCount > 0 ? 'like-popup' : ''}>{`${item.totalLikeCount} ${
+																item.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')
+															}`}</span>
 
 															{openLike && item.conversationId === likedId && (
-																<Box>
+																<div>
 																	<PopperMenu
 																		{...props}
 																		children={
@@ -427,46 +424,50 @@ export const ReplyList = (props: any) => {
 																				{item?.conversationReactions?.length > 0 &&
 																					item.conversationReactions.map((likeList: any) => {
 																						return (
-																							<ListItem>
-																								<Box className='user-info'>
-																									<Box className='user-img'>
+																							<li>
+																								<div className='user-info'>
+																									<div className='user-img'>
 																										{likeList?.imagePath ? (
-																											<Avatar src={likeList?.imagePath} />
+																											<img
+																												className='rounded-full'
+																												src={likeList?.imagePath}
+																												alt={likeList?.fullName}
+																											/>
 																										) : (
-																											<Avatar>
+																											<span className='rounded-full'>
 																												{getUserName({
 																													fullName: '',
 																													firstName: likeList?.firstName,
 																													lastName: likeList?.lastName,
 																												})}
-																											</Avatar>
+																											</span>
 																										)}
-																									</Box>
-																									<Box className='user-info-details'>
+																									</div>
+																									<div className='user-info-details'>
 																										{likeList?.fullName?.length > 30 ? (
 																											<Tooltip title={likeList.fullName} arrow>
-																												<Typography variant='subtitle2'>
+																												<p className='text-secondary'>
 																													{likeList?.fullName.substring(0, 30)}
 																													...
-																												</Typography>
+																												</p>
 																											</Tooltip>
 																										) : (
-																											<Typography>{likeList.fullName}</Typography>
+																											<span>{likeList.fullName}</span>
 																										)}
 
 																										{likeList?.emailId?.length > 28 ? (
 																											<Tooltip title={likeList.emailId} arrow>
-																												<Typography variant='subtitle2'>
+																												<p className='text-secondary'>
 																													{likeList?.emailId.substring(0, 28)}
 																													...
-																												</Typography>
+																												</p>
 																											</Tooltip>
 																										) : (
-																											<Typography variant='subtitle2'>{likeList?.emailId}</Typography>
+																											<p className='text-secondary'>{likeList?.emailId}</p>
 																										)}
-																									</Box>
-																								</Box>
-																							</ListItem>
+																									</div>
+																								</div>
+																							</li>
 																						);
 																					})}
 																			</>
@@ -477,16 +478,16 @@ export const ReplyList = (props: any) => {
 																		popperPlacement={'bottom'}
 																		open={openLike}
 																	/>
-																</Box>
+																</div>
 															)}
-														</ListItem>
+														</li>
 													}
-												</List>
-											</Box>
-										</Box>
-									</Box>
-								</Box>
-							</Box>
+												</ul>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
 						</>
 					);
 				})}
@@ -499,51 +500,51 @@ export const ReplyList = (props: any) => {
 				{...props}
 				children={
 					<>
-						<ListItem
+						<li
 							onClick={() => {
 								editConversation(clickedData);
 							}}
 						>
-							<ListItemAvatar>
+							<div>
 								<EditIcon />
-							</ListItemAvatar>
+							</div>
 
-							<ListItemText primary={t('editLabel')} />
-						</ListItem>
-						<ListItem
+							<span>{t('editLabel')}</span>
+						</li>
+						<li
 							onClick={() => {
 								handleDeleteConversation(clickedData);
 							}}
 						>
-							<ListItemAvatar>
+							<div>
 								<DeleteIcon />
-							</ListItemAvatar>
-							<ListItemText primary={t('delete')} />
-						</ListItem>
+							</div>
+							<span>{t('delete')}</span>
+						</li>
 					</>
 				}
 			></PopperMenu>
 			{showReplyBox && !editedConversation?.conversationId && !apiLoading && (
 				<>
-					<Box className='cfr-reply-list-info'>
-						<Box className='cfr-reply-list-content'>
+					<div className='cfr-reply-list-info'>
+						<div className='cfr-reply-list-content'>
 							{loggedInUserDetail && loggedInUserDetail.imagePath ? (
-								<Avatar
-									className='avatar-default'
+								<img
+									className='avatar-default rounded-full'
 									alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
 									src={loggedInUserDetail.imagePath}
 								/>
 							) : (
-								<Avatar className='avatar-default'>
+								<span className='avatar-default rounded-full'>
 									{getUserName({
 										firstName: loggedInUserDetail.firstName,
 										lastName: loggedInUserDetail.lastName,
 										fullName: loggedInUserDetail.fullname,
 									})}
-								</Avatar>
+								</span>
 							)}
 
-							<Box className='comment-section'>
+							<div className='comment-section'>
 								<CreateReply
 									getReplies={getReplies}
 									conversationId={props.conversationId}
@@ -556,15 +557,15 @@ export const ReplyList = (props: any) => {
 									setIsTaskEdited={setIsTaskEdited}
 									replyType={replyType}
 								/>
-							</Box>
-						</Box>
-					</Box>
+							</div>
+						</div>
+					</div>
 				</>
 			)}
 
-			<Box className='load-more-area'>
+			<div className='load-more-area'>
 				{pagingInfo?.totalPages > 1 && pagingInfo?.totalPages !== pagingInfo.pageIndex && (
-					<Box className='load-more'>
+					<div className='load-more'>
 						<OKRButton
 							handleClick={(e) => {
 								getReplies(pagingInfo.pageIndex + 1 || 1, 5);
@@ -572,9 +573,9 @@ export const ReplyList = (props: any) => {
 							className={`load-more-btn btn-small-text`}
 							text={t('viewMoreReply')}
 						/>
-					</Box>
+					</div>
 				)}
-				<Box className='view-less'>
+				<div className='view-less'>
 					<OKRButton
 						handleClick={() => {
 							props.setReplyCommentId(0);
@@ -583,8 +584,8 @@ export const ReplyList = (props: any) => {
 						className={`load-more-btn btn-small-text`}
 						text={t('hideReply')}
 					/>
-				</Box>
-			</Box>
+				</div>
+			</div>
 
 			{openDeleteDialog && (
 				<AlertDialog

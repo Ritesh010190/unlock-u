@@ -1,30 +1,15 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
-import {
-	Avatar,
-	Box,
-	Typography,
-	InputBase,
-	Button,
-	ListItem,
-	Checkbox,
-	ListItemIcon,
-	ListItemText,
-	Collapse,
-	List,
-	TextField,
-	InputAdornment,
-} from '@material-ui/core';
+import { NativeCheckbox as Checkbox, NativeCollapse as Collapse } from '../utils/NativeMui';
 import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate } from '../../../config/utils';
 import { ExpandArrowIcon } from '../../../config/svg/CommonSvg';
-import { ClickAwayListener } from '@material-ui/core';
-import AlertDialog from '../../Common/Dialog';
+import { useClickAway } from '../hooks/useClickAway';
+import AlertDialog from '../common/GoalsDialog';
 import { TeamContributorDetail } from '../KeyResult/TeamContributorDetail';
 import { SearchIcon } from '../../../config/svg/CommonSvg';
 import _ from 'lodash';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import DatePicker from '../../Common/DatePicker';
 import { Enums } from '../../../config/enums';
-import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import moment from 'moment';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
@@ -71,6 +56,8 @@ export const TeamsKr: React.FC<any> = (props) => {
 		setNextClicked(false);
 		setIsParentChecked(false);
 	};
+
+	const clickAwayRef = useClickAway<HTMLDivElement>(handleClose);
 
 	const deleteContributorFromKR = async (contributor: any, showMessage: boolean) => {
 		await deleteContributor(contributor, false, showMessage);
@@ -403,174 +390,171 @@ export const TeamsKr: React.FC<any> = (props) => {
 		<Fragment>
 			{open ? (
 				nextClicked === false ? (
-					<Box
+					<div
 						className={
 							keyAttribute && !keyAttribute.goalKeyId
 								? 'createdPopover'
 								: 'contributor-details-popover teams-section-kr'
 						}
 					>
-						<ClickAwayListener onClickAway={handleClose}>
-							<Box className='contributors contibutor-score teams-data'>
-								<Box className='teams-section-kr tree-view-popover contributor-details-popover'>
-									<div className='search-btn'>
-										<div className='search-icon'>
-											<SearchIcon />
-										</div>
-										<InputBase
-											placeholder={t('searchTeamMember')}
-											className='search-area'
-											autoFocus={true}
-											onChange={(e: any) => handleInputThrottled(e.target.value)}
-										/>
+						<div ref={clickAwayRef} className='contributors contibutor-score teams-data'>
+							<div className='teams-section-kr tree-view-popover contributor-details-popover'>
+								<div className='search-btn'>
+									<div className='search-icon'>
+										<SearchIcon />
 									</div>
-									{treeNodesData !== null && treeNodesData.length > 0 ? (
-										<Box>
-											<div className='k-treeview teams-list matListTeams' id='custom-scroll'>
-												{treeNodesData.map((item: any) => (
-													<Box>
-														<ListItem id={`custom-scroll-id-${item.id}`}>
-															<ListItemIcon>
-																{isParentOpen ? (
-																	<span
-																		className='triggerIcon'
-																		onClick={() => {
-																			parentOpen();
-																		}}
-																	>
-																		<ExpandArrowIcon />
-																	</span>
-																) : (
-																	<span
-																		className='expand_icon triggerIcon'
-																		onClick={() => {
-																			parentOpen();
-																		}}
-																	>
-																		<ExpandArrowIcon />
-																	</span>
-																)}
-																<Checkbox
-																	edge='end'
-																	size='medium'
-																	onChange={(e) => {
-																		parentSelected(item, e);
+									<input
+										type='text'
+										placeholder={t('searchTeamMember')}
+										className='search-area'
+										autoFocus={true}
+										onChange={(e: any) => handleInputThrottled(e.target.value)}
+									/>
+								</div>
+								{treeNodesData !== null && treeNodesData.length > 0 ? (
+									<div>
+										<div className='k-treeview teams-list matListTeams' id='custom-scroll'>
+											{treeNodesData.map((item: any) => (
+												<div>
+													<li className='MuiListItem-root' id={`custom-scroll-id-${item.id}`}>
+														<span className='list-item-icon'>
+															{isParentOpen ? (
+																<span
+																	className='triggerIcon'
+																	onClick={() => {
+																		parentOpen();
 																	}}
-																	checked={isParentChecked}
-																	icon={<BorderCheckboxIcon />}
-																	checkedIcon={<CheckedIcon />}
-																/>
-															</ListItemIcon>
-															<ListItemText
-																onClick={() => {
-																	parentOpen();
+																>
+																	<ExpandArrowIcon />
+																</span>
+															) : (
+																<span
+																	className='expand_icon triggerIcon'
+																	onClick={() => {
+																		parentOpen();
+																	}}
+																>
+																	<ExpandArrowIcon />
+																</span>
+															)}
+															<Checkbox
+																edge='end'
+																size='medium'
+																onChange={(e) => {
+																	parentSelected(item, e);
 																}}
-															>
-																<UserInfo userInfo={item} chartProps={props} />
-															</ListItemText>
-														</ListItem>
-														{isParentCheckboxClicked && (
-															<div className='child'>
-																{' '}
-																<PageFormSection
-																	keyAttribute={keyAttribute}
-																	selectedMetricDetail={selectedMetricDetail}
-																	data={item}
-																	valueChanged={valueChanged}
-																	resetForm={resetForm}
-																	getCurrencyIcon={getCurrencyIcon}
-																/>
-															</div>
-														)}
-														{item.children.map((child: any) => (
-															<Collapse className='tree-child' in={isParentOpen} timeout='auto' unmountOnExit>
-																<List component='div' id={`custom-scroll-id-${child.id}`} disablePadding>
-																	<ListItem>
-																		<ListItemIcon>
-																			<Checkbox
-																				icon={<BorderCheckboxIcon />}
-																				checkedIcon={<CheckedIcon />}
-																				edge='end'
-																				size='medium'
-																				checked={selectedTeamIds.indexOf(child.id) !== -1}
-																				onChange={(e) => {
-																					childSelected(child, e);
-																				}}
-																			/>
-																		</ListItemIcon>
-																		<ListItemText>
-																			<UserInfo userInfo={child} chartProps={props} />
-																		</ListItemText>
-																	</ListItem>
-																</List>
-																{selectedTeamIds.indexOf(child.id) !== -1 && !isParentCheckboxClicked && (
-																	<div className='child'>
-																		{' '}
-																		<PageFormSection
-																			keyAttribute={keyAttribute}
-																			selectedMetricDetail={selectedMetricDetail}
-																			data={child}
-																			valueChanged={valueChanged}
-																			resetForm={resetForm}
-																			getCurrencyIcon={getCurrencyIcon}
+																checked={isParentChecked}
+																icon={<BorderCheckboxIcon />}
+																checkedIcon={<CheckedIcon />}
+															/>
+														</span>
+														<span
+															onClick={() => {
+																parentOpen();
+															}}
+														>
+															<UserInfo userInfo={item} chartProps={props} />
+														</span>
+													</li>
+													{isParentCheckboxClicked && (
+														<div className='child'>
+															{' '}
+															<PageFormSection
+																keyAttribute={keyAttribute}
+																selectedMetricDetail={selectedMetricDetail}
+																data={item}
+																valueChanged={valueChanged}
+																resetForm={resetForm}
+																getCurrencyIcon={getCurrencyIcon}
+															/>
+														</div>
+													)}
+													{item.children.map((child: any) => (
+														<Collapse className='tree-child' in={isParentOpen} timeout='auto' unmountOnExit>
+															<ul className='MuiList-root' component-attr='div' id={`custom-scroll-id-${child.id}`}>
+																<li className='MuiListItem-root'>
+																	<span className='list-item-icon'>
+																		<Checkbox
+																			icon={<BorderCheckboxIcon />}
+																			checkedIcon={<CheckedIcon />}
+																			edge='end'
+																			size='medium'
+																			checked={selectedTeamIds.indexOf(child.id) !== -1}
+																			onChange={(e) => {
+																				childSelected(child, e);
+																			}}
 																		/>
-																	</div>
-																)}
-															</Collapse>
-														))}
-													</Box>
-												))}
-											</div>
-
-											<div className='teams-okr-btns'>
-												<Button className='cancelBtnClass btn-link' color='primary' onClick={handleCancel}>
-													Cancel
-												</Button>
-
-												<Button className='btn-primary' color='primary' onClick={handleNext}>
-													Next
-												</Button>
-											</div>
-										</Box>
-									) : teamsLoading ? (
-										<div className='teams-loader'>
-											<span>{t('loading')}</span>
+																	</span>
+																	<span>
+																		<UserInfo userInfo={child} chartProps={props} />
+																	</span>
+																</li>
+															</ul>
+															{selectedTeamIds.indexOf(child.id) !== -1 && !isParentCheckboxClicked && (
+																<div className='child'>
+																	{' '}
+																	<PageFormSection
+																		keyAttribute={keyAttribute}
+																		selectedMetricDetail={selectedMetricDetail}
+																		data={child}
+																		valueChanged={valueChanged}
+																		resetForm={resetForm}
+																		getCurrencyIcon={getCurrencyIcon}
+																	/>
+																</div>
+															)}
+														</Collapse>
+													))}
+												</div>
+											))}
 										</div>
-									) : (
-										<NoSearchRecord />
-									)}
-								</Box>
-							</Box>
-						</ClickAwayListener>
-					</Box>
+
+										<div className='teams-okr-btns'>
+											<button type='button' className='cancelBtnClass btn-link' onClick={handleCancel}>
+												Cancel
+											</button>
+
+											<button type='button' className='btn-primary' onClick={handleNext}>
+												Next
+											</button>
+										</div>
+									</div>
+								) : teamsLoading ? (
+									<div className='teams-loader'>
+										<span>{t('loading')}</span>
+									</div>
+								) : (
+									<NoSearchRecord />
+								)}
+							</div>
+						</div>
+					</div>
 				) : (
-					<Box>
-						<Box className='contributor-details-popover'>
-							<ClickAwayListener onClickAway={handleClose}>
-								<Box className='contributors contibutor-score teams-data'>
-									<Box className='tree-view-popover contributor-details-popover'>
-										<TeamContributorDetail
-											t={t}
-											selectedContributorDetails={selectedContributorDetails}
-											keyAttribute={keyAttribute}
-											okrMasterData={okrMasterData}
-											onHandleCancelClick={handleCancel}
-											handleBack={handleBack}
-											onSaveContributorDetailClick={onSaveContributorDetailClick}
-										></TeamContributorDetail>
-									</Box>
-									{modalProps && modalProps.open && (
-										<AlertDialog
-											module='organization'
-											message={modalProps.message}
-											handleCloseModal={handleCloseModal}
-											modalOpen={modalProps.open}
-										/>
-									)}
-								</Box>
-							</ClickAwayListener>
-						</Box>
-					</Box>
+					<div>
+						<div className='contributor-details-popover'>
+							<div ref={clickAwayRef} className='contributors contibutor-score teams-data'>
+								<div className='tree-view-popover contributor-details-popover'>
+									<TeamContributorDetail
+										t={t}
+										selectedContributorDetails={selectedContributorDetails}
+										keyAttribute={keyAttribute}
+										okrMasterData={okrMasterData}
+										onHandleCancelClick={handleCancel}
+										handleBack={handleBack}
+										onSaveContributorDetailClick={onSaveContributorDetailClick}
+									></TeamContributorDetail>
+								</div>
+								{modalProps && modalProps.open && (
+									<AlertDialog
+										module='organization'
+										message={modalProps.message}
+										handleCloseModal={handleCloseModal}
+										modalOpen={modalProps.open}
+									/>
+								)}
+							</div>
+						</div>
+					</div>
 				)
 			) : (
 				<span></span>
@@ -582,13 +566,14 @@ export const TeamsKr: React.FC<any> = (props) => {
 export const UserInfo = (props: any) => {
 	let kr = props.userInfo;
 	return (
-		<Box className='user-team-wrap'>
-			<Box className='user-info user-team-info'>
-				<Box className='user-img'>
+		<div className='user-team-wrap'>
+			<div className='user-info user-team-info'>
+				<div className='user-img'>
 					{kr && kr.imagePath ? (
-						<Avatar alt={`${kr.fullname}`} src={kr.imagePath} />
+						<img alt={`${kr.fullname}`} src={kr.imagePath} className='rounded-full' />
 					) : (
-						<Avatar
+						<span
+							className='rounded-full'
 							style={{
 								backgroundColor: getRandomBackgroundColor(kr.backGroundColorCode),
 								color: getRandomColor(kr.colorCode),
@@ -599,25 +584,25 @@ export const UserInfo = (props: any) => {
 								lastName: '',
 								fullName: kr.fullName,
 							})}
-						</Avatar>
+						</span>
 					)}
-				</Box>
-				<Box className='user-info-details'>
-					<Typography variant='h4'>{kr.fullName}</Typography>
+				</div>
+				<div className='user-info-details'>
+					<h4>{kr.fullName}</h4>
 					{kr.isParent && (
-						<Typography
-							variant='body2'
+						<p
+							className='MuiTypography-body2'
 							style={{
 								backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
 								color: getRandomColor(kr.parentTeamColorCode),
 							}}
 						>
 							{kr.secondaryText}
-						</Typography>
+						</p>
 					)}
 
 					{kr.isParent ? (
-						<Typography variant='subtitle2'>
+						<h6 className='MuiTypography-subtitle2'>
 							{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
 							{kr.membersCount !== undefined && kr.teamCount !== undefined ? (
 								<span className='secondary-text-span'> | </span>
@@ -629,15 +614,15 @@ export const UserInfo = (props: any) => {
 							) : (
 								<span className='secondary-text-span'>No Member</span>
 							)}
-						</Typography>
+						</h6>
 					) : (
-						<Typography variant='subtitle2'>
+						<h6 className='MuiTypography-subtitle2'>
 							{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
-						</Typography>
+						</h6>
 					)}
-				</Box>
-			</Box>
-		</Box>
+				</div>
+			</div>
+		</div>
 	);
 };
 
@@ -659,8 +644,8 @@ export const PageFormSection = (props: any) => {
 		props.resetForm(props.data);
 	};
 	return (
-		<div className='team-expanded-form'>
-			<Box display='flex' justifyContent='space-between'>
+		<div className='team-expanded-form py-4 px-[4.25em] relative bg-okr-expanded'>
+			<div className='display-flex' style={{ justifyContent: 'space-between' }}>
 				{props.data.isParent === true ? (
 					<UserAvatarGroup
 						contributorDetails={props.data.children}
@@ -675,7 +660,7 @@ export const PageFormSection = (props: any) => {
 				<span className='display-flex reset' onClick={resetForm}>
 					Reset
 				</span>
-			</Box>
+			</div>
 
 			<div className='assign-target-title display-flex'>
 				{props.selectedMetricDetail.selectedMetric.metricId &&
@@ -686,7 +671,7 @@ export const PageFormSection = (props: any) => {
 					<span className='assign-title display-flex'></span>
 				)}
 			</div>
-			<Box className='date-settings'>
+			<div className='date-settings'>
 				<DatePicker
 					id={'kr-start-date'}
 					name={''}
@@ -718,91 +703,77 @@ export const PageFormSection = (props: any) => {
 					error={props.data['invalid'] && props.data['invalid']['dueDate'] ? true : false}
 					helperText={props.data['invalid'] && props.data['invalid']['dueDate'] ? props.data['invalid']['dueDate'] : ''}
 				/>
-			</Box>
+			</div>
 			{props.selectedMetricDetail.selectedMetric.metricId &&
 			props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
 			props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
-				<Box className='kr-metrics-fileds'>
-					<Box className='kr-metrics-fileds-inner'>
-						<TextField
-							className='current-value'
-							id={'start-value'}
-							label={'Current'}
-							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
-							value={props.data['startValue']}
-							fullWidth
-							onChange={(e) => {
-								valueChanged(e.target.value, 'startValue', 'text');
-							}}
-							inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-							InputProps={{
-								...(props.selectedMetricDetail.selectedMetric.name !== 'Percentage' && {
-									inputComponent: NumberFormatComponent,
-								}),
-								startAdornment: (
-									<InputAdornment position='start'>
-										{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
-											<PercentageIcon />
-										) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
-											<NumbersIcon />
-										) : (
-											props.getCurrencyIcon(
-												props.selectedMetricDetail.selectedCurrencyDetail?.name
-													? props.selectedMetricDetail.selectedCurrencyDetail.name
-													: 'Dollar'
-											)
-										)}
-									</InputAdornment>
-								),
-							}}
-							error={props.data['invalid'] && props.data['invalid']['startValue'] ? true : false}
-							helperText={
-								props.data['invalid'] && props.data['invalid']['startValue'] ? props.data['invalid']['startValue'] : ''
-							}
-						/>
-						<Box className='matrics-field-seprator' component='span'>
-							{'/'}
-						</Box>
-						<TextField
-							className='target-value'
-							id={'target-date'}
-							label={'Target'}
-							placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
-							value={props.data['targetValue']}
-							fullWidth
-							onChange={(e) => {
-								valueChanged(e.target.value, 'targetValue', 'text');
-							}}
-							inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-							InputProps={{
-								...(props.selectedMetricDetail.selectedMetric.name !== 'Percentage' && {
-									inputComponent: NumberFormatComponent,
-								}),
-								startAdornment: (
-									<InputAdornment position='start'>
-										{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
-											<PercentageIcon />
-										) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
-											<NumbersIcon />
-										) : (
-											props.getCurrencyIcon(
-												props.selectedMetricDetail.selectedCurrencyDetail?.name
-													? props.selectedMetricDetail.selectedCurrencyDetail.name
-													: 'Dollar'
-											)
-										)}
-									</InputAdornment>
-								),
-							}}
-							error={props.data['invalid'] && props.data['invalid']['targetValue'] ? true : false}
-							helperText={
-								props.data['invalid'] && props.data['invalid']['targetValue']
-									? props.data['invalid']['targetValue']
-									: ''
-							}
-						/>
-					</Box>
-				</Box>
+				<div className='kr-metrics-fileds'>
+					<div className='kr-metrics-fileds-inner'>
+						<div className='current-value MuiTextField-root'>
+							<label htmlFor='start-value'>Current</label>
+							<div className='MuiInputBase-root'>
+								<span className='input-adornment start'>
+									{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
+										<PercentageIcon />
+									) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
+										<NumbersIcon />
+									) : (
+										props.getCurrencyIcon(
+											props.selectedMetricDetail.selectedCurrencyDetail?.name
+												? props.selectedMetricDetail.selectedCurrencyDetail.name
+												: 'Dollar'
+										)
+									)}
+								</span>
+								<input
+									type='text'
+									id='start-value'
+									placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
+									value={props.data['startValue']}
+									maxLength={Enums.MAX_LENGTH_CURRENT_TARGET as number}
+									onChange={(e) => {
+										valueChanged(e.target.value, 'startValue', 'text');
+									}}
+								/>
+							</div>
+							{props.data['invalid'] && props.data['invalid']['startValue'] && (
+								<p className='MuiFormHelperText-root Mui-error'>{props.data['invalid']['startValue']}</p>
+							)}
+						</div>
+						<span className='matrics-field-seprator'>{'/'}</span>
+						<div className='target-value MuiTextField-root'>
+							<label htmlFor='target-date'>Target</label>
+							<div className='MuiInputBase-root'>
+								<span className='input-adornment start'>
+									{props.selectedMetricDetail.selectedMetric.name === 'Percentage' ? (
+										<PercentageIcon />
+									) : props.selectedMetricDetail.selectedMetric.name === 'Numbers' ? (
+										<NumbersIcon />
+									) : (
+										props.getCurrencyIcon(
+											props.selectedMetricDetail.selectedCurrencyDetail?.name
+												? props.selectedMetricDetail.selectedCurrencyDetail.name
+												: 'Dollar'
+										)
+									)}
+								</span>
+								<input
+									type='text'
+									id='target-date'
+									placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
+									value={props.data['targetValue']}
+									maxLength={Enums.MAX_LENGTH_CURRENT_TARGET as number}
+									onChange={(e) => {
+										valueChanged(e.target.value, 'targetValue', 'text');
+									}}
+								/>
+							</div>
+							{props.data['invalid'] && props.data['invalid']['targetValue'] && (
+								<p className='MuiFormHelperText-root Mui-error'>{props.data['invalid']['targetValue']}</p>
+							)}
+						</div>
+					</div>
+				</div>
 			) : (
 				''
 			)}

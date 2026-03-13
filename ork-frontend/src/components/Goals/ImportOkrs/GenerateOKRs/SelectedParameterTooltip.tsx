@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, ClickAwayListener, List, ListItem, Popper, Tooltip, Typography } from '@material-ui/core';
+import { NativePopper as Popper, NativeTooltip as Tooltip } from '../../utils/NativeMui';
 
-import { OKRButton } from '../../../Common/OKRButton';
+import { OKRButton } from '../../common/GoalsButton';
 import { ReportsTooltipIcon } from '../../../../config/svg/CommonSvgIcon';
+import { useClickAway } from '../../hooks/useClickAway';
 
 export const SelectedParameterTooltip: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -19,14 +20,14 @@ export const SelectedParameterTooltip: React.FC<any> = (props) => {
 		setOpen(false);
 		setAnchorEl(null);
 	};
+	const clickAwayRef = useClickAway<HTMLDivElement>(handleClose);
 	return (
 		<>
-			<Box
+			<span
 				aria-owns={open ? 'mouse-over-popover' : undefined}
 				aria-haspopup='true'
 				onClick={handleOpen}
 				//onMouseLeave={handleClose}
-				component={'span'}
 				className='filter-info-box'
 			>
 				<OKRButton id={'btnId'} icon={<ReportsTooltipIcon />} className={'info-icon'} />
@@ -37,38 +38,28 @@ export const SelectedParameterTooltip: React.FC<any> = (props) => {
 					transition
 					placement={'bottom-start'}
 				>
-					<ClickAwayListener onClickAway={handleClose}>
-						<Box className='textarea-expand generate-okr-filter-selected'>
-							<List component='div' disablePadding>
-								<ListItem component='div'>
-									<Typography variant='h5'>{t('strategicObjLabel')}: </Typography>
-									<Typography variant='body1'>
-										{okrRecommendationRequest.so ? okrRecommendationRequest.so : '--'}
-									</Typography>
-								</ListItem>
-								<ListItem component='div'>
-									<Typography variant='h5'>{t('designationLabel')}: </Typography>
-									<Typography variant='body1'>
-										{okrRecommendationRequest.designation ? okrRecommendationRequest.designation : '--'}
-									</Typography>
-								</ListItem>
-								<ListItem component='div'>
-									<Typography variant='h5'>{t('departmentLabel')}: </Typography>
-									<Typography variant='body1'>
-										{okrRecommendationRequest.department ? okrRecommendationRequest.department : '--'}
-									</Typography>
-								</ListItem>
-								<ListItem component='div'>
-									<Typography variant='h5'>{t('industryLabel')}: </Typography>
-									<Typography variant='body1'>
-										{okrRecommendationRequest.industry ? okrRecommendationRequest.industry : '--'}
-									</Typography>
-								</ListItem>
-							</List>
-						</Box>
-					</ClickAwayListener>
+					<div ref={clickAwayRef} className='textarea-expand generate-okr-filter-selected'>
+						<div style={{ padding: 0 }}>
+							<div>
+								<h5>{t('strategicObjLabel')}: </h5>
+								<p>{okrRecommendationRequest.so ? okrRecommendationRequest.so : '--'}</p>
+							</div>
+							<div>
+								<h5>{t('designationLabel')}: </h5>
+								<p>{okrRecommendationRequest.designation ? okrRecommendationRequest.designation : '--'}</p>
+							</div>
+							<div>
+								<h5>{t('departmentLabel')}: </h5>
+								<p>{okrRecommendationRequest.department ? okrRecommendationRequest.department : '--'}</p>
+							</div>
+							<div>
+								<h5>{t('industryLabel')}: </h5>
+								<p>{okrRecommendationRequest.industry ? okrRecommendationRequest.industry : '--'}</p>
+							</div>
+						</div>
+					</div>
 				</Popper>
-			</Box>
+			</span>
 		</>
 	);
 };

@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
-import { Badge } from '@material-ui/core';
 import { ConversationIcon } from '../../../../config/svg/CommonSvg';
-import { OKRButton } from '../../../Common/OKRButton';
+import { OKRButton } from '../../common/GoalsButton';
 //import '../../style.scss';
 import { isConversationDisabled, isConversationUnread } from '../../../../config/utils';
 import { useTranslation } from 'react-i18next';
@@ -35,14 +34,23 @@ export const Conversation: React.FC<any> = (props) => {
 				id={`conv-btn-${id}`}
 				disabled={isConversationDisabled(type, okr, kr, currentUser)}
 				icon={
-					<Badge
-						variant='dot'
-						className='dot-bubble'
-						overlap='circular'
-						invisible={isConversationUnread(type, okr, kr) ? false : true}
-					>
+					<span className='MuiBadge-root dot-bubble' style={{ position: 'relative', display: 'inline-flex' }}>
 						<ConversationIcon />
-					</Badge>
+						{isConversationUnread(type, okr, kr) && (
+							<span
+								className='MuiBadge-dot MuiBadge-anchorOriginTopRightRectangle'
+								style={{
+									position: 'absolute',
+									top: 0,
+									right: 0,
+									width: 6,
+									height: 6,
+									borderRadius: '50%',
+									backgroundColor: '#f44336',
+								}}
+							/>
+						)}
+					</span>
 				}
 				buttonType={'disableButtonTooltip'}
 				title={isConversationDisabled(type, okr, kr) ? t('conversationDisabled') : t('conversationLabel')}

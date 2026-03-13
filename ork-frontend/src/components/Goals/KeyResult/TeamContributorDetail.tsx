@@ -1,9 +1,7 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { Box, FormLabel, TextField, ButtonGroup, Button } from '@material-ui/core';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRButton } from '../common/GoalsButton';
 import { Enums } from '../../../config/enums';
 import '../style.scss';
-import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
 
 export const TeamContributorDetail: React.FC<any> = (props) => {
 	const {
@@ -164,12 +162,12 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 
 	const getBecomeAContributor = () => {
 		return (
-			<Box className='kr-assign-contributor-attr'>
+			<div className='kr-assign-contributor-attr'>
 				<form className='' noValidate autoComplete='off'>
-					<Box className='kr-field-row kr-assign-type'>
-						<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
+					<div className='kr-field-row kr-assign-type'>
+						<label>{t('KRAssignmentType')}</label>
 						{krAssignmentTypes && krAssignmentTypes.length ? (
-							<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
+							<div className='button-group kr-btn-group'>
 								{krAssignmentTypes.map((item: any) => (
 									<OKRButton
 										key={`assignmentType-${item.assignmentTypeId}`}
@@ -180,13 +178,13 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 										handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
 									/>
 								))}
-							</ButtonGroup>
+							</div>
 						) : (
 							<></>
 						)}
-					</Box>
-					<Box className='kr-field-row kr-no-edit-field'>
-						<TextField
+					</div>
+					<div className='kr-field-row kr-no-edit-field'>
+						<input
 							className='kr-text-field'
 							value={krContributorDetail?.objectiveName || ''}
 							onChange={(event: any) => {
@@ -199,18 +197,11 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 									});
 								setKRAttrDateError(defaultKRDateError);
 							}}
-							multiline
-							error={krAttrDateError.type === 'objectiveName' && krAttrDateError?.error}
-							helperText={krAttrDateError.type === 'objectiveName' && krAttrDateError?.helperText}
-							rows={2}
-							label={t('objective')}
-							InputProps={{ 'aria-label': 'Objective', disableUnderline: true }}
-							fullWidth
 						/>
-					</Box>
+					</div>
 
-					<Box className='kr-field-row kr-no-edit-field'>
-						<TextField
+					<div className='kr-field-row kr-no-edit-field'>
+						<input
 							className='kr-text-field'
 							value={krContributorDetail.keyResult}
 							onChange={(event: any) => {
@@ -223,17 +214,10 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 										keyResult: value,
 									});
 							}}
-							multiline
-							error={krAttrDateError.type === 'keyResult' && krAttrDateError?.error}
-							helperText={krAttrDateError.type === 'keyResult' && krAttrDateError?.helperText}
-							rows={2}
-							label={t('keyResult')}
-							InputProps={{ 'aria-label': 'key result', disableUnderline: true }}
-							fullWidth
 						/>
-					</Box>
-					<Box className='kr-field-row' display='flex' alignItems='center' justifyContent='space-between'>
-						<TextField
+					</div>
+					<div className='kr-field-row flex items-center justify-between'>
+						<input
 							className='kr-text-field'
 							value={krContributorDetail?.krAssignerMessage}
 							onChange={(event: any) => {
@@ -246,30 +230,30 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 										krAssignerMessage: value,
 									});
 							}}
-							multiline
-							rows={2}
-							label={t('addMessage')}
-							InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
 						/>
-					</Box>
+					</div>
 				</form>
-			</Box>
+			</div>
 		);
 	};
 	return (
 		<Fragment>
 			<Fragment>
-				<Box className=''>{getBecomeAContributor()}</Box>
-				<Box className='teams-okr-btns contributorPopup'>
-					<Button className='btn-link' onClick={handleBack}>
-						{<KeyboardBackspaceIcon />}
+				<div className=''>{getBecomeAContributor()}</div>
+				<div className='teams-okr-btns contributorPopup'>
+					<button type='button' className='btn-link' onClick={handleBack}>
+						{
+							<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='currentColor'>
+								<path d='M21 11H6.83l3.58-3.59L9 6l-6 6 6 6 1.41-1.41L6.83 13H21v-2z' />
+							</svg>
+						}
 						{t('back')}
-					</Button>
-					<Box display='flex' justifyContent='flex-end'>
+					</button>
+					<div className='flex justify-end'>
 						<OKRButton className='btn-link' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
 						<OKRButton disabled={false} className='btn-primary' text={t('assignBtn')} handleClick={onHandleSaveClick} />
-					</Box>
-				</Box>
+					</div>
+				</div>
 			</Fragment>
 		</Fragment>
 	);

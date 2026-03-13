@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { OKRDrawer } from '../../Common/OKRDrawer';
+import { OKRDrawer } from '../common/GoalsDrawer';
 import { KrAddObjectiveDetail } from './KrAddObjectiveDetail';
 //import './style.scss';
 

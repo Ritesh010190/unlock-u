@@ -1,13 +1,12 @@
 import * as React from 'react';
 import { useState, useEffect, useRef } from 'react';
-import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { OKRButton } from '../../Common/OKRButton';
+import { OKRButton } from '../common/GoalsButton';
 import NotYetCheckedIn from '../../../images/not-yet-checked-in.svg';
 import CheckInsMissed from '../../../images/check-ins-missed.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { Enums } from '../../../config/enums';
-import AlertDialog from '../../Common/Dialog';
+import AlertDialog from '../common/GoalsDialog';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { WeeklyTasks } from './WeeklyTasks';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
@@ -209,14 +208,14 @@ export const QuesAns: React.FC<any> = (props) => {
 	return (
 		<>
 			<div className='ques-ans-area' ref={myRef}>
-				<Box className='ques-ans-head'>
+				<div className='ques-ans-head'>
 					{/* {showQuestionHeading() ? (
-						<Typography variant='h3'>{t('checkinsHeading')}</Typography>
+						<h3>{t('checkinsHeading')}</h3>
 					) : (
-						<Typography variant='h3'>{t('checkinsHeading2')}</Typography>
+						<h3>{t('checkinsHeading2')}</h3>
 					)} */}
 					{/* {selectedDate?.checkInStatus === Enums.STATUS_CHECKED_ID && checkInData?.length > 0 && canCheckInEdit() && (
-						<Box className='cont-style'>
+						<div className='cont-style'>
 							<OKRButton
 								handleClick={(e) => editCheckIn()}
 								icon={<EditIcon />}
@@ -227,17 +226,17 @@ export const QuesAns: React.FC<any> = (props) => {
 							></OKRButton>
 
 							{checkInData[0]?.isAfterCycleCutoff && (
-								<Typography className='text-style' variant='body2'>
+								<span className='text-style'>
 									Last updated on {moment(checkInData[0]?.checkInSubmitDate).format('MM/DD/YYYY')}
-								</Typography>
+								</span>
 							)}
-						</Box>
+						</div>
 					)} */}
-				</Box>
+				</div>
 
 				{viewToShow === 'missed' ? (
-					<Box className='checkins-no-data'>
-						<Box className='no-record'>
+					<div className='checkins-no-data'>
+						<div className='no-record'>
 							<AnimatedIcon
 								className='no-record-img'
 								width={'212'}
@@ -245,17 +244,17 @@ export const QuesAns: React.FC<any> = (props) => {
 								alt={'Not Yet Checked In'}
 								imagePath={CheckInsMissed}
 							/>
-							<Typography variant='h2'>{t('itwasMissedPrimaryText')}</Typography>
-							<Typography>
+							<h2>{t('itwasMissedPrimaryText')}</h2>
+							<span>
 								{t('itwasMissedSecondaryText', { userName: `${selectedUser.firstName} ${selectedUser.lastName}` })}
-							</Typography>
-							<Typography>{t('itwasMissedTertiaryText')}</Typography>
-						</Box>
-					</Box>
+							</span>
+							<span>{t('itwasMissedTertiaryText')}</span>
+						</div>
+					</div>
 				) : viewToShow === 'noYetChecked' ? (
-					<Box className='ques-ans-area'>
-						<Box className='checkins-no-data'>
-							<Box className='no-record'>
+					<div className='ques-ans-area'>
+						<div className='checkins-no-data'>
+							<div className='no-record'>
 								<AnimatedIcon
 									className='no-record-img'
 									width={'296'}
@@ -263,19 +262,19 @@ export const QuesAns: React.FC<any> = (props) => {
 									alt={'Not Yet Checked In'}
 									imagePath={NotYetCheckedIn}
 								/>
-								<Typography variant='h2'>{t('notYetCheckedInLabel')}</Typography>
-								<Typography>
+								<h2>{t('notYetCheckedInLabel')}</h2>
+								<span>
 									{t('notYetCheckedInSecondaryText', {
 										userName: `${selectedUser?.firstName} ${selectedUser?.lastName}`,
 									})}
-								</Typography>
-							</Box>
-						</Box>
-					</Box>
+								</span>
+							</div>
+						</div>
+					</div>
 				) : viewToShow === 'noYetCheckedPlanning' ? (
-					<Box className='ques-ans-area'>
-						<Box className='checkins-no-data'>
-							<Box className='no-record'>
+					<div className='ques-ans-area'>
+						<div className='checkins-no-data'>
+							<div className='no-record'>
 								<AnimatedIcon
 									className='no-record-img'
 									width={'296'}
@@ -283,17 +282,17 @@ export const QuesAns: React.FC<any> = (props) => {
 									alt={'Not Yet Checked In'}
 									imagePath={NotYetCheckedIn}
 								/>
-								<Typography variant='h2'>{t('notYetCheckedInLabelDRs')}</Typography>
-								<Typography>
+								<h2>{t('notYetCheckedInLabelDRs')}</h2>
+								<span>
 									{t('notYetCheckedInSecondaryText', {
 										userName: `${selectedUser?.firstName} ${selectedUser?.lastName}`,
 									})}
-								</Typography>
-							</Box>
-						</Box>
-					</Box>
+								</span>
+							</div>
+						</div>
+					</div>
 				) : (
-					<Box className='ques-ans-list'>
+					<div className='ques-ans-list'>
 						{checkInData &&
 							checkInData.length > 0 &&
 							checkInData.map((item: any, index: number) => (
@@ -301,12 +300,10 @@ export const QuesAns: React.FC<any> = (props) => {
 									{item.checkInPointsId === 1 ? (
 										<>
 											{props.isOldVersion ? (
-												<Box className='ques-ans-list-inner editor-fifteen-line' key={index}>
-													<Typography className='qa-list-index'>{index + 1}</Typography>
-													<Typography variant='h4' className='ques-head'>
-														{item.checkInPoints}
-													</Typography>
-													<Box className='ans-box editior-pane'>
+												<div className='ques-ans-list-inner editor-fifteen-line' key={index}>
+													<span className='qa-list-index'>{index + 1}</span>
+													<h4 className='ques-head'>{item.checkInPoints}</h4>
+													<div className='ans-box editior-pane'>
 														{canCheckInEdit() ? (
 															<>
 																{/* <ClickAwayListener
@@ -314,7 +311,7 @@ export const QuesAns: React.FC<any> = (props) => {
 																		handleBlur(e, item, index);
 																	}}
 																> */}
-																<Box>
+																<div>
 																	<CkEditor
 																		key={index}
 																		{...props}
@@ -344,34 +341,34 @@ export const QuesAns: React.FC<any> = (props) => {
 																		}
 																	/>
 																	{/* {questonSaving === item.checkInDetailsId && props.isDataSaving ? (
-																		<Box className='common-save-loader'>
+																		<div className='common-save-loader'>
 																			<RefreshIcon />
-																			<Typography variant='h6'>{t('savingChangesLevel')}</Typography>
-																		</Box>
+																			<h6>{t('savingChangesLevel')}</h6>
+																		</div>
 																	) : questonSaving === item.checkInDetailsId && !props.isDataSaving ? (
-																		<Box className='common-save-loader'>
+																		<div className='common-save-loader'>
 																			<TickIcon />
-																			<Typography variant='h6'>{t('changesSavedLevel')}</Typography>
-																		</Box>
+																			<h6>{t('changesSavedLevel')}</h6>
+																		</div>
 																	) : (
 																		<></>
 																	)} */}
-																</Box>
+																</div>
 																{/* </ClickAwayListener> */}
 															</>
 														) : (
-															<Box
+															<div
 																className='long-text'
 																dangerouslySetInnerHTML={{ __html: item.checkInDetails ? item.checkInDetails : '--' }}
-															></Box>
+															></div>
 														)}
-													</Box>
-												</Box>
+													</div>
+												</div>
 											) : (
-												<Box className='ques-ans-list-inner editor-fifteen-line' key={index}>
-													<Typography className='qa-list-index'>{index + 1}</Typography>
-													<Box className='accomplish-ques-title'>
-														<Typography variant='h4'>{item.checkInPoints}</Typography>
+												<div className='ques-ans-list-inner editor-fifteen-line' key={index}>
+													<span className='qa-list-index'>{index + 1}</span>
+													<div className='accomplish-ques-title'>
+														<h4>{item.checkInPoints}</h4>
 														{!checkIfNotLoggedInUser() &&
 															checkInResult?.isImportButtonVisible &&
 															selectedDate.checkInWeekType === Enums.CURRENT_WEEK && (
@@ -382,7 +379,7 @@ export const QuesAns: React.FC<any> = (props) => {
 																	handleClick={handleImportTask}
 																/>
 															)}
-													</Box>
+													</div>
 													{/* <WeeklyTasks
 														linkedKr={linkedKr}
 														openKrList={openKrList}
@@ -417,16 +414,14 @@ export const QuesAns: React.FC<any> = (props) => {
 														setIsCreateLinkPopupOpen={setIsCreateLinkPopupOpen}
 														handleSaveCallBack={handleSaveCallBack}
 													/>
-												</Box>
+												</div>
 											)}
 										</>
 									) : (
-										<Box className='ques-ans-list-inner editor-fifteen-line' key={index}>
-											<Typography className='qa-list-index'>{index + 1}</Typography>
-											<Typography variant='h4' className='ques-head'>
-												{item.checkInPoints}
-											</Typography>
-											<Box
+										<div className='ques-ans-list-inner editor-fifteen-line' key={index}>
+											<span className='qa-list-index'>{index + 1}</span>
+											<h4 className='ques-head'>{item.checkInPoints}</h4>
+											<div
 												className={`ans-box editior-pane ${
 													isDataSaving || !checkIfHasEmptyData() ? 'editor-active' : ''
 												}`}
@@ -438,7 +433,7 @@ export const QuesAns: React.FC<any> = (props) => {
 																handleBlur(e, item, index);
 															}}
 														> */}
-														<Box>
+														<div>
 															<CkEditor
 																key={index}
 																{...props}
@@ -466,35 +461,35 @@ export const QuesAns: React.FC<any> = (props) => {
 																}
 															/>
 															{/* {questonSaving === item.checkInDetailsId && props.isDataSaving ? (
-																	<Box className='common-save-loader'>
+																	<div className='common-save-loader'>
 																		<RefreshIcon />
-																		<Typography variant='h6'>{t('savingChangesLevel')}</Typography>
-																	</Box>
+																		<h6>{t('savingChangesLevel')}</h6>
+																	</div>
 																) : questonSaving === item.checkInDetailsId && !props.isDataSaving ? (
-																	<Box className='common-save-loader'>
+																	<div className='common-save-loader'>
 																		<TickIcon />
-																		<Typography variant='h6'>{t('changesSavedLevel')}</Typography>
-																	</Box>
+																		<h6>{t('changesSavedLevel')}</h6>
+																	</div>
 																) : (
 																	<></>
 																)} */}
-														</Box>
+														</div>
 														{/* </ClickAwayListener> */}
 													</>
 												) : (
-													<Box
+													<div
 														className='long-text'
 														dangerouslySetInnerHTML={{ __html: item.checkInDetails ? item.checkInDetails : '--' }}
-													></Box>
+													></div>
 												)}
 												{canCheckInEdit() && checkInData && checkInData.length > 0 && (
-													<Box className='ques-ans-list-bottom'>
-														<Box className='ques-ans-notes'>
-															<Typography className='short-des-text'>{t('checkinsNotesText')}</Typography>
-														</Box>
+													<div className='ques-ans-list-bottom'>
+														<div className='ques-ans-notes'>
+															<span className='short-des-text'>{t('checkinsNotesText')}</span>
+														</div>
 														{isDataSaving || !checkIfHasEmptyData() ? (
-															<Box className='ques-and-action'>
-																<Box className='textfield-action-btn'>
+															<div className='ques-and-action'>
+																<div className='textfield-action-btn'>
 																	<OKRButton
 																		className='cancel-btn'
 																		id={'cancel-btn'}
@@ -515,7 +510,7 @@ export const QuesAns: React.FC<any> = (props) => {
 																			handleCheckInUpdate();
 																		}}
 																	/>
-																</Box>
+																</div>
 																{/* <OKRButton
 																handleClick={(e) => {
 																	setIsFormEdited(false);
@@ -525,18 +520,18 @@ export const QuesAns: React.FC<any> = (props) => {
 																disabled={isDataSaving || checkIfHasEmptyData()}
 																text={t('submit')}
 															/> */}
-															</Box>
+															</div>
 														) : (
 															<></>
 														)}
-													</Box>
+													</div>
 												)}
-											</Box>
-										</Box>
+											</div>
+										</div>
 									)}
 								</>
 							))}
-					</Box>
+					</div>
 				)}
 
 				{modalProps.open && (
