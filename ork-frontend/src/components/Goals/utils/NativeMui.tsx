@@ -1,10 +1,11 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 import { useFloating, offset, flip, shift, arrow as arrowMiddleware, autoUpdate } from '@floating-ui/react-dom';
+import { cn } from './cn';
 
 /**
  * Native replacements for MUI form controls.
- * These output the same MUI class names so existing SCSS continues to work.
+ * Styled with Tailwind utility classes scoped under #goals-root.
  */
 
 interface NativeCheckboxProps {
@@ -58,15 +59,18 @@ export const NativeCheckbox: React.FC<NativeCheckboxProps> = (props) => {
 
 	return (
 		<span
-			className={`MuiButtonBase-root MuiIconButton-root MuiCheckbox-root ${checked ? 'Mui-checked' : ''} ${
-				indeterminate ? 'MuiCheckbox-indeterminate' : ''
-			} ${disabled ? 'Mui-disabled' : ''} ${className}`}
+			className={cn(
+				'inline-flex items-center p-[9px] relative',
+				checked && 'okr-checked',
+				indeterminate && 'okr-indeterminate',
+				disabled ? 'opacity-50 pointer-events-none cursor-default' : 'cursor-pointer',
+				className
+			)}
 			role='checkbox'
 			aria-checked={indeterminate ? 'mixed' : checked}
 			aria-label={ariaLabel}
 			id={id}
 			onClick={handleClick}
-			style={{ cursor: disabled ? 'default' : 'pointer', padding: 9, display: 'inline-flex', position: 'relative' }}
 		>
 			<input
 				type='checkbox'
@@ -74,20 +78,10 @@ export const NativeCheckbox: React.FC<NativeCheckboxProps> = (props) => {
 				onChange={() => {}}
 				disabled={disabled}
 				name={name}
-				style={{
-					position: 'absolute',
-					opacity: 0,
-					width: '100%',
-					height: '100%',
-					top: 0,
-					left: 0,
-					margin: 0,
-					padding: 0,
-					cursor: 'inherit',
-				}}
+				className='absolute opacity-0 w-full h-full top-0 left-0 m-0 p-0 cursor-[inherit]'
 				tabIndex={-1}
 			/>
-			<span className='MuiIconButton-label'>{renderIcon()}</span>
+			<span className='inline-flex'>{renderIcon()}</span>
 		</span>
 	);
 };
@@ -116,29 +110,17 @@ export const NativeSwitch: React.FC<NativeSwitchProps> = ({
 	};
 	return (
 		<span
-			className={`MuiSwitch-root ${className}`}
-			style={{
-				display: 'inline-flex',
-				width: 58,
-				height: 38,
-				overflow: 'hidden',
-				padding: 12,
-				boxSizing: 'border-box',
-				position: 'relative',
-				flexShrink: 0,
-				verticalAlign: 'middle',
-			}}
+			className={cn(
+				'relative inline-flex w-[58px] h-[38px] overflow-hidden p-3 box-border shrink-0 align-middle',
+				className
+			)}
 		>
 			<span
-				className={`MuiSwitch-switchBase MuiSwitch-colorSecondary ${checked ? 'Mui-checked' : ''}`}
-				style={{
-					position: 'absolute',
-					top: 0,
-					left: 0,
-					padding: 9,
-					transition: 'left 150ms cubic-bezier(0.4, 0, 0.2, 1)',
-					...(checked ? { left: 20 } : {}),
-				}}
+				className={cn(
+					'absolute top-0 left-0 p-[9px] transition-[left] duration-150 ease-[cubic-bezier(0.4,0,0.2,1)]',
+					checked && 'okr-checked'
+				)}
+				style={checked ? { left: 20 } : undefined}
 			>
 				<input
 					type='checkbox'
@@ -146,43 +128,15 @@ export const NativeSwitch: React.FC<NativeSwitchProps> = ({
 					onChange={handleChange}
 					name={name}
 					disabled={disabled}
-					style={{
-						position: 'absolute',
-						opacity: 0,
-						width: '100%',
-						height: '100%',
-						top: 0,
-						left: 0,
-						margin: 0,
-						padding: 0,
-						cursor: 'pointer',
-					}}
+					className='absolute opacity-0 w-full h-full top-0 left-0 m-0 p-0 cursor-pointer'
 				/>
-				<span
-					className='MuiSwitch-thumb'
-					style={{
-						width: 20,
-						height: 20,
-						borderRadius: '50%',
-						backgroundColor: 'currentColor',
-						boxShadow:
-							'0px 2px 1px -1px rgba(0,0,0,0.2), 0px 1px 1px 0px rgba(0,0,0,0.14), 0px 1px 3px 0px rgba(0,0,0,0.12)',
-					}}
-				/>
+				<span className='w-5 h-5 rounded-full bg-current shadow-[0px_2px_1px_-1px_rgba(0,0,0,0.2),0px_1px_1px_0px_rgba(0,0,0,0.14),0px_1px_3px_0px_rgba(0,0,0,0.12)]' />
 			</span>
 			<span
-				className='MuiSwitch-track'
+				className='absolute inset-0 rounded-[7px] -z-10 transition-[opacity,background-color] duration-150 ease-[cubic-bezier(0.4,0,0.2,1)]'
 				style={{
-					width: '100%',
-					height: '100%',
-					borderRadius: 7,
 					opacity: checked ? 1 : 0.38,
 					backgroundColor: checked ? undefined : '#000',
-					transition: 'opacity 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1)',
-					position: 'absolute',
-					top: 0,
-					left: 0,
-					zIndex: -1,
 				}}
 			/>
 		</span>
@@ -207,18 +161,25 @@ export const NativeSlider: React.FC<NativeSliderProps> = (props) => {
 	const pct = max > min ? ((value - min) / (max - min)) * 100 : 0;
 	return (
 		<span
-			className={`MuiSlider-root ${disabled ? 'Mui-disabled' : ''} ${className}`}
+			className={cn(
+				'relative block w-full',
+				disabled && 'opacity-50 pointer-events-none',
+				className
+			)}
 			id={id}
 			role='slider'
 			aria-valuemin={min}
 			aria-valuemax={max}
 			aria-valuenow={value}
 		>
-			<span className='MuiSlider-rail' />
-			<span className='MuiSlider-track' style={{ width: `${pct}%` }} />
+			<span className='block absolute w-full h-[6px] rounded-[6px] bg-okr-not-started' />
+			<span className='block absolute h-[6px] rounded-[6px]' style={{ width: `${pct}%` }} />
 			<span
-				className={`MuiSlider-thumb ${disabled ? 'Mui-disabled' : ''}`}
-				style={{ left: `${pct}%`, transform: 'translateX(-50%)' }}
+				className={cn(
+					'absolute w-[14px] h-[14px] rounded-full bg-white border border-okr-input-field -translate-x-1/2',
+					disabled && 'opacity-50'
+				)}
+				style={{ left: `${pct}%` }}
 			/>
 		</span>
 	);
@@ -239,9 +200,15 @@ export const NativeFormControlLabel: React.FC<NativeFormControlLabelProps> = ({
 	disabled,
 }) => {
 	return (
-		<label className={`MuiFormControlLabel-root ${disabled ? 'Mui-disabled' : ''} ${className}`}>
+		<label
+			className={cn(
+				'inline-flex items-center cursor-pointer align-middle',
+				disabled && 'opacity-50 pointer-events-none',
+				className
+			)}
+		>
 			{control}
-			<span className='MuiFormControlLabel-label'>{label}</span>
+			<span className='text-okr-base'>{label}</span>
 		</label>
 	);
 };
@@ -292,15 +259,15 @@ export const NativeCollapse: React.FC<NativeCollapseProps> = ({
 
 	return (
 		<div
-			className={`MuiCollapse-root ${isOpen ? 'MuiCollapse-entered' : 'MuiCollapse-hidden'} ${className}`}
+			className={cn(className)}
 			style={{
 				height,
 				overflow: height === 'auto' ? 'visible' : 'hidden',
 				transition: `height ${duration}ms cubic-bezier(0.4, 0, 0.2, 1)`,
 			}}
 		>
-			<div className='MuiCollapse-wrapper' ref={contentRef}>
-				<div className='MuiCollapse-wrapperInner'>{children}</div>
+			<div ref={contentRef}>
+				<div>{children}</div>
 			</div>
 		</div>
 	);
@@ -335,16 +302,20 @@ export const NativeChip: React.FC<NativeChipProps> = ({
 }) => {
 	return (
 		<div
-			className={`MuiChip-root ${size === 'small' ? 'MuiChip-sizeSmall' : ''} ${className}`}
+			className={cn(
+				'inline-flex items-center h-8 rounded-2xl text-okr-base bg-okr-bg-form',
+				size === 'small' && 'h-6 text-okr-h6',
+				className
+			)}
 			style={style}
 			id={id}
 			onClick={onClick}
 		>
-			{avatar && <span className='MuiChip-avatar'>{avatar}</span>}
-			{icon && <span className='MuiChip-icon'>{icon}</span>}
-			<span className='MuiChip-label'>{label}</span>
+			{avatar && <span className='w-6 h-6 mr-[-4px] ml-1'>{avatar}</span>}
+			{icon && <span className='ml-1 mr-[-6px]'>{icon}</span>}
+			<span className='px-3'>{label}</span>
 			{onDelete && (
-				<span className='MuiChip-deleteIcon' onClick={onDelete}>
+				<span className='ml-1 mr-1 cursor-pointer' onClick={onDelete}>
 					{deleteIcon || (
 						<svg viewBox='0 0 24 24' width='18' height='18' fill='currentColor'>
 							<path d='M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z' />
@@ -392,7 +363,7 @@ export const NativePopper: React.FC<NativePopperProps> = ({
 	return ReactDOM.createPortal(
 		<div
 			ref={refs.setFloating}
-			className={`MuiPopper-root ${className}`}
+			className={cn(className)}
 			role={role}
 			style={{ ...floatingStyles, zIndex: 1300 }}
 		>
@@ -420,7 +391,7 @@ interface NativePaperProps {
 }
 
 export const NativePaper: React.FC<NativePaperProps> = ({ className = '', children }) => {
-	return <div className={`MuiPaper-root MuiPaper-elevation1 ${className}`}>{children}</div>;
+	return <div className={cn('bg-white rounded shadow-md', className)}>{children}</div>;
 };
 
 interface NativeTabsProps {
@@ -481,13 +452,17 @@ export const NativeTabs: React.FC<NativeTabsProps> = (props) => {
 
 	return (
 		<div
-			className={`MuiTabs-root ${isScrollable ? 'MuiTabs-scrollable' : 'MuiTabs-fixed'} ${className}`}
+			className={cn(
+				'relative',
+				isScrollable ? 'MuiTabs-scrollable' : 'MuiTabs-fixed',
+				className
+			)}
 			aria-label={ariaLabel}
 			ref={containerRef}
 		>
 			{isScrollable && (
 				<button
-					className='MuiButtonBase-root MuiTabScrollButton-root MuiTabs-scrollButtons MuiTabs-scrollButtonsDesktop'
+					className='inline-flex items-center justify-center w-10 cursor-pointer border-0 bg-transparent'
 					onClick={() => handleScroll(-1)}
 					type='button'
 					aria-label='Scroll left'
@@ -498,18 +473,21 @@ export const NativeTabs: React.FC<NativeTabsProps> = (props) => {
 				</button>
 			)}
 			<div
-				className='MuiTabs-scroller'
+				className={cn(isScrollable ? 'overflow-auto' : 'overflow-hidden')}
 				ref={scrollerRef}
-				style={{ overflow: isScrollable ? 'auto' : 'hidden', scrollbarWidth: 'none' }}
+				style={{ scrollbarWidth: 'none' }}
 			>
-				<div className='MuiTabs-flexContainer' role='tablist'>
+				<div className='flex' role='tablist'>
 					{clonedChildren}
 				</div>
-				<span className='MuiTabs-indicator' ref={indicatorRef} style={{ transition: 'left 0.3s, width 0.3s' }} />
+				<span
+					className='absolute bottom-0 h-[3px] bg-okr-primary transition-all duration-300'
+					ref={indicatorRef}
+				/>
 			</div>
 			{isScrollable && (
 				<button
-					className='MuiButtonBase-root MuiTabScrollButton-root MuiTabs-scrollButtons MuiTabs-scrollButtonsDesktop'
+					className='inline-flex items-center justify-center w-10 cursor-pointer border-0 bg-transparent'
 					onClick={() => handleScroll(1)}
 					type='button'
 					aria-label='Scroll right'
@@ -548,9 +526,12 @@ export const NativeTab: React.FC<NativeTabProps> = (props) => {
 
 	return (
 		<button
-			className={`MuiButtonBase-root MuiTab-root ${_selected ? 'Mui-selected' : ''} ${
-				disabled ? 'Mui-disabled' : ''
-			} ${className}`}
+			className={cn(
+				'inline-flex items-center justify-center border-0 bg-transparent px-4 py-2 min-w-0',
+				_selected ? 'Mui-selected text-okr-primary font-bold okr-tab-selected cursor-pointer' : 'cursor-pointer',
+				disabled && 'opacity-50 pointer-events-none cursor-default',
+				className
+			)}
 			role='tab'
 			aria-selected={_selected}
 			aria-controls={ariaControls}
@@ -558,9 +539,8 @@ export const NativeTab: React.FC<NativeTabProps> = (props) => {
 			disabled={disabled}
 			onClick={handleClick}
 			type='button'
-			style={{ cursor: disabled ? 'default' : 'pointer' }}
 		>
-			<span className='MuiTab-wrapper'>
+			<span className='flex flex-col items-center w-full'>
 				{icon}
 				{label}
 			</span>
@@ -587,15 +567,15 @@ export const NativeTablePagination: React.FC<NativeTablePaginationProps> = ({
 }) => {
 	const totalPages = Math.ceil(count / rowsPerPage);
 	return (
-		<div className={`MuiTablePagination-root ${className}`}>
-			<div className='MuiTablePagination-toolbar'>
-				<div className='MuiTablePagination-spacer' />
-				<p className='MuiTablePagination-caption'>
+		<div className={cn(className)}>
+			<div className='flex items-center justify-end min-h-[52px] px-2'>
+				<div className='flex-1' />
+				<p className='text-okr-base'>
 					{`${page * rowsPerPage + 1}-${Math.min((page + 1) * rowsPerPage, count)} of ${count}`}
 				</p>
-				<div className='MuiTablePagination-actions'>
+				<div className='flex items-center ml-5'>
 					<button
-						className='MuiButtonBase-root MuiIconButton-root'
+						className='inline-flex items-center justify-center p-3 cursor-pointer border-0 bg-transparent rounded-full hover:bg-black/5 disabled:opacity-30'
 						disabled={page === 0}
 						onClick={(e) => onPageChange(e, page - 1)}
 						type='button'
@@ -606,7 +586,7 @@ export const NativeTablePagination: React.FC<NativeTablePaginationProps> = ({
 						</svg>
 					</button>
 					<button
-						className='MuiButtonBase-root MuiIconButton-root'
+						className='inline-flex items-center justify-center p-3 cursor-pointer border-0 bg-transparent rounded-full hover:bg-black/5 disabled:opacity-30'
 						disabled={page >= totalPages - 1}
 						onClick={(e) => onPageChange(e, page + 1)}
 						type='button'
@@ -638,10 +618,12 @@ export const NativeSkeleton: React.FC<NativeSkeletonProps> = ({
 	className = '',
 	children,
 }) => {
-	const variantClass =
-		variant === 'circle' ? 'MuiSkeleton-circle' : variant === 'rect' ? 'MuiSkeleton-rect' : 'MuiSkeleton-text';
+	const variantClass = variant === 'circle' ? 'rounded-full' : 'rounded';
 	return (
-		<span className={`MuiSkeleton-root ${variantClass} ${className}`} style={{ width, height, display: 'block' }}>
+		<span
+			className={cn('bg-gray-200 animate-pulse block', variantClass, className)}
+			style={{ width, height }}
+		>
 			{children}
 		</span>
 	);
@@ -654,7 +636,7 @@ interface NativeAvatarGroupProps {
 }
 
 export const NativeAvatarGroup: React.FC<NativeAvatarGroupProps> = ({ className = '', children }) => {
-	return <div className={`MuiAvatarGroup-root ${className}`}>{children}</div>;
+	return <div className={cn('flex -space-x-2', className)}>{children}</div>;
 };
 
 interface NativeTooltipProps {
@@ -736,8 +718,6 @@ export const NativeTooltip: React.FC<NativeTooltipProps> = ({
 		},
 	};
 
-	const placementBase = actualPlacement.split('-')[0];
-
 	return (
 		<>
 			{React.cloneElement(child, triggerProps)}
@@ -745,18 +725,19 @@ export const NativeTooltip: React.FC<NativeTooltipProps> = ({
 				ReactDOM.createPortal(
 					<div
 						ref={refs.setFloating}
-						className={`MuiTooltip-popper ${showArrow ? 'MuiTooltip-popperArrow' : ''} ${classes?.popper || ''}`}
+						className={cn(showArrow ? 'MuiTooltip-popperArrow' : '', classes?.popper || '')}
 						role='tooltip'
 						x-placement={actualPlacement}
 						style={{ ...floatingStyles, zIndex: 99999, pointerEvents: 'none' }}
 					>
 						<div
-							className={`MuiTooltip-tooltip MuiTooltip-tooltipPlacement${
-								placementBase.charAt(0).toUpperCase() + placementBase.slice(1)
-							} ${classes?.tooltip || ''}`}
+							className={cn(
+								'bg-okr-dark text-white text-okr-h6 font-bold leading-okr-5 py-1.5 px-2.5 rounded max-w-[166px] shadow-md',
+								classes?.tooltip || ''
+							)}
 						>
 							{title}
-							{showArrow && <span className='MuiTooltip-arrow' ref={arrowRef} />}
+							{showArrow && <span className='text-okr-dark MuiTooltip-arrow' ref={arrowRef} />}
 						</div>
 					</div>,
 					document.body
