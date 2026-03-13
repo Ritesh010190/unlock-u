@@ -57,23 +57,14 @@
 }
 .popper-menu-list {
 	min-width: 13.375em;
-	.MuiPaper-elevation1 {
-		ul {
-			li {
-				padding: 0.532em 1em !important;
-				min-width: 120px !important;
-			}
-		}
-	}
+	/* Removed: .MuiPaper-elevation1 — Goals now uses NativePaper (Tailwind), MUI Paper classes no longer emitted */
 	ul li svg {
 		width: 1.125em;
 		height: 1.125em;
 		margin-right: 0.5em;
 	}
 	&.okr-list-popper-menu {
-		.MuiListItemIcon-root {
-			min-width: 1.875em;
-		}
+		/* Removed: .MuiListItemIcon-root — Goals now uses native list items (Tailwind) */
 		ul {
 			li {
 				svg {
@@ -125,81 +116,8 @@
 			}
 		}
 	}
-	.contributors {
-		.contributor-list {
-			.MuiAvatarGroup-avatar {
-				margin-right: 5px;
-				&.MuiAvatar-colorDefault,
-				&.MuiAvatarGroup-avatar {
-					&:nth-child(3) {
-						width: 30px;
-						height: 30px;
-						background-color: $color-bg-info;
-						color: $color-tags;
-						z-index: 2 !important;
-						font-size: 14px;
-						border: 1.4px solid $color-bg-teamstag !important;
-					}
-					&:nth-child(5) {
-						z-index: 18 !important;
-					}
-					&:nth-child(6) {
-						z-index: 18 !important;
-					}
-					&:nth-child(7) {
-						z-index: 19 !important;
-					}
-					&:nth-child(8) {
-						z-index: 20 !important;
-					}
-					&:nth-child(9) {
-						z-index: 21 !important;
-					}
-					&:nth-child(10) {
-						width: 18px;
-						height: 18px;
-						background-color: $color-primary1;
-						color: $color-white;
-						z-index: 22 !important;
-						font-size: $font-size-subtitle2;
-						font-weight: $font-weight-bold;
-						border: 0px;
-					}
-					&.MuiAvatar-colorDefault.removeBlue:nth-child(10) {
-						background: $color-bg-info;
-						color: $color-tags;
-						font-size: $font-size-h6;
-						width: 30px;
-						height: 30px;
-						@include border-radius(50%!important);
-						border: 1.4px solid $color-bg-teamstag !important;
-					}
-				}
-			}
-			&.not-two-digit {
-				.MuiAvatarGroup-avatar {
-					&.MuiAvatar-colorDefault:nth-child(10) {
-						@include border-radius(168px);
-						padding: 0 5px;
-						width: auto;
-						height: 18px;
-						margin-top: 1px;
-						border: 0px;
-					}
-					&:nth-child(3) {
-						width: 30px !important;
-						height: 30px !important;
-						background-color: $color-bg-info;
-						color: $color-tags;
-						z-index: 2 !important;
-						font-size: $font-size-h5 !important;
-						@include border-radius(50%!important);
-						border: 1.4px solid $color-bg-teamstag !important;
-					}
-				}
-			}
-		}
-	}
+	/* Removed: .contributors .contributor-list .MuiAvatarGroup-avatar / .MuiAvatar-colorDefault —
+	   GoalsUserAvatarGroup now uses Tailwind, MUI Avatar/AvatarGroup classes no longer emitted */
 	&.add-contributor-open {
 		.add-btn2 {
 			animation: none;
@@ -207,54 +125,37 @@
 	}
 	.kr-no-contributors-text {
 		max-width: 65%;
-		.MuiTypography-body1 {
-			font-size: $font-size-h5;
-			line-height: $line-height4;
-			color: rgba($color-primary2, 0.7);
-			font-style: italic;
-			font-weight: $font-weight-bold;
-		}
+		/* Removed: .MuiTypography-body1 — Goals now uses native <p> tags (Tailwind) */
 	}
 }
 
 .kr-contributor-listing {
 	@include animation(fade-in 1.1s);
 	.kr-contributor-list-head {
-		.MuiTypography-body2 {
-			text-transform: uppercase;
-		}
-		.MuiList-root {
+		/* Removed: .MuiTypography-body2 — Goals now uses native elements (Tailwind) */
+		/* Removed: .MuiList-root / .MuiListItem-gutters — Goals now uses native <ul>/<li> (Tailwind) */
+		.sortable-label {
 			@include flex;
 			@include align-items(center);
-			.MuiListItem-gutters {
-				padding-top: 0;
-				padding-bottom: 0;
-				padding-right: 16px;
-				padding-left: 16px;
-				.sortable-label {
-					@include flex;
-					@include align-items(center);
-				}
+		}
+		.user-col1 {
+			width: 40%;
+			padding-right: 0px;
+		}
+		.user-col2 {
+			width: 33%;
+		}
+		.user-col3 {
+			width: 20%;
+		}
+		.user-col4 {
+			width: 7%;
+			.btn-wrap {
+				max-width: 2em;
+				opacity: 0;
 			}
-			.user-col1 {
-				width: 40%;
-				padding-right: 0px;
-			}
-			.user-col2 {
-				width: 33%;
-			}
-			.user-col3 {
-				width: 20%;
-			}
-			.user-col4 {
-				width: 7%;
-				.btn-wrap {
-					max-width: 2em;
-					opacity: 0;
-				}
-				button {
-					min-width: auto;
-				}
+			button {
+				min-width: auto;
 			}
 		}
 	}
@@ -265,9 +166,7 @@
 			&:hover {
 				background: $color-hover;
 				box-shadow: 0px 10px 30px rgba($color-primary2, 0.2);
-				.MuiList-root {
-					border-bottom: 1.4px solid transparent;
-				}
+				/* Removed: .MuiList-root hover border — Goals uses native elements now */
 			}
 			.contributor-user-avatar {
 				margin-right: 0.5em;
@@ -277,59 +176,39 @@
 					margin-right: 0.625em;
 				}
 			}
-			.contributor-user-info {
-				.MuiTypography-h4 {
-					line-height: 19px;
+			/* Removed: .contributor-user-info .MuiTypography-h4 — Goals uses native <h4> (Tailwind) */
+			/* Removed: .MuiList-root / .MuiListItem-gutters / .MuiTypography-root — Goals uses native elements (Tailwind) */
+			.user-col1 {
+				width: 40%;
+				padding-right: 0px;
+			}
+			.user-col2 {
+				width: 33%;
+				svg {
+					max-width: 0.9em;
+					max-height: 1em;
+					path {
+						fill: $color-primary2;
+						stroke: $color-white;
+					}
 				}
 			}
-			.MuiList-root {
-				@include flex;
-				border-bottom: 1.4px solid $color-hover;
-				padding-top: 16px;
-				padding-bottom: 16px;
-				.MuiListItem-gutters {
-					@include align-items(flex-start);
-					padding-top: 0;
-					padding-bottom: 0;
-					padding-right: 16px;
-					padding-left: 16px;
+			.user-col3 {
+				width: 20%;
+			}
+			.user-col4 {
+				width: 7%;
+				@include justify-content(space-between);
+				.btn-wrap {
+					max-width: 2em;
 				}
-				.user-col1 {
-					width: 40%;
-					padding-right: 0px;
-				}
-				.user-col2 {
-					width: 33%;
-					.MuiTypography-root {
-						@include flex;
-						@include align-items(center);
-					}
-					svg {
-						max-width: 0.9em;
-						max-height: 1em;
-						path {
-							fill: $color-primary2;
-							stroke: $color-white;
-						}
-					}
-				}
-				.user-col3 {
-					width: 20%;
-				}
-				.user-col4 {
-					width: 7%;
-					@include justify-content(space-between);
-					.btn-wrap {
-						max-width: 2em;
-					}
-					button {
-						min-width: auto;
-						width: 32px;
-						height: 32px;
-						border-radius: 100%;
-						&:hover {
-							background: rgba(0, 0, 0, 0.04);
-						}
+				button {
+					min-width: auto;
+					width: 32px;
+					height: 32px;
+					border-radius: 100%;
+					&:hover {
+						background: rgba(0, 0, 0, 0.04);
 					}
 				}
 			}
@@ -338,25 +217,14 @@
 				box-shadow: 0px 10px 30px rgba($color-primary2, 0.2);
 				@include border-radius(0 0 6px 6px);
 				overflow: hidden;
-				.MuiList-root {
-					border-bottom: 2px solid transparent;
-				}
+				/* Removed: .MuiList-root border — Goals uses native elements (Tailwind) */
 			}
 		}
 	}
 }
 
-.MuiPopover-root.contributor-popup {
-	z-index: 9991 !important;
-	.contributor-popup-inner {
-		padding: 1.25em;
-		min-width: 636px;
-		max-width: 636px;
-	}
-	.MuiPaper-root {
-		box-shadow: 0px 10px 30px rgba($color-primary2, 0.2);
-	}
-}
+/* Removed: .MuiPopover-root.contributor-popup — No component uses the exact class 'contributor-popup'
+   on a MuiPopover element. Goals now uses Popper-based components instead of MUI Popover. */
 
 /*Filter CSS*/
 .goal-okr-filter {
@@ -423,13 +291,8 @@
 	width: 208px;
 	margin-top: 0.5em;
 	z-index: 9;
-	.MuiPaper-elevation1 {
-		box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
-		@include border-radius(6px);
-	}
-	.MuiTypography-body2 {
-		padding: 1.5em 1.5em 0.5em;
-	}
+	/* Removed: .MuiPaper-elevation1 — Goals OkrFilter now uses NativePaper (Tailwind) */
+	/* Removed: .MuiTypography-body2 — Goals OkrFilter now uses native <p> (Tailwind) */
 	ul {
 		padding: 0;
 		li {
@@ -438,9 +301,7 @@
 			&:hover {
 				background: $color-hover;
 			}
-			.Mui-checked + .MuiFormControlLabel-label {
-				color: $color-primary1;
-			}
+			/* Removed: .Mui-checked + .MuiFormControlLabel-label — Goals OkrFilter now uses native checkbox (Tailwind) */
 		}
 	}
 }
@@ -489,18 +350,12 @@
 			.okr-objective {
 				@include flex;
 				@include align-items(inherit);
-				.MuiFormControlLabel-root {
-					margin-right: 0.5em;
-				}
+				/* Removed: .MuiFormControlLabel-root — Goals now uses native form controls (Tailwind) */
 			}
 			.okr-keys {
 				padding: 0 !important;
 			}
-			.okr-progress {
-				.MuiTypography-body2 {
-					display: none;
-				}
-			}
+			/* Removed: .okr-progress .MuiTypography-body2 — Goals no longer emits MuiTypography classes */
 		}
 	}
 	.import-keys-list {
@@ -543,45 +398,9 @@
 		}
 	}
 }
-.okr-progress {
-	button {
-		padding: 0;
-		border: none;
-		background: transparent;
-		width: 100%;
-		text-align: left;
-	}
-	.MuiSlider-root {
-		padding: 0;
-		height: 6px;
-		display: block;
-		margin: 0.25em 0;
-		.MuiSlider-rail {
-			height: 6px;
-			opacity: 1;
-			background: $color-not-started;
-			@include border-radius(6px);
-		}
-		.MuiSlider-track {
-			height: 6px;
-			@include border-radius(6px);
-			//background: $color-text-info; // commented for color coding slider
-		}
-		.Mui-disabled {
-			display: none;
-		}
-		.MuiSlider-thumb {
-			width: 14px;
-			height: 14px;
-			margin-top: -7px;
-			margin-left: -5px;
-			top: 50%;
-			background: $color-white;
-			border: 1px solid $color-input-field;
-			opacity: 0.5;
-		}
-	}
-}
+/* Removed: .okr-progress with .MuiSlider-root / .MuiSlider-rail / .MuiSlider-track / .MuiSlider-thumb —
+   Goals now uses NativeSlider (Tailwind). No Goals component emits the 'okr-progress' className.
+   Note: Other modules (Insights, KPI) have their own .okr-progress rules in separate SCSS files. */
 .search-dialog {
 	z-index: 9999 !important;
 	.MuiDialog-scrollPaper {
@@ -675,28 +494,10 @@
 		}
 	}
 }
+/* TODO: verify if still needed after Tailwind migration — no TSX file uses 'team-list-menu' className */
 .team-list-menu {
-	.MuiPaper-elevation1 {
-		ul {
-			li {
-				padding: 10px !important;
-			}
-		}
-	}
-	.MuiListItemAvatar-root {
-		//min-width: auto;
-		.MuiAvatar-root {
-			margin-right: 5px;
-			width: 24px;
-			height: 24px;
-			@include flex;
-			@include align-items(center);
-			@include justify-content(center);
-			font-size: $font-size-subtitle2;
-			line-height: $line-height2;
-			font-weight: $font-weight-bold;
-		}
-	}
+	/* Removed: .MuiPaper-elevation1 — Goals uses NativePaper (Tailwind), MUI Paper classes no longer emitted */
+	/* Removed: .MuiListItemAvatar-root / .MuiAvatar-root — Goals uses Tailwind avatars, MUI classes no longer emitted */
 	.view-teams-icon {
 		margin-right: 0.5em;
 		width: 24px;
@@ -727,9 +528,7 @@
 	position: relative;
 	.contributors {
 		margin-bottom: 1.25em;
-		.contributor-list .MuiAvatarGroup-avatar {
-			margin-left: -8px !important;
-		}
+		/* Removed: .contributor-list .MuiAvatarGroup-avatar — GoalsUserAvatarGroup uses Tailwind now */
 	}
 	.reset {
 		color: $color-primary1;
