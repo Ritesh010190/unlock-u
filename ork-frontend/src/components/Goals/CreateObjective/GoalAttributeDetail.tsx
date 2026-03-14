@@ -327,7 +327,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			}
 			if (goalsAttribute.goalTypeId === 1) {
 				if (
-					objectiveDetail.teamOkrRequests.length > 0 &&
+					objectiveDetail.teamOkrRequests?.length > 0 &&
 					(!goalsAttribute.teamOkrRequests || goalsAttribute.teamOkrRequests.length === 0)
 				) {
 					let selected: any = [];
@@ -345,7 +345,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				} else if (
 					goalsAttribute.teamOkrRequests &&
 					goalsAttribute.teamOkrRequests.length !== 0 &&
-					objectiveDetail.teamOkrRequests.length !== 0
+					objectiveDetail.teamOkrRequests?.length !== 0
 				) {
 					if (goalsAttribute.teamOkrRequests.length > 0) {
 						let selected: any = [];
@@ -366,7 +366,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				} else if (
 					goalsAttribute.teamOkrRequests &&
 					goalsAttribute.teamOkrRequests.length !== 0 &&
-					objectiveDetail.teamOkrRequests.length === 0
+					objectiveDetail.teamOkrRequests?.length === 0
 				) {
 					if (goalsAttribute.teamOkrRequests.length > 0) {
 						let selected: any = [];
