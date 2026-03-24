@@ -2,7 +2,7 @@ import React, { Fragment, useState, useEffect } from 'react';
 import { ContributorList } from '../TeamsKr/ContributorList';
 import AlertDialog from '../common/GoalsDialog';
 import { IndividualKrMembersList } from './IndividualKrMembersList';
-import { Enums } from '../../../config/enums';
+import { Enums } from '../config/enums';
 
 export const IndividualKr: React.FC<any> = (props) => {
 	const {

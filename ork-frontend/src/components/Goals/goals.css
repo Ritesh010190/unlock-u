@@ -1,0 +1,5 @@
+/* Goals self-contained CSS bundle.
+   Import this single file in one-guru instead of the individual pieces. */
+@import './tailwind.css';
+@import './utils/tokens.scss';
+@import './style.scss';

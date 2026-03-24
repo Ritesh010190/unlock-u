@@ -1,19 +1,19 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
 import { NativeCheckbox as Checkbox, NativeCollapse as Collapse } from '../utils/NativeMui';
-import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate } from '../../../config/utils';
-import { ExpandArrowIcon } from '../../../config/svg/CommonSvg';
+import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate } from '../utils/goalUtils';
+import { ExpandArrowIcon } from '../assets/icons/CommonSvg';
 import { useClickAway } from '../hooks/useClickAway';
 import AlertDialog from '../common/GoalsDialog';
 import { TeamContributorDetail } from '../KeyResult/TeamContributorDetail';
-import { SearchIcon } from '../../../config/svg/CommonSvg';
+import { SearchIcon } from '../assets/icons/CommonSvg';
 import _ from 'lodash';
 import { UserAvatarGroup } from '../common/GoalsUserAvatarGroup';
-import DatePicker from '../../Common/DatePicker';
-import { Enums } from '../../../config/enums';
-import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
+import DatePicker from '../bridges/DatePicker';
+import { Enums } from '../config/enums';
+import { NumbersIcon, PercentageIcon } from '../assets/icons/MyGoalSvg';
 import moment from 'moment';
 import { NoSearchRecord } from '../common/GoalsNoSearchRecord';
-import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
+import { BorderCheckboxIcon, CheckedIcon } from '../assets/icons/formElementIcons';
 
 export const TeamsKr: React.FC<any> = (props) => {
 	const {
@@ -644,7 +644,7 @@ export const PageFormSection = (props: any) => {
 		props.resetForm(props.data);
 	};
 	return (
-		<div className='team-expanded-form py-4 px-[4.25em] relative bg-okr-expanded'>
+		<div className="pt-4 pr-[4.25em] pb-4 pl-[5em] relative bg-okr-expanded after:content-[''] after:absolute after:bg-okr-expanded after:w-full after:h-full after:top-0 after:left-[-100px] after:z-[-1]">
 			<div className='display-flex' style={{ justifyContent: 'space-between' }}>
 				{props.data.isParent === true ? (
 					<UserAvatarGroup
@@ -657,18 +657,18 @@ export const PageFormSection = (props: any) => {
 					<span className='avatar-box'></span>
 				)}
 
-				<span className='display-flex reset' onClick={resetForm}>
+				<span className='display-flex text-okr-primary text-okr-base leading-none cursor-pointer' onClick={resetForm}>
 					Reset
 				</span>
 			</div>
 
-			<div className='assign-target-title display-flex'>
+			<div className='display-flex pb-[1em] text-okr-primary'>
 				{props.selectedMetricDetail.selectedMetric.metricId &&
 				props.selectedMetricDetail.selectedMetric.metricId !== 5 &&
 				props.selectedMetricDetail.selectedMetric.metricId !== 4 ? (
-					<span className='assign-title display-flex'>Assign a Target</span>
+					<span className='display-flex flex-1'>Assign a Target</span>
 				) : (
-					<span className='assign-title display-flex'></span>
+					<span className='display-flex flex-1'></span>
 				)}
 			</div>
 			<div className='date-settings'>

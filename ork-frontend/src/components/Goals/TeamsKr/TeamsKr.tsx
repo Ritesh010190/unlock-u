@@ -4,7 +4,7 @@ import { ContributorList } from './ContributorList';
 import { TeamMembersList } from './TeamMembersList';
 import { AddEditContributorDetail } from './AddEditContributorDetail';
 import AlertDialog from '../common/GoalsDialog';
-import { Enums } from '../../../config/enums';
+import { Enums } from '../config/enums';
 
 export const TeamsKr: React.FC<any> = (props) => {
 	const {

@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
+import DOMPurify from 'dompurify';
 import PropTypes from 'prop-types';
 import { NativeTabs as Tabs, NativeTab as Tab, NativeTooltip as Tooltip } from '../utils/NativeMui';
-import { Enums } from '../../../config/enums';
+import { Enums } from '../config/enums';
 import { OKRButton } from '../common/GoalsButton';
-import { CalendarIcon, EmojiDoneIcon } from '../../../config/svg/CommonSvgIcon';
-import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
+import { CalendarIcon, EmojiDoneIcon } from '../assets/icons/CommonSvgIcon';
+import ReactDateRangePicker from '../bridges/ReactDateRangePicker';
 import { useTranslation } from 'react-i18next';
-import { getUserDetails } from '../../../config/utils';
+import { getUserDetails } from '../utils/goalUtils';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
 
@@ -245,7 +246,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 								title={
 									<div className='tooltip-text'>
 										<EmojiDoneIcon />
-										<span dangerouslySetInnerHTML={{ __html: showFutureWeekMessage }}></span>
+										<span dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(showFutureWeekMessage) }}></span>
 									</div>
 								}
 								placement='top'

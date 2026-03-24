@@ -672,6 +672,7 @@ export const NativeTooltip: React.FC<NativeTooltipProps> = ({
 		refs,
 		floatingStyles,
 		placement: actualPlacement,
+		middlewareData,
 	} = useFloating({
 		placement: placement as any,
 		middleware,
@@ -725,9 +726,10 @@ export const NativeTooltip: React.FC<NativeTooltipProps> = ({
 				ReactDOM.createPortal(
 					<div
 						ref={refs.setFloating}
-						className={cn(showArrow ? 'MuiTooltip-popperArrow' : '', classes?.popper || '')}
+						className={cn(classes?.popper || '')}
 						role='tooltip'
 						x-placement={actualPlacement}
+						data-has-arrow={showArrow ? 'true' : undefined}
 						style={{ ...floatingStyles, zIndex: 99999, pointerEvents: 'none' }}
 					>
 						<div
@@ -737,7 +739,25 @@ export const NativeTooltip: React.FC<NativeTooltipProps> = ({
 							)}
 						>
 							{title}
-							{showArrow && <span className='text-okr-dark MuiTooltip-arrow' ref={arrowRef} />}
+							{showArrow && (
+								<span
+									ref={arrowRef}
+									data-tooltip-arrow='true'
+									style={{
+										position: 'absolute',
+										width: 8,
+										height: 8,
+										background: 'inherit',
+										transform: 'rotate(45deg)',
+										left: middlewareData.arrow?.x != null ? middlewareData.arrow.x : '',
+										top: middlewareData.arrow?.y != null ? middlewareData.arrow.y : '',
+										...(actualPlacement.startsWith('top') ? { bottom: -4 } : {}),
+										...(actualPlacement.startsWith('bottom') ? { top: -4 } : {}),
+										...(actualPlacement.startsWith('left') ? { right: -4 } : {}),
+										...(actualPlacement.startsWith('right') ? { left: -4 } : {}),
+									}}
+								/>
+							)}
 						</div>
 					</div>,
 					document.body

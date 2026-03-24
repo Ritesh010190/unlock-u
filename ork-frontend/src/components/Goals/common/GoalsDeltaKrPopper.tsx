@@ -2,9 +2,9 @@ import * as React from 'react';
 import { Fragment, useState } from 'react';
 import { NativePopper, NativeTooltip } from '../utils/NativeMui';
 import { useClickAway } from '../hooks/useClickAway';
-import { ProgressUpArrow } from '../../../config/svg/ArrowSvg';
-import { RecentRedIcon } from '../../../config/svg/CommonSvg';
-import { getUserName, getRandomColor, getRandomBackgroundColor } from '../../../config/utils';
+import { ProgressUpArrow } from '../assets/icons/ArrowSvg';
+import { RecentRedIcon } from '../assets/icons/CommonSvg';
+import { getUserName, getRandomColor, getRandomBackgroundColor } from '../utils/goalUtils';
 
 const DeltaKrPopper: React.FC<any> = (props: any) => {
 	const { recentContribution } = props;
@@ -42,7 +42,7 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 				</span>
 			</div>
 			<NativePopper
-				className='okr-filter alignmentmap-filter-list deltaKr recent-contribution'
+				className='w-[208px] mt-2 z-[9] alignmentmap-filter-list deltaKr recent-contribution'
 				open={openFilter}
 				anchorEl={anchorEl}
 				placement='bottom-end'

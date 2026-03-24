@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 // import { OKRButton } from '../../../Common/OKRButton';
-// import { DeleteIcon } from '../../../../config/svg/CommonSvg';
-// import { CheckedIcon, BorderCheckboxIcon } from '../../../../config/svg/formElementIcons';
-// import { CancelIcon, TickIcon } from '../../../../config/svg/Action';
+// import { DeleteIcon } from '../../assets/icons/CommonSvg';
+// import { CheckedIcon, BorderCheckboxIcon } from '../../assets/icons/formElementIcons';
+// import { CancelIcon, TickIcon } from '../../assets/icons/Action';
 // import { NoRecord } from '../NoRecord';
-import NotesImg from '../../../../images/no-found-notes.svg';
+import NotesImg from '../../assets/images/no-found-notes.svg';
 import AlertDialog from '../../common/GoalsDialog';
 import {
 	getCurrentUserDetails,
@@ -18,11 +18,11 @@ import {
 	checkUnSavePopUpVisible,
 	getGlobalTaskListDueDate,
 	checkIsInitialListCall,
-} from '../../../../config/utils';
+} from '../../utils/goalUtils';
 // import { AddText } from '../AddText';
-// import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
-import { Enums } from '../../../../config/enums';
-import { CreateTask } from '../../../GlobalTask/CreateTask';
+// import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../utils/storage';
+import { Enums } from '../../config/enums';
+import { CreateTask } from '../../bridges/CreateTask';
 import '../../../../styles/pages/drawer/krTaskDrawer.scss';
 import {
 	completedGlobalTask,
@@ -34,9 +34,9 @@ import {
 } from '../../../../action/globalTask';
 import { useDispatch, useSelector } from 'react-redux';
 import moment from 'moment';
-import { TaskList } from '../../../GlobalTask/TaskList';
+import { TaskList } from '../../bridges/TaskList';
 import LinearLoader from '../../common/GoalsLoader';
-import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import { AnimatedIcon } from '../../bridges/AnimatedIcon';
 import { updateTask } from '../../../../action/myGoal';
 import { useSnackbar } from 'notistack';
 

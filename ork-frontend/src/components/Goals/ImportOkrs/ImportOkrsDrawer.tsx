@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { OKRDrawer } from '../common/GoalsDrawer';
 import { ImportOKR } from '.';
 import AlertDialog from '../common/GoalsDialog';
-import { getLocalStorageItem } from '../../../services/StorageService';
-import { getUserDetails } from '../../../config/utils';
+import { getLocalStorageItem } from '../utils/storage';
+import { getUserDetails } from '../utils/goalUtils';
 
 export const ImportOkrsDrawer: React.FC<any> = (props) => {
 	const { t, openImportDrawer, loader, isAnyDrawerOpened, setTabValue, fromCreateImport, appDrawerInfo } = props;

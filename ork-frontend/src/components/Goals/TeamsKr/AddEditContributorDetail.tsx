@@ -3,7 +3,7 @@ import '../style.scss';
 import { OKRDrawer } from '../common/GoalsDrawer';
 import { AddContributorDetail } from '../KeyResult/AddContributorDetail';
 import moment from 'moment';
-import { Enums } from '../../../config/enums';
+import { Enums } from '../config/enums';
 import AlertDialog from '../common/GoalsDialog';
 
 export const AddEditContributorDetail: React.FC<any> = (props) => {

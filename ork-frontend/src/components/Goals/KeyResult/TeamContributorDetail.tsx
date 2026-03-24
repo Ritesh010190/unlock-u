@@ -1,6 +1,6 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { OKRButton } from '../common/GoalsButton';
-import { Enums } from '../../../config/enums';
+import { Enums } from '../config/enums';
 import '../style.scss';
 
 export const TeamContributorDetail: React.FC<any> = (props) => {

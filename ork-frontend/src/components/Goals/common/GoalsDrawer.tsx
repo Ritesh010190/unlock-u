@@ -1,13 +1,13 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { OKRButton } from './GoalsButton';
-import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
+import { RightArrowIcon } from '../assets/icons/ArrowSvg';
 import LinearLoader from './GoalsLoader';
-import { DrawerTransitionSetting } from '../../../config/utils';
+import { DrawerTransitionSetting } from '../utils/goalUtils';
 import { CallOutTooltip } from './GoalsCallOutTooltip';
 import { useTranslation } from 'react-i18next';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem } from '../utils/storage';
 import { defaultCalloutProps } from '../../../config/constant';
-import { DefaultIcon } from '../../../config/svg/CommonSvg';
+import { DefaultIcon } from '../assets/icons/CommonSvg';
 
 interface TransitionDurationProps {
 	enter?: number;
@@ -177,7 +177,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 					className='h-full flex flex-col outline-none bg-white shadow-2xl'
 				>
 					<button
-						className='drawer-close-btn border-0 bg-transparent cursor-pointer'
+						className='drawer-close-btn cursor-pointer'
 						id='drawer-close-btn'
 						onClick={handleDrawerClose}
 						type='button'

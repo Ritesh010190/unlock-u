@@ -1,12 +1,12 @@
 import React, { useState, useEffect, Fragment, useCallback } from 'react';
 import { NativeTabs as Tabs, NativeTab as Tab, NativeTooltip as Tooltip } from './utils/NativeMui';
 import { useClickAway } from './hooks/useClickAway';
-import { SearchIcon, LinkDeleteIcon, SearchBlueIcon, LinkTeamIcon } from '../../config/svg/CommonSvg';
-import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
+import { SearchIcon, LinkDeleteIcon, SearchBlueIcon, LinkTeamIcon } from './assets/icons/CommonSvg';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from './utils/goalUtils';
 import _ from 'lodash';
-import { Enums } from '../../config/enums';
+import { Enums } from './config/enums';
 import { NoSearchRecord } from './common/GoalsNoSearchRecord';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem } from './utils/storage';
 import { OKRButton } from './common/GoalsButton';
 
 export const LinkObjectivePopover: React.FC<any> = (props) => {

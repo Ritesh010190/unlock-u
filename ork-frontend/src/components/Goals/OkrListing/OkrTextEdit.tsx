@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { OKRButton } from '../common/GoalsButton';
-import { CancelIcon, TickIcon } from '../../../config/svg/Action';
+import { CancelIcon, TickIcon } from '../assets/icons/Action';
 import { useDispatch } from 'react-redux';
 import { setOkrCreationInProgress } from '../../../action/common';
 import { useClickAway } from '../hooks/useClickAway';

@@ -1,0 +1,17 @@
+// Goals-local SCSS tokens — literal copies of only the variables Goals actually uses.
+// This file replaces the hard dependency on ../../styles/sass-utils/variables
+// so that Goals/style.scss can be imported independently of the global SCSS tree.
+
+$color-primary1: #0664b1;
+$color-primary2: #292929;
+$color-white: #ffffff;
+$color-hover: #efefef;
+$color-input-field: #a1abb9;
+$color-expanded-tiles: #d5e7fd;
+$color-keyword-highlighter: #cb00ff;
+$font-size-h6: 12px;
+$font-size-h5: 14px;
+$font-weight-bold: 700;
+
+// Mixin-only import (no variables, no conflicts with global SCSS)
+@import '../../../styles/sass-utils/mixins';

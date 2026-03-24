@@ -1,8 +1,9 @@
 import React from 'react';
+import DOMPurify from 'dompurify';
 import { useTranslation } from 'react-i18next';
-import { DrawerTransitionSetting } from '../../../config/utils';
-import { AdminAlertUnsavedIcon } from '../../../config/svg/CommonSvgIcon';
-import { ErrorIcon } from '../../../config/svg/formElementIcons';
+import { DrawerTransitionSetting } from '../utils/goalUtils';
+import { AdminAlertUnsavedIcon } from '../assets/icons/CommonSvgIcon';
+import { ErrorIcon } from '../assets/icons/formElementIcons';
 
 export const DialogComponent: React.FC<any> = (props: any) => {
 	const {
@@ -91,7 +92,7 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 						<p
 							className='text-okr-base text-okr-secondary1 pb-8 m-0'
 							id='alert-dialog-slide-description'
-							dangerouslySetInnerHTML={{ __html: message }}
+							dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(message) }}
 						/>
 					) : module === 'threeButtons' ? (
 						<div className='three-buttons-dialog'>

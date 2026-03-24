@@ -6,7 +6,7 @@ import {
 	NativeTooltip as Tooltip,
 } from '../utils/NativeMui';
 import { OKRButton } from '../common/GoalsButton';
-import { AlertInfoIcon, DeleteIcon, EditIcon, ExternalContributorIcon, SortIcon } from '../../../config/svg/CommonSvg';
+import { AlertInfoIcon, DeleteIcon, EditIcon, ExternalContributorIcon, SortIcon } from '../assets/icons/CommonSvg';
 import { UserAvatarGroup } from '../common/GoalsUserAvatarGroup';
 import {
 	abbreviateNumber,
@@ -17,13 +17,13 @@ import {
 	getRandomColor,
 	getUserDetails,
 	getUserName,
-} from '../../../config/utils';
-import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
-import { getLocalStorageItem } from '../../../services/StorageService';
+} from '../utils/goalUtils';
+import { NumbersIcon, PercentageIcon } from '../assets/icons/MyGoalSvg';
+import { getLocalStorageItem } from '../utils/storage';
 import '../../../styles/pages/drawer/contributorsListPanel.scss';
-import { ErrorIcon } from '../../../config/svg/formElementIcons';
-import { Enums } from '../../../config/enums';
-import { checkNumber } from '../../../config/utils';
+import { ErrorIcon } from '../assets/icons/formElementIcons';
+import { Enums } from '../config/enums';
+import { checkNumber } from '../utils/goalUtils';
 import AlertDialog from '../common/GoalsDialog';
 import { cn } from '../utils/cn';
 
@@ -268,40 +268,40 @@ export const KrContributorList: React.FC<any> = (props) => {
 						</div>
 						{filteredConList && filteredConList.length ? (
 							<div
-								className={cn('kr-contributor-listing', isGroupTarget && 'group-contributor-listing')}
+								className={cn('animate-[fade-in_1.1s]', isGroupTarget && 'group-contributor-listing')}
 								onClick={() => {}}
 							>
 								<div className='kr-contributor-list-head'>
 									<ul>
-										<li className='user-col1'>
+										<li className='w-[40%] pr-0'>
 											<p
 												className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 												onClick={(e) => sortContributorsList(e, 'firstName')}
 											>
-												<span className='sortable-label'>
+												<span className='flex items-center'>
 													<span className='txt-wrap'>{t('nameLabel')}</span> <SortIcon />
 												</span>
 											</p>
 										</li>
 										{isGroupTarget ? null : (
-											<li className='user-col2'>
+											<li className='w-[33%]'>
 												<p
 													className={sortingColumn === 'targetValue' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 													onClick={(e) => sortContributorsList(e, 'targetValue')}
 												>
-													<span className='sortable-label'>
+													<span className='flex items-center'>
 														<span className='txt-wrap'>{t('startTarget')}</span>
 														<SortIcon />
 													</span>
 												</p>
 											</li>
 										)}
-										<li className='user-col3'>
+										<li className='w-[20%]'>
 											<p
 												className={sortingColumn === 'dueDate' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 												onClick={(e) => sortContributorsList(e, 'dueDate')}
 											>
-												<span className='sortable-label'>
+												<span className='flex items-center'>
 													<span className='txt-wrap'>{t('dueDate')}</span>
 													<SortIcon />
 												</span>
@@ -315,12 +315,12 @@ export const KrContributorList: React.FC<any> = (props) => {
 										filteredConList.map((item: any, itemIndex: number) => (
 											<div
 												key={item.employeeId}
-												className='kr-contributor-list-row'
+												className='transition-all hover:bg-okr-hover hover:shadow-[0px_10px_30px_rgba(41,41,41,0.2)]'
 												id={`kr-contributor-list-${item.employeeId}`}
 											>
 												<div className={cn('contributor-expand-collapse-view', item.isActive === false && 'disabled')}>
 													<ul>
-														<li className='user-col1'>
+														<li className='w-[40%] pr-0'>
 															<div className='user-info'>
 																{item.isActive === false ? (
 																	<Tooltip
@@ -462,7 +462,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 															</div>
 														</li>
 														{isGroupTarget ? null : (
-															<li className='user-col2'>
+															<li className='w-[33%]'>
 																{/* added assign target input field start here*/}
 																<div className='manage-contributor-metric-field'>
 																	<div className='kr-metrics-fileds kr-metrics-full-width'>
@@ -541,7 +541,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 														</Tooltip> */}
 															</li>
 														)}
-														<li className='user-col3'>
+														<li className='w-[20%]'>
 															<div className='date'>
 																<p>{getMonthDate(item?.dueDate || objectiveEndDate)}</p>
 																<h6>

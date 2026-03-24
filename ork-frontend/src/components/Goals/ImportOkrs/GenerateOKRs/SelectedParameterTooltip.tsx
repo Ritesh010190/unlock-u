@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { NativePopper as Popper, NativeTooltip as Tooltip } from '../../utils/NativeMui';
 
 import { OKRButton } from '../../common/GoalsButton';
-import { ReportsTooltipIcon } from '../../../../config/svg/CommonSvgIcon';
+import { ReportsTooltipIcon } from '../../assets/icons/CommonSvgIcon';
 import { useClickAway } from '../../hooks/useClickAway';
 
 export const SelectedParameterTooltip: React.FC<any> = (props) => {

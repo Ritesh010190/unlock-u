@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { getUserDetails } from '../../../config/utils';
+import { getUserDetails } from '../utils/goalUtils';
 import { ImportList } from './ImportList';
 
 export const MyOkrs: React.FC<any> = (props) => {

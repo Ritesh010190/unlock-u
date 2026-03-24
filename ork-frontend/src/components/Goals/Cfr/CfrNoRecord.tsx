@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import { AnimatedIcon } from '../bridges/AnimatedIcon';
 
 export const CfrNoRecord: React.FC<any> = (props) => {
 	const { noRecordHead, noRecordMsg, noRecordImg, noImgWidth } = props;

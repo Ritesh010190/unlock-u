@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import NoDataImg from '../../../images/search-no-colleagues.svg';
+import { AnimatedIcon } from '../bridges/AnimatedIcon';
+import NoDataImg from '../assets/images/search-no-colleagues.svg';
 
 export const NoRecord: React.FC<any> = (props) => {
 	const { t } = useTranslation();

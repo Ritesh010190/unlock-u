@@ -4,13 +4,13 @@ import clone from 'clone';
 import { useSnackbar } from 'notistack';
 import { OkrListingHead } from './OkrListHead';
 import { DurationCycleDetailProps } from '../dataTypes';
-import { CreateObjective } from '../../OkrAction/CreateAlignOkr/CreateObjective';
+import { CreateObjective } from '../bridges/CreateObjective';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { NoListFound } from '../NoListFound';
-import WelcomeImage from '../../../images/my-goal-bg.svg';
+import WelcomeImage from '../assets/images/my-goal-bg.svg';
 import { ObjectiveList } from './ObjectiveList';
-import { Enums } from '../../../config/enums';
-import { SearchUserPopover } from '../../Common/SearchUserPopover';
+import { Enums } from '../config/enums';
+import { SearchUserPopover } from '../bridges/SearchUserPopover';
 import AlertDialog from '../common/GoalsDialog';
 import {
 	getFullName,
@@ -21,33 +21,33 @@ import {
 	GAevent,
 	isTrialVersion,
 	checkSupportPermission,
-} from '../../../config/utils';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { AddIconSvg, GenerateOKRColorIcon, LockIcon, StrategicObjColorIcon } from '../../../config/svg/CommonSvg';
-import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
-import PersonalFeedbackMenu from '../../PersonalFeedback';
-import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
+} from '../utils/goalUtils';
+import { AnimatedIcon } from '../bridges/AnimatedIcon';
+import { AddIconSvg, GenerateOKRColorIcon, LockIcon, StrategicObjColorIcon } from '../assets/icons/CommonSvg';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../utils/storage';
+import PersonalFeedbackMenu from '../bridges/PersonalFeedback';
+import { CreateAlignOkr } from '../bridges/CreateAlignOkr';
 //import './style.scss';
 import { CommonMessages } from '../common/GoalsCommonMessages';
-import Feedback from '../../Feedback';
+import Feedback from '../bridges/Feedback';
 import { OkrListingTabs, OkrTabPanel } from './OkrListingTabs';
-import { Dashboard } from '../../Dashboard';
+import { Dashboard } from '../bridges/Dashboard';
 import { OkrCard } from '../OkrCard';
 import { DirectReportCard } from '../DirectReportCard';
-import { HOME, USER_VIEW } from '../../../config/app-url';
-import { BecomeContributor } from '../../Common/assignment/BecomeContributor';
+import { HOME, USER_VIEW } from '../config/routes';
+import { BecomeContributor } from '../bridges/BecomeContributor';
 import { checkPermission } from '../../../config/rolePermission';
-import { createOkrs, supportModuleAlignGoals, supportModuleAlignOkr } from '../../Admin/AdminConstant';
+import { createOkrs, supportModuleAlignGoals, supportModuleAlignOkr } from '../bridges/AdminConstant';
 import { WeeklyCheckIns } from '../WeeklyCheckIns';
 import OrganisationChart from '../OrganisationChart';
-import { AlignObjectiveIcon, ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
+import { AlignObjectiveIcon, ImportOkrsIcon, ObjectiveIcon } from '../assets/icons/MyGoalSvg';
 import { OKRButton } from '../common/GoalsButton';
-import noRecordFound from '../../../images/search-placeholder.svg';
-import { BackArrow, BigBackArrowIcon, RightArrowIcon } from '../../../config/svg/GlobalSvg';
+import noRecordFound from '../assets/images/search-placeholder.svg';
+import { BackArrow, BigBackArrowIcon, RightArrowIcon } from '../assets/icons/GlobalSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateRecognition } from '../../../action/myGoal';
-import Header from '../../../containers/Header';
-import { StrategicObjectives } from '../../StrategicObjectives';
+import Header from '../bridges/Header';
+import { StrategicObjectives } from '../bridges/StrategicObjectives';
 
 import {
 	currentDashboardTabForSO,
@@ -56,20 +56,20 @@ import {
 	setOkrCreationInProgress,
 	showOnCreatePopup,
 } from '../../../action/common';
-import { AlignmentRoot } from '../../Aligment';
+import { AlignmentRoot } from '../bridges/Alignment';
 import { openSoCreateDrawer } from '../../../action/strategicObjective';
 import { GenerateKrDrawer } from '../ImportOkrs/GenerateKrDrawer';
 import { ImportOkrsDrawer } from '../ImportOkrs/ImportOkrsDrawer';
-import { OkrStatusFilter } from '../../Common/OkrStatusFilter';
+import { OkrStatusFilter } from '../bridges/OkrStatusFilter';
 import '../../../styles/pages/okr-listing/okr-listing.scss';
-import { PerformanceGoals } from '../../PerformanceGoals';
-import { PerformanceTeamGoals } from '../../PerformanceGoals/PerformanceTeamGoals';
+import { PerformanceGoals } from '../bridges/PerformanceGoals';
+import { PerformanceTeamGoals } from '../bridges/PerformanceTeamGoals';
 import { getGoalCycleSelectorApi } from '../../../action/adminSettings';
 import { PeopleProgress } from '../PeopleProgress';
-import { KpiOverallProgress } from '../../Kpi/OverallProgress';
-import { MyKpis } from '../../Kpi/MyKpi';
-import { MyProgress } from '../../Kpi/MyProgress';
-import { KpiPeopleProgress } from '../../Kpi/KpiPeopleProgress';
+import { KpiOverallProgress } from '../bridges/KpiOverallProgress';
+import { MyKpis } from '../bridges/MyKpis';
+import { MyProgress } from '../bridges/MyProgress';
+import { KpiPeopleProgress } from '../bridges/KpiPeopleProgress';
 import { resetKpiFilters, setKpiListReload } from '../../../action/MyKpis';
 
 export const OkrListing: React.FC<any> = (props) => {
@@ -1480,7 +1480,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			if (selected.isLeaderClicked === true) {
 				setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
 				props.resetOkr();
-				props.history.push(USER_VIEW);
+				void (props.navigate ? props.navigate(USER_VIEW) : props.history?.push(USER_VIEW));
 				props.updateRoute(USER_VIEW);
 			} else {
 				if (selected[0]?.searchType && selected[0]?.searchType === 2) {
@@ -1488,12 +1488,12 @@ export const OkrListing: React.FC<any> = (props) => {
 					setLocalStorageItem('currentSearchedTeamId', JSON.stringify(selected[0].organisationId));
 					setLocalStorageItem('currentSearchedTeamData', JSON.stringify(selected[0]));
 					props.resetOkr();
-					props.history.push(HOME);
+					void (props.navigate ? props.navigate(HOME) : props.history?.push(HOME));
 					props.updateRoute(HOME);
 				} else {
 					setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
 					props.resetOkr();
-					props.history.push(USER_VIEW);
+					void (props.navigate ? props.navigate(USER_VIEW) : props.history?.push(USER_VIEW));
 					props.updateRoute(USER_VIEW);
 				}
 			}
@@ -2397,7 +2397,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								{...props}
 							/>
 							{/* {!showAddGoal && isFutureCycle !== true && tabValue === 2 && (
-								<div className='goal-okr-filter alignment-map-filter header-filter'>
+								<div className='alignment-map-filter header-filter'>
 									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 								</div>
 							)} */}

@@ -1,10 +1,10 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { OKRButton } from '../common/GoalsButton';
-import { Enums } from '../../../config/enums';
+import { Enums } from '../config/enums';
 import '../style.scss';
 import { OKRDrawer } from '../common/GoalsDrawer';
 import AlertDialog from '../common/GoalsDialog';
-import { ErrorIcon } from '../../../config/svg/formElementIcons';
+import { ErrorIcon } from '../assets/icons/formElementIcons';
 
 export const TeamContributorDetail: React.FC<any> = (props) => {
 	const {

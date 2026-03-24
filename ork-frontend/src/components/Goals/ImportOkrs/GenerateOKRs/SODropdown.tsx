@@ -2,7 +2,7 @@ import React from 'react';
 import { NativeTooltip as Tooltip } from '../../utils/NativeMui';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../common/GoalsButton';
-import { BottomArrowIcon, CalendarIcon } from '../../../../config/svg/CommonSvgIcon';
+import { BottomArrowIcon, CalendarIcon } from '../../assets/icons/CommonSvgIcon';
 import { useClickAway } from '../../hooks/useClickAway';
 
 export const SODropdown: React.FC<any> = (props: any) => {

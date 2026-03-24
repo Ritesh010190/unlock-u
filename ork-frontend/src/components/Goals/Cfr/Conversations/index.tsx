@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CfrNoRecord } from '../CfrNoRecord';
-import ConversationImg from '../../../../images/no-found-conversation.svg';
+import ConversationImg from '../../assets/images/no-found-conversation.svg';
 import { NativeChip as Chip, NativeTooltip as Tooltip } from '../../utils/NativeMui';
 import { OKRButton } from '../../common/GoalsButton';
-import { CommentIcon, KebabIcon, LikeFilledIcon, LikeIcon } from '../../../../config/svg/CommonSvg';
+import { CommentIcon, KebabIcon, LikeFilledIcon, LikeIcon } from '../../assets/icons/CommonSvg';
 import { PopperMenu } from '../../common/GoalsPopperMenu';
-import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvgIcon';
+import { DeleteIcon, EditIcon } from '../../assets/icons/CommonSvgIcon';
 import { ReadMore } from '../ReadMore';
 import { AddText } from '../AddText';
 import { useSnackbar } from 'notistack';
-import { Enums } from '../../../../config/enums';
+import { Enums } from '../../config/enums';
 import {
 	getCurrentUserDetails,
 	getRandomBackgroundColor,
@@ -20,16 +20,16 @@ import {
 	getUserName,
 	GAevent,
 	isTrialVersion,
-} from '../../../../config/utils';
+} from '../../utils/goalUtils';
 import { EditConversations } from './EditConversations';
 import AlertDialog from '../../common/GoalsDialog';
-import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
-import { CreateComment } from '../../../Recognize/RecognizeListing/CreateComment';
-import CkEditor from '../../../Common/CkEditor/CkEditor';
-import { AnimatedIcon } from '../../../Common/AnimatedIcon';
-import LikeImg from '../../../../images/Like.svg';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../utils/storage';
+import { CreateComment } from '../../bridges/CreateComment';
+import CkEditor from '../../bridges/CkEditor';
+import { AnimatedIcon } from '../../bridges/AnimatedIcon';
+import LikeImg from '../../assets/images/Like.svg';
 import { ReplyList } from '../ReplyListing/ReplyList';
-import { ReplyArrow } from '../../../../config/svg/ArrowSvg';
+import { ReplyArrow } from '../../assets/icons/ArrowSvg';
 
 export const Conversations: React.FC<any> = (props) => {
 	const {

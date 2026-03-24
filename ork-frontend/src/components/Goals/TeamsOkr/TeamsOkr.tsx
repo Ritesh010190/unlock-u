@@ -1,12 +1,12 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import noRecordFound from '../../../images/search-placeholder.svg';
+import noRecordFound from '../assets/images/search-placeholder.svg';
 import { NativeTooltip as Tooltip } from '../utils/NativeMui';
-import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
-import { EditTreeIcon } from '../../../config/svg/CommonSvg';
+import { getUserName, getRandomBackgroundColor, getRandomColor } from '../utils/goalUtils';
+import { EditTreeIcon } from '../assets/icons/CommonSvg';
 import { useClickAway } from '../hooks/useClickAway';
 import AlertDialog from '../common/GoalsDialog';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { AnimatedIcon } from '../bridges/AnimatedIcon';
+import { getLocalStorageItem } from '../utils/storage';
 import { NoSearchRecord } from '../common/GoalsNoSearchRecord';
 
 export const TeamsOkr: React.FC<any> = (props) => {

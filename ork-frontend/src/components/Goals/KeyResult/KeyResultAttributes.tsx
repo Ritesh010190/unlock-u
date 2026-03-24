@@ -13,8 +13,8 @@ import {
 	getUserName,
 	GAevent,
 	isTrialVersion,
-} from '../../../config/utils';
-import { Enums } from '../../../config/enums';
+} from '../utils/goalUtils';
+import { Enums } from '../config/enums';
 import { OKRButton } from '../common/GoalsButton';
 import '../style.scss';
 import {
@@ -25,22 +25,22 @@ import {
 	YenIcon,
 	PercentageIcon,
 	NumbersIcon,
-} from '../../../config/svg/MyGoalSvg';
+} from '../assets/icons/MyGoalSvg';
 import AlertDialog from '../common/GoalsDialog';
-import { AddIconSvg, AspirationalIcon, CommittedIcon, EditIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, AspirationalIcon, CommittedIcon, EditIcon } from '../assets/icons/CommonSvg';
 import { NumberFormatComponent } from '../common/GoalsNumberFormat';
 import { CallOutTooltip } from '../common/GoalsCallOutTooltip';
-import { AssignContributors } from '../../Common/assignment/AssignContributors';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { AssignContributors } from '../bridges/AssignContributors';
+import { getLocalStorageItem } from '../utils/storage';
 import { calloutsDataForKeyResult, defaultCalloutProps } from '../../../config/constant';
 import { checkPermission } from '../../../config/rolePermission';
-import { assignOkr } from '../../Admin/AdminConstant';
-import { ErrorIcon } from '../../../config/svg/formElementIcons';
-import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
-import { KrWeight } from '../../Common/KrWeight';
+import { assignOkr } from '../bridges/AdminConstant';
+import { ErrorIcon } from '../assets/icons/formElementIcons';
+import ReactDateRangePicker from '../bridges/ReactDateRangePicker';
+import { KrWeight } from '../bridges/KrWeight';
 import { KrConfidence } from '../common/GoalsKrConfidence';
-import { WeeklyTrendDetails } from '../../Common/WeeklyTrendDetails';
-import { KababIcon } from '../../../config/svg/CommonSvgIcon';
+import { WeeklyTrendDetails } from '../bridges/WeeklyTrendDetails';
+import { KababIcon } from '../assets/icons/CommonSvgIcon';
 import { InformationMessage } from '../common/GoalsInformationMessage';
 import { useClickAway } from '../hooks/useClickAway';
 
@@ -1093,7 +1093,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											/>
 										);
 									})}
-									<Popper className='popper-menu-list' open={openMenu} anchorEl={anchorEl} transition placement='right'>
+									<Popper className='min-w-[13.375em]' open={openMenu} anchorEl={anchorEl} transition placement='right'>
 										{({ TransitionProps }: any) => (
 											<Grow {...TransitionProps}>
 												<Paper>
@@ -1406,8 +1406,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												keyAttribute.isDefaultGoalKey || isLocked ? 'disabled-virtual' : ''
 											}`}
 										>
-											<div className='kr-assign-contributor assignee-data'>
-												<div className='assign-contributor-label'>
+											<div className='assignee-data'>
+												<div className='flex items-center justify-between pb-2'>
 													<div className='flex items-center'>
 														<Fragment>
 															<OKRButton
@@ -1500,8 +1500,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													isLocked={isLocked}
 												/>
 											) : (
-												<div className='kr-assign-contributor assignee-data'>
-													<div className='assign-contributor-label'>
+												<div className='assignee-data'>
+													<div className='flex items-center justify-between pb-2'>
 														<div className='flex items-center'>
 															<Fragment>
 																<OKRButton

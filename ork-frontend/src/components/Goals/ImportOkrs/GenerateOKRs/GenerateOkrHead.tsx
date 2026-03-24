@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NativeCollapse as Collapse, NativeTooltip as Tooltip } from '../../utils/NativeMui';
-import { TeamsIcon } from '../../../../config/svg/formElementIcons';
+import { TeamsIcon } from '../../assets/icons/formElementIcons';
 import {
 	AddIconSvg,
 	DashIcon,
@@ -9,7 +9,7 @@ import {
 	DesignationIcon,
 	SearchIcon,
 	StrategicObjIcon,
-} from '../../../../config/svg/CommonSvg';
+} from '../../assets/icons/CommonSvg';
 import { OKRButton } from '../../common/GoalsButton';
 import { SODropdown } from './SODropdown';
 

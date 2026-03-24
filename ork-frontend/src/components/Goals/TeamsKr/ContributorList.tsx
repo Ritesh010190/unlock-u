@@ -12,26 +12,26 @@ import {
 	formatDate,
 	abbreviateNumber,
 	getCurrentQuarterAndYear,
-} from '../../../config/utils';
+} from '../utils/goalUtils';
 import {
 	AddIconSvg,
 	AlertInfoIcon,
 	DeleteIcon,
 	EditIcon,
 	ExternalContributorIcon,
-} from '../../../config/svg/CommonSvg';
-import { Enums } from '../../../config/enums';
+} from '../assets/icons/CommonSvg';
+import { Enums } from '../config/enums';
 import { NumberFormatComponent } from '../common/GoalsNumberFormat';
-import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
+import { NumbersIcon, PercentageIcon } from '../assets/icons/MyGoalSvg';
 import moment from 'moment';
 import { OKRDrawer } from '../common/GoalsDrawer';
 import { OKRButton } from '../common/GoalsButton';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem } from '../utils/storage';
 import AlertDialog from '../common/GoalsDialog';
-import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
+import ReactDateRangePicker from '../bridges/ReactDateRangePicker';
 import '../../../styles/pages/drawer/assignTargetPanel.scss';
-import { CancelIcon } from '../../../config/svg/Action';
-import { ErrorIcon } from '../../../config/svg/formElementIcons';
+import { CancelIcon } from '../assets/icons/Action';
+import { ErrorIcon } from '../assets/icons/formElementIcons';
 
 export const ContributorList: React.FC<any> = (props) => {
 	const {
@@ -498,20 +498,20 @@ export const ContributorList: React.FC<any> = (props) => {
 											)}
 										</div>
 										<div
-											className={`kr-contributor-listing ${isGroupTarget ? 'group-contributor-listing' : ''}`}
+											className={`animate-[fade-in_1.1s] ${isGroupTarget ? 'group-contributor-listing' : ''}`}
 											onClick={() => {}}
 										>
 											<div className='kr-contributor-list-head'>
 												<ul>
-													<li className='user-col1'>
+													<li className='w-[40%] pr-0'>
 														<span className='text-okr-h6'>{t('nameLabel')}</span>
 													</li>
 													{isGroupTarget ? null : (
-														<li className='user-col2'>
+														<li className='w-[33%]'>
 															<span className='text-okr-h6'>{t('startTarget')}</span>
 														</li>
 													)}
-													<li className='user-col3'>
+													<li className='w-[20%]'>
 														<span className='text-okr-h6'>{t('dueDate')}</span>
 													</li>
 												</ul>
@@ -521,12 +521,12 @@ export const ContributorList: React.FC<any> = (props) => {
 												{selectedUsersData.length > 0 &&
 													selectedUsersData.map((selectedUser: any, index: number) => (
 														<div
-															className={`kr-contributor-list-row ${selectedUser.isActive === false ? 'disabled' : ''}`}
+															className={`transition-all hover:bg-okr-hover hover:shadow-[0px_10px_30px_rgba(41,41,41,0.2)] ${selectedUser.isActive === false ? 'disabled' : ''}`}
 															id={`kr-contributors-list-${selectedUser.employeeId}`}
 														>
 															<div>
 																<ul>
-																	<li className='user-col1' id={`kr-contributor-list-${selectedUser.employeeId}`}>
+																	<li className='w-[40%] pr-0' id={`kr-contributor-list-${selectedUser.employeeId}`}>
 																		<div className='user-info'>
 																			<div className='user-img' id={`kr-contributor-avatar-${selectedUser.employeeId}`}>
 																				{selectedUser.isActive === false ? (
@@ -710,7 +710,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																	</li>
 																	{isGroupTarget ? null : (
 																		<li
-																			className='user-col2'
+																			className='w-[33%]'
 																			ref={index === 0 ? inputRefstartTarget : inputRefstartTargetOther}
 																		>
 																			{/* added assign target input field start here*/}
@@ -744,7 +744,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																		</li>
 																	)}
 																	<li
-																		className='user-col3'
+																		className='w-[20%]'
 																		ref={index === 0 ? inputRefcommonDueDate : inputRefcommonDueDateOther}
 																	>
 																		<div className='set-timeline-area'>

@@ -3,11 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { NativeCheckbox as Checkbox, NativeChip as Chip, NativeTooltip as Tooltip } from '../utils/NativeMui';
 import { useClickAway } from '../hooks/useClickAway';
 import { OKRButton } from '../common/GoalsButton';
-import { DeleteIcon, LinkIcon, UnLinkIcon } from '../../../config/svg/CommonSvg';
-import { CheckedIcon, BorderCheckboxIcon } from '../../../config/svg/formElementIcons';
-import { CancelIcon, TickIcon } from '../../../config/svg/Action';
+import { DeleteIcon, LinkIcon, UnLinkIcon } from '../assets/icons/CommonSvg';
+import { CheckedIcon, BorderCheckboxIcon } from '../assets/icons/formElementIcons';
+import { CancelIcon, TickIcon } from '../assets/icons/Action';
 import { CfrNoRecord } from '../Cfr/CfrNoRecord';
-import NotesImg from '../../../images/no-found-notes.svg';
+import NotesImg from '../assets/images/no-found-notes.svg';
 import AlertDialog from '../common/GoalsDialog';
 import {
 	getCurrentUserDetails,
@@ -16,8 +16,8 @@ import {
 	getRandomColor,
 	getTime,
 	getUserName,
-} from '../../../config/utils';
-import { Enums } from '../../../config/enums';
+} from '../utils/goalUtils';
+import { Enums } from '../config/enums';
 import { useDispatch, useSelector } from 'react-redux';
 import { getKrListing } from '../../../action/myGoal';
 import _ from 'lodash';

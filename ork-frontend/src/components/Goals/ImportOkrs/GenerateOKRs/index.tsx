@@ -2,14 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GenerateOkrHead } from './GenerateOkrHead';
 import { GenerateOkrList } from './GenerateOkrList';
-import noRecordFound from '../../../../images/ChatLoader.svg';
-import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import noRecordFound from '../../assets/images/ChatLoader.svg';
+import { AnimatedIcon } from '../../bridges/AnimatedIcon';
 import { useDispatch } from 'react-redux';
 import { aiAddKeyResult, aiAddObjective, aiOkrData, generateMoreOkrData, getAiFilter } from '../../../../action/OkrAi';
-import { Enums } from '../../../../config/enums';
-import { getUserDetails } from '../../../../config/utils';
-import noGenerateOkr from '../../../../images/copy-import-previous-goal.svg';
-import noFound from '../../../../images/search-placeholder.svg';
+import { Enums } from '../../config/enums';
+import { getUserDetails } from '../../utils/goalUtils';
+import noGenerateOkr from '../../assets/images/copy-import-previous-goal.svg';
+import noFound from '../../assets/images/search-placeholder.svg';
 
 export const GenerateOKRs: React.FC<any> = (props) => {
 	const { mainTabSelected } = props;

@@ -1,13 +1,13 @@
 import React from 'react';
 import { NativeTooltip } from '../utils/NativeMui';
-import { minTwoDigits } from '../../../config/utils';
+import { minTwoDigits } from '../utils/goalUtils';
 
 type Color = 'inherit' | 'primary' | 'secondary' | 'default';
 
 interface GoalsButtonProps {
 	className?: string;
-	title?: React.ReactNode | String;
-	text?: React.ReactNode | String;
+	title?: React.ReactNode | string;
+	text?: React.ReactNode | string;
 	handleClick?: (event: any) => void;
 	disabled?: boolean;
 	icon?: React.ReactNode;
@@ -23,6 +23,7 @@ interface GoalsButtonProps {
 	disableRipple?: boolean;
 	wrapClassName?: string;
 	openTooltip?: boolean;
+	ariaLabel?: string;
 }
 
 export const GoalsButton: React.FC<GoalsButtonProps> = (props) => {
@@ -43,11 +44,12 @@ export const GoalsButton: React.FC<GoalsButtonProps> = (props) => {
 		tooltipPlacement,
 		wrapClassName,
 		openTooltip = false,
+		ariaLabel,
 	} = props;
 
 	const buttonElement = (
 		<button
-			className={`inline-flex items-center justify-center relative box-border bg-transparent cursor-pointer outline-none border-0 m-0 select-none align-middle appearance-none no-underline ${className || ''} ${
+			className={`inline-flex items-center justify-center relative box-border cursor-pointer outline-none select-none align-middle appearance-none no-underline ${className || ''} ${
 				disabled ? 'pointer-events-none opacity-50' : ''
 			}`}
 			onClick={disabled ? undefined : handleClick}
@@ -57,7 +59,7 @@ export const GoalsButton: React.FC<GoalsButtonProps> = (props) => {
 			onMouseLeave={handleLeave}
 			id={id || ''}
 			type='button'
-			aria-label='button'
+			aria-label={ariaLabel || (typeof text === 'string' ? text : undefined) || 'button'}
 		>
 			<span className='w-full flex items-center justify-center'>
 				<span className='icon'>{icon}</span> {text || ''}

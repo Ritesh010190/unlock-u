@@ -2,9 +2,9 @@ import { NativeTooltip as Tooltip } from '../utils/NativeMui';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NotesImg from '../../../images/no-direct-reportees.svg';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { Enums } from '../../../config/enums';
+import NotesImg from '../assets/images/no-direct-reportees.svg';
+import { AnimatedIcon } from '../bridges/AnimatedIcon';
+import { Enums } from '../config/enums';
 
 export const MembersList: React.FC<any> = (props) => {
 	const { directReportees, directReporteesLoaded, getUserName, handleUserClick } = props;

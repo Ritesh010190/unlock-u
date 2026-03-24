@@ -1,11 +1,11 @@
 import React, { Fragment, useState } from 'react';
 import { NativePopper as Popper, NativeGrow as Grow, NativePaper as Paper } from '../utils/NativeMui';
-import { KebabIcon, NudgeTeamIcon, ViewOkrIcon } from '../../../config/svg/CommonSvg';
+import { KebabIcon, NudgeTeamIcon, ViewOkrIcon } from '../assets/icons/CommonSvg';
 import { OKRButton } from '../common/GoalsButton';
-import Feedback from '../../Feedback';
-import { getUserDetails } from '../../../config/utils';
+import Feedback from '../bridges/Feedback';
+import { getUserDetails } from '../utils/goalUtils';
 import { checkPermission } from '../../../config/rolePermission';
-import { feedbackModule } from '../../Admin/AdminConstant';
+import { feedbackModule } from '../bridges/AdminConstant';
 import { useClickAway } from '../hooks/useClickAway';
 
 export const TeamsPopperMenu: React.FC<any> = (props) => {
@@ -45,7 +45,7 @@ export const TeamsPopperMenu: React.FC<any> = (props) => {
 				<></>
 			)}
 			<Popper
-				className='popper-menu-list okr-list-popper-menu'
+				className='min-w-[13.375em] okr-list-popper-menu'
 				open={openMenu}
 				anchorEl={anchorEl}
 				placement='bottom-end'

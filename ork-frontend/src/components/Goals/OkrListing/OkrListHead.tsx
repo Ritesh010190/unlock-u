@@ -1,17 +1,17 @@
 import React from 'react';
-import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
+import { RightArrowIcon } from '../assets/icons/ArrowSvg';
 //import './style.scss';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../common/GoalsButton';
-import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
+import { CreateAlignOkr } from '../bridges/CreateAlignOkr';
 import { checkPermission } from '../../../config/rolePermission';
-import { createOkrs } from '../../Admin/AdminConstant';
-import { SECRET_LOGIN } from '../../../config/app-url';
-import { clearLocalStorage, getLocalStorageItem } from '../../../services/StorageService';
-import { DownloadIcon } from '../../../config/svg/CommonSvg';
+import { createOkrs } from '../bridges/AdminConstant';
+import { SECRET_LOGIN } from '../config/routes';
+import { clearLocalStorage, getLocalStorageItem } from '../utils/storage';
+import { DownloadIcon } from '../assets/icons/CommonSvg';
 import { exportMyOkrReport } from '../../../action/common';
 import { useDispatch } from 'react-redux';
-import { getUserDetails } from '../../../config/utils';
+import { getUserDetails } from '../utils/goalUtils';
 
 export const OkrListingHead: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -19,7 +19,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 	const isAuthenticated = getLocalStorageItem('isAuthenticated');
 	if (!isAuthenticated) {
 		clearLocalStorage();
-		props.history.push(SECRET_LOGIN);
+		void (props.navigate ? props.navigate(SECRET_LOGIN) : props.history?.push(SECRET_LOGIN));
 	}
 	const {
 		showArchiveList,
@@ -98,7 +98,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 			</div>
 			<div className='okr-listing-head-right'>
 				{!showAddGoal && isFutureCycle !== true && (
-					<div className='goal-okr-filter alignment-map-filter'>
+					<div className='alignment-map-filter'>
 						{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 					</div>
 				)}

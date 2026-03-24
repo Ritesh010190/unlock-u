@@ -1,10 +1,10 @@
 import React, { Fragment, useState } from 'react';
-import { AddIconSvg, ProfileIcon } from '../../../config/svg/CommonSvg';
-import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
+import { AddIconSvg, ProfileIcon } from '../assets/icons/CommonSvg';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../utils/goalUtils';
 import { OKRButton } from './GoalsButton';
-import { ContributorsListPopover } from '../../Common/ContributorsListPopover';
+import { ContributorsListPopover } from '../bridges/ContributorsListPopover';
 import { checkPermission } from '../../../config/rolePermission';
-import { assignOkr } from '../../Admin/AdminConstant';
+import { assignOkr } from '../bridges/AdminConstant';
 
 interface ContributorDetailsProps {
 	employeeId: String | Number;
@@ -28,12 +28,18 @@ const GoalsAvatar: React.FC<{
 	children?: React.ReactNode;
 }> = ({ src, alt, className = '', style, children }) => {
 	return (
-		<div
+		// <div
+		// 	className={`w-[30px] h-[30px] rounded-full overflow-hidden flex items-center justify-center text-[11px] font-bold bg-okr-bg-info text-okr-tags border-2 border-white shrink-0 ${className}`}
+		// 	style={style}
+		// >
+		// 	{src ? <img src={src} alt={alt} className='w-full h-full object-cover' /> : children}
+		// </div>
+		<Avatar
 			className={`w-[30px] h-[30px] rounded-full overflow-hidden flex items-center justify-center text-[11px] font-bold bg-okr-bg-info text-okr-tags border-2 border-white shrink-0 ${className}`}
 			style={style}
-		>
-			{src ? <img src={src} alt={alt} className='w-full h-full object-cover' /> : children}
-		</div>
+			src={src}
+			alt={alt}
+		/>
 	);
 };
 
@@ -185,17 +191,13 @@ export const UserAvatarGroup: React.FC<any> = (props) => {
 									) : (
 										<GoalsAvatar
 											key={`av-${item.employeeId}-${idx}`}
-											className={
-												contributorDetails.length <= 10 ? 'removeBlue' : avatarClassName || ''
-											}
-											src={(item.imagePath || item.image || '') || undefined}
+											className={contributorDetails.length <= 10 ? 'removeBlue' : avatarClassName || ''}
+											src={item.imagePath || item.image || '' || undefined}
 											alt={`${item.firstName} ${item.lastName}`}
 											style={
 												!(item.imagePath || item.image)
 													? {
-															backgroundColor: getRandomBackgroundColor(
-																(item as any).backGroundColorCode
-															),
+															backgroundColor: getRandomBackgroundColor((item as any).backGroundColorCode),
 															color: getRandomColor((item as any).colorCode),
 													  }
 													: undefined

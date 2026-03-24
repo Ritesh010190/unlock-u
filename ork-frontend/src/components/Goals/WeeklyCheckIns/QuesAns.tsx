@@ -1,20 +1,21 @@
 import * as React from 'react';
+import DOMPurify from 'dompurify';
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../common/GoalsButton';
-import NotYetCheckedIn from '../../../images/not-yet-checked-in.svg';
-import CheckInsMissed from '../../../images/check-ins-missed.svg';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { Enums } from '../../../config/enums';
+import NotYetCheckedIn from '../assets/images/not-yet-checked-in.svg';
+import CheckInsMissed from '../assets/images/check-ins-missed.svg';
+import { AnimatedIcon } from '../bridges/AnimatedIcon';
+import { Enums } from '../config/enums';
 import AlertDialog from '../common/GoalsDialog';
-import CkEditor from '../../Common/CkEditor/CkEditor';
+import CkEditor from '../bridges/CkEditor';
 import { WeeklyTasks } from './WeeklyTasks';
-import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
-import { ImportTaskIcon } from '../../../config/svg/CommonSvg';
-// import { TickIcon } from '../../../config/svg/CommonSvgIcon';
-import { checkUnSavePopUpVisible } from '../../../config/utils';
+import { roleRemovePlugin } from '../bridges/CkEditorEnums';
+import { ImportTaskIcon } from '../assets/icons/CommonSvg';
+// import { TickIcon } from '../assets/icons/CommonSvgIcon';
+import { checkUnSavePopUpVisible } from '../utils/goalUtils';
 import { WeeklyTaskDetails } from './WeeklyTaskDetails';
-import { CancelIcon, TickIcon } from '../../../config/svg/Action';
+import { CancelIcon, TickIcon } from '../assets/icons/Action';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -359,7 +360,7 @@ export const QuesAns: React.FC<any> = (props) => {
 														) : (
 															<div
 																className='long-text'
-																dangerouslySetInnerHTML={{ __html: item.checkInDetails ? item.checkInDetails : '--' }}
+																dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item.checkInDetails ? item.checkInDetails : '--') }}
 															></div>
 														)}
 													</div>
@@ -479,7 +480,7 @@ export const QuesAns: React.FC<any> = (props) => {
 												) : (
 													<div
 														className='long-text'
-														dangerouslySetInnerHTML={{ __html: item.checkInDetails ? item.checkInDetails : '--' }}
+														dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item.checkInDetails ? item.checkInDetails : '--') }}
 													></div>
 												)}
 												{canCheckInEdit() && checkInData && checkInData.length > 0 && (

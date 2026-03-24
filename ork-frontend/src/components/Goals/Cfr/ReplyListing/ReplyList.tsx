@@ -1,7 +1,7 @@
 import { NativeTooltip as Tooltip } from '../../utils/NativeMui';
 import React, { useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
-import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvgIcon';
+import { DeleteIcon, EditIcon } from '../../assets/icons/CommonSvgIcon';
 import { OKRButton } from '../../common/GoalsButton';
 import { useTranslation } from 'react-i18next';
 import {
@@ -10,7 +10,7 @@ import {
 	getTime,
 	getUserDetails,
 	getUserName,
-} from '../../../../config/utils';
+} from '../../utils/goalUtils';
 import {
 	deleteCommentsPost,
 	getCommentsList,
@@ -22,14 +22,14 @@ import { PopperMenu } from '../../common/GoalsPopperMenu';
 import { useSnackbar } from 'notistack';
 import { CreateReply } from './CreateReply';
 import AlertDialog from '../../common/GoalsDialog';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
-import { AnimatedIcon } from '../../../Common/AnimatedIcon';
-import LikeImg from '../../../../images/Like.svg';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../utils/storage';
+import { AnimatedIcon } from '../../bridges/AnimatedIcon';
+import LikeImg from '../../assets/images/Like.svg';
 import { ReadMore } from '../ReadMore';
-import { KebabIcon } from '../../../../config/svg/CommonSvg';
-import { Enums } from '../../../../config/enums';
+import { KebabIcon } from '../../assets/icons/CommonSvg';
+import { Enums } from '../../config/enums';
 import { deleteConversation, getConversationTaskReply, likeConversation } from '../../../../action/cfr';
-import { ReplyArrow } from '../../../../config/svg/ArrowSvg';
+import { ReplyArrow } from '../../assets/icons/ArrowSvg';
 
 export const ReplyList = (props: any) => {
 	const {

@@ -6,16 +6,16 @@ import {
 } from '../utils/NativeMui';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AddIconSvg } from '../../../config/svg/CommonSvg';
-import { CrossIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
+import { AddIconSvg } from '../assets/icons/CommonSvg';
+import { CrossIcon, SortingIcon } from '../assets/icons/CommonSvgIcon';
 import { OKRButton } from '../common/GoalsButton';
-import { SearchUserPopover } from '../../Common/SearchUserPopover';
-import { NameIcon, ReportingToIcon } from '../../../config/svg/formElementIcons';
-import { getUserDetails, getUserName } from '../../../config/utils';
+import { SearchUserPopover } from '../bridges/SearchUserPopover';
+import { NameIcon, ReportingToIcon } from '../assets/icons/formElementIcons';
+import { getUserDetails, getUserName } from '../utils/goalUtils';
 import AlertDialog from '../common/GoalsDialog';
 import { useSnackbar } from 'notistack';
 import { InformationMessage } from '../common/GoalsInformationMessage';
-import GlobalSearch from '../../Common/GlobalSearch';
+import GlobalSearch from '../bridges/GlobalSearch';
 
 export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 	const {
@@ -204,26 +204,26 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 							</div> */}
 							<div className='okr-list-panel-head'>
 								<ul>
-									<li className='user-col1'>
+									<li className='w-[40%] pr-0'>
 										<p
 											onClick={(e) => sortUserList(e, 'firstName')}
 											className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 											id={'name-sort'}
 										>
-											<span className='sortable-label'>
+											<span className='flex items-center'>
 												<span className='txt-wrap'>
 													{t('nameLabel')} <SortingIcon />
 												</span>
 											</span>
 										</p>
 									</li>
-									<li className='user-col2'>
+									<li className='w-[33%]'>
 										<p
 											onClick={(e) => sortUserList(e, 'emailId')}
 											className={sortingColumn === 'emailId' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 											id={'emailid-sort'}
 										>
-											<span className='sortable-label'>
+											<span className='flex items-center'>
 												<span className='txt-wrap'>
 													{t('emailLabel')} <SortingIcon />
 												</span>
@@ -236,7 +236,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 								{checkinSettingList.map((item: any, index: number) => (
 									<div className='users-list-row' key={`selectedUser`} id={`selected-user-id`}>
 										<ul>
-											<li className='user-col1'>
+											<li className='w-[40%] pr-0'>
 												<div className='user-info v-center'>
 													<div className='user-img'>
 														{item.imagePath ? (
@@ -275,7 +275,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 													</div>
 												</div>
 											</li>
-											<li className='user-col2'>
+											<li className='w-[33%]'>
 												<Tooltip arrow title={item.emailId}>
 													<p>{item.emailId}</p>
 												</Tooltip>

@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { NativeTabs as Tabs, NativeTab as Tab, NativeTooltip as Tooltip } from '../utils/NativeMui';
-import { ObjectiveIcon, TeamIcon, DirectReportsIcon, CheckInsIcon, ArchiveIcon } from '../../../config/svg/MyGoalSvg';
-import { AddIconSvg, AlertInfoIcon, DashIcon, InfoIcon, OrgChartIcon } from '../../../config/svg/CommonSvg';
+import { ObjectiveIcon, TeamIcon, DirectReportsIcon, CheckInsIcon, ArchiveIcon } from '../assets/icons/MyGoalSvg';
+import { AddIconSvg, AlertInfoIcon, DashIcon, InfoIcon, OrgChartIcon } from '../assets/icons/CommonSvg';
 import { PopperMenu } from '../common/GoalsPopperMenu';
-import { BottomArrowIcon, ResetTypeIcon } from '../../../config/svg/CommonSvgIcon';
-import { Enums } from '../../../config/enums';
-import { supportModuleAlignGoals, supportModuleAlignOkr } from '../../Admin/AdminConstant';
-import { checkSupportPermission } from '../../../config/utils';
+import { BottomArrowIcon, ResetTypeIcon } from '../assets/icons/CommonSvgIcon';
+import { Enums } from '../config/enums';
+import { supportModuleAlignGoals, supportModuleAlignOkr } from '../bridges/AdminConstant';
+import { checkSupportPermission } from '../utils/goalUtils';
 import { getOkrMasterData } from '../../../action/myGoal';
 import { useDispatch, useSelector } from 'react-redux';
 

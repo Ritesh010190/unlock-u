@@ -2,8 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { NativeTabs as Tabs, NativeTab as Tab, NativeTooltip as Tooltip } from '../utils/NativeMui';
 import { useTranslation } from 'react-i18next';
-import { ConversationIcon, NotesIcon, TasksIcon } from '../../../config/svg/CommonSvg';
-import { getCurrentUserDetails, isConversationDisabled, isConversationUnread } from '../../../config/utils';
+import { ConversationIcon, NotesIcon, TasksIcon } from '../assets/icons/CommonSvg';
+import { getCurrentUserDetails, isConversationDisabled, isConversationUnread } from '../utils/goalUtils';
 
 export const CfrTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;

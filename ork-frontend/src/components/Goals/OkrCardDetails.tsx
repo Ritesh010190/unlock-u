@@ -1,20 +1,20 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { NoListFound } from './NoListFound';
-import { AnimatedIcon } from '../Common/AnimatedIcon';
-import WelcomeImage from '../../images/my-goal-bg.svg';
+import { AnimatedIcon } from './bridges/AnimatedIcon';
+import WelcomeImage from './assets/images/my-goal-bg.svg';
 import { OkrListingHead } from './OkrListing/OkrListHead';
 import { TeamsOkrList } from '../Goals/TeamsOkr/TeamsOkrList';
 import '../Dashboard/style.scss';
-import { ContributorsListPopover } from '../Common/ContributorsListPopover';
+import { ContributorsListPopover } from './bridges/ContributorsListPopover';
 import _ from 'lodash';
 import { TeamsDashboard } from './TeamsOkr/TeamDashboard';
-import { CreateObjective } from '../OkrAction/CreateAlignOkr/CreateObjective';
-import { getLocalStorageItem } from '../../services/StorageService';
-import noRecordFound from '../../images/search-placeholder.svg';
-import { HOME } from '../../config/app-url';
-import { CreateAlignOkr } from '../OkrAction/CreateAlignOkr';
+import { CreateObjective } from './bridges/CreateObjective';
+import { getLocalStorageItem } from './utils/storage';
+import noRecordFound from './assets/images/search-placeholder.svg';
+import { HOME } from './config/routes';
+import { CreateAlignOkr } from './bridges/CreateAlignOkr';
 import { checkPermission } from '../../config/rolePermission';
-import { createOkrs } from '../Admin/AdminConstant';
+import { createOkrs } from './bridges/AdminConstant';
 
 export const OkrCardDetails: React.FC<any> = (props) => {
 	const {

@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
+import DOMPurify from 'dompurify';
 import { OKRButton } from '../common/GoalsButton';
-import NofoundImg from '../../../images/no-found-conversation.svg';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { EditIcon } from '../../../config/svg/CommonSvgIcon';
-import GlobalSearch from '../../Common/GlobalSearch';
-import { getUserName } from '../../../config/utils';
+import NofoundImg from '../assets/images/no-found-conversation.svg';
+import { AnimatedIcon } from '../bridges/AnimatedIcon';
+import { EditIcon } from '../assets/icons/CommonSvgIcon';
+import GlobalSearch from '../bridges/GlobalSearch';
+import { getUserName } from '../utils/goalUtils';
 import { ImportList } from './ImportList';
 
 export const PeopleSearch: React.FC<any> = (props) => {
@@ -129,7 +130,7 @@ export const PeopleSearch: React.FC<any> = (props) => {
 					{/* First Load Screen*/}
 					<div className='no-record-message'>
 						<h2>{t('peopleOkrHead')}</h2>
-						<span dangerouslySetInnerHTML={{ __html: t('peopleOkrDes') }}></span>
+						<span dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(t('peopleOkrDes')) }}></span>
 						<AnimatedIcon
 							className=''
 							width='230'

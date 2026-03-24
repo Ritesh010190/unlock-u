@@ -7,8 +7,8 @@ import {
 	NativeTooltip as Tooltip,
 } from '../utils/NativeMui';
 import { useClickAway } from '../hooks/useClickAway';
-import { setLocalStorageItem } from '../../../services/StorageService';
-import { HOME, PEOPLEMAPS, USER_VIEW } from '../../../config/app-url';
+import { setLocalStorageItem } from '../utils/storage';
+import { HOME, PEOPLEMAPS, USER_VIEW } from '../config/routes';
 import {
 	formatDate,
 	formatFeedbackDate,
@@ -16,12 +16,12 @@ import {
 	getRandomBackgroundColor,
 	getRandomColor,
 	getUserName,
-} from '../../../config/utils';
-import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
+} from '../utils/goalUtils';
+import { OkrPopperMenu } from '../bridges/OkrPopperMenu';
 import ProgressLabel from '../common/GoalsProgressLabel';
-import { ProgressBar } from '../../Common/ProgressBar';
-import { KeyResultIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
-import { Enums } from '../../../config/enums';
+import { ProgressBar } from '../bridges/ProgressBar';
+import { KeyResultIcon, ObjectiveIcon } from '../assets/icons/MyGoalSvg';
+import { Enums } from '../config/enums';
 
 export const PeopleProgressCard: React.FC<any> = (props) => {
 	const { data, t, panelUsed, alignmentmapTab, cardId, handleOnClickPerformanceSnapshot = () => {} } = props;
@@ -65,14 +65,14 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 
 			if (panelUsed === '/alignment-maps') {
 				setLocalStorageItem('currentUser', JSON.stringify(directData));
-				props.history.push(PEOPLEMAPS);
+				void (props.navigate ? props.navigate(PEOPLEMAPS) : props.history?.push(PEOPLEMAPS));
 				props.updateRoute(PEOPLEMAPS);
 			} else {
 				if (resp.data.entityList) {
 					setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
 				}
 				props.resetOkr();
-				props.history.push(USER_VIEW);
+				void (props.navigate ? props.navigate(USER_VIEW) : props.history?.push(USER_VIEW));
 				props.updateRoute(USER_VIEW);
 			}
 		}
@@ -148,8 +148,8 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 									<OkrPopperMenu
 										poperClassName={
 											alignmentmapTab
-												? 'alignment-popper-menu popper-menu-list okr-list-popper-menu alignment-direct-menu'
-												: 'alignment-popper-menu popper-menu-list okr-list-popper-menu dashboard-direct-menu'
+												? 'alignment-popper-menu min-w-[13.375em] okr-list-popper-menu alignment-direct-menu'
+												: 'alignment-popper-menu min-w-[13.375em] okr-list-popper-menu dashboard-direct-menu'
 										}
 										{...props}
 										okr={directData}
@@ -248,7 +248,7 @@ export const PeopleProgressCard: React.FC<any> = (props) => {
 								>
 									<p>{`${directData?.employeeTeams.length - 1}`}</p>
 									<Popper
-										className='popper-menu-list team-filter-list-menu'
+										className='min-w-[13.375em] team-filter-list-menu'
 										transition
 										open={openTeamMenu}
 										anchorEl={anchorElTeam}

@@ -1,8 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import lodash from 'lodash';
 import { OKRButton } from '../common/GoalsButton';
-import { USER_VIEW } from '../../../config/app-url';
-import { setLocalStorageItem } from '../../../services/StorageService';
+import { USER_VIEW } from '../config/routes';
+import { setLocalStorageItem } from '../utils/storage';
 
 export const ReadMore = (props) => {
 	const [clamped, setClamped] = useState(true);

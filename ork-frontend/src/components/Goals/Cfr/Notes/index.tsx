@@ -1,19 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CfrNoRecord } from '../CfrNoRecord';
-import NotesImg from '../../../../images/no-found-notes.svg';
+import NotesImg from '../../assets/images/no-found-notes.svg';
 import { OKRButton } from '../../common/GoalsButton';
-import { KebabIcon } from '../../../../config/svg/CommonSvg';
+import { KebabIcon } from '../../assets/icons/CommonSvg';
 import { PopperMenu } from '../../common/GoalsPopperMenu';
-import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvgIcon';
+import { DeleteIcon, EditIcon } from '../../assets/icons/CommonSvgIcon';
 import { ReadMore } from '../ReadMore';
 import { AddText } from '../AddText';
 import { useSnackbar } from 'notistack';
-import { Enums } from '../../../../config/enums';
-import { getCurrentUserDetails, getTime, GAevent, isTrialVersion } from '../../../../config/utils';
+import { Enums } from '../../config/enums';
+import { getCurrentUserDetails, getTime, GAevent, isTrialVersion } from '../../utils/goalUtils';
 import { EditNotes } from './EditNotes';
 import AlertDialog from '../../common/GoalsDialog';
-import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../utils/storage';
 
 export const Notes: React.FC<any> = (props) => {
 	const {

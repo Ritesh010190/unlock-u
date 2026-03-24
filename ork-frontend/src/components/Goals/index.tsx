@@ -1,8 +1,8 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { PageHeader } from '../PageHeader';
+import { PageHeader } from './bridges/PageHeader';
 import { OkrListing } from './OkrListing';
 import { useTranslation } from 'react-i18next';
-import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from './utils/storage';
 import {
 	getEndDateForEveryMonthForQuarter,
 	getUserDetails,
@@ -10,15 +10,15 @@ import {
 	getOkrProgressDetails,
 	getSelectedCycle,
 	isTrialVersion,
-} from '../../config/utils';
+} from './utils/goalUtils';
 import { useSnackbar } from 'notistack';
 import clone from 'clone';
 import _ from 'lodash';
-import { Enums } from '../../config/enums';
+import { Enums } from './config/enums';
 //import './style.scss';
-import { CancelIcon } from '../../config/svg/Action';
+import { CancelIcon } from './assets/icons/Action';
 import { OKRButton } from './common/GoalsButton';
-import GuidedTour from '../Common/GuidedTour';
+import GuidedTour from './bridges/GuidedTour';
 import { useDispatch, useSelector } from 'react-redux';
 import { TeamOkrListing } from './TeamOkrListing';
 import ReactGA from 'react-ga';
@@ -941,7 +941,7 @@ export const Goals: React.FC<any> = (props) => {
 				showArchiveList={showArchiveList}
 			/>
 			<div className={`wrapper-container ${showAddGoal ? 'create-form-display' : ''}`} id='wrap-container'>
-				<div className='my-goals-area' id='myObjective'>
+				<div id='myObjective'>
 					<OkrListing
 						{...props}
 						showAddGoal={showAddGoal}

@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { NativeCheckbox as Checkbox, NativeCollapse as Collapse } from '../utils/NativeMui';
 import Select, { components, StylesConfig } from 'react-select';
-import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
+import { RightArrowIcon } from '../assets/icons/ArrowSvg';
+import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../assets/icons/formElementIcons';
 import { OKRButton } from '../common/GoalsButton';
 export const OkrLibrary: React.FC<any> = (props) => {
 	const { t, okrKrSelectionData, setOkrKrSelectionData } = props;

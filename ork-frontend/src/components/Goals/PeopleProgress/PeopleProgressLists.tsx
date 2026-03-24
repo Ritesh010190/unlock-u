@@ -7,8 +7,8 @@ import {
 } from '../utils/NativeMui';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
-import { SearchIcon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
+import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../assets/icons/formElementIcons';
+import { SearchIcon, SortingIcon, TickIcon } from '../assets/icons/CommonSvgIcon';
 import { OKRButton } from '../common/GoalsButton';
 
 export const PeopleProgressLists = (props: any) => {
@@ -154,7 +154,7 @@ export const PeopleProgressLists = (props: any) => {
 									onClick={(e: any) => sortList(e, 'teamName', sorting.order === 'asc' ? 'desc' : 'asc')}
 									id='sort-name'
 								>
-									<span className='sortable-label'>
+									<span className='flex items-center'>
 										<span className='txt-wrap'>
 											{t('teamNameLabel')} <SortingIcon />
 										</span>
@@ -168,7 +168,7 @@ export const PeopleProgressLists = (props: any) => {
 										sorting.sortingText === 'parentTeamName' && sorting.order === 'asc' ? 'desc' : ''
 									}`}
 								>
-									<span className='sortable-label'>
+									<span className='flex items-center'>
 										<span className='txt-wrap'>
 											{t('parentTeamNameLabel')} <SortingIcon />
 										</span>
@@ -182,7 +182,7 @@ export const PeopleProgressLists = (props: any) => {
 										sorting.sortingText === 'employeeCount' && sorting.order === 'asc' ? 'desc' : ''
 									}`}
 								>
-									<span className={`sortable-label `}>
+									<span className='flex items-center'>
 										<span className='txt-wrap'>
 											{t('noOfMembersLabel')} <sup>*</sup>
 											<SortingIcon />
@@ -195,7 +195,7 @@ export const PeopleProgressLists = (props: any) => {
 									onClick={(e: any) => sortList(e, 'score', sorting.order === 'asc' ? 'desc' : 'asc')}
 									className={`sort-title ${sorting.sortingText === 'score' && sorting.order === 'asc' ? 'desc' : ''}`}
 								>
-									<span className={`sortable-label `}>
+									<span className='flex items-center'>
 										<span className='txt-wrap'>
 											{t('aggregatedProgress')} <SortingIcon />
 										</span>

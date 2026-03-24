@@ -7,13 +7,13 @@ import {
 	NativeTablePagination as TablePagination,
 	NativeTooltip as Tooltip,
 } from '../../utils/NativeMui';
-import { GenerateOKRColorIcon, UpdateIcon } from '../../../../config/svg/CommonSvg';
+import { GenerateOKRColorIcon, UpdateIcon } from '../../assets/icons/CommonSvg';
 import { OKRButton } from '../../common/GoalsButton';
-import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
+import { RightArrowIcon } from '../../assets/icons/ArrowSvg';
 import { SelectedParameterTooltip } from './SelectedParameterTooltip';
-import { getUserDetails, getUserName } from '../../../../config/utils';
-import { AnimatedIcon } from '../../../Common/AnimatedIcon';
-import noRecordFound from '../../../../images/ChatLoader.svg';
+import { getUserDetails, getUserName } from '../../utils/goalUtils';
+import { AnimatedIcon } from '../../bridges/AnimatedIcon';
+import noRecordFound from '../../assets/images/ChatLoader.svg';
 
 export const GenerateKrList: React.FC<any> = (props) => {
 	const {

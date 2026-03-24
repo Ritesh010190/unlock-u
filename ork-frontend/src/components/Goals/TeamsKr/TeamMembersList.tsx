@@ -1,17 +1,17 @@
 import React, { Fragment, useState, useEffect, useRef } from 'react';
 import { NativeCheckbox as Checkbox, NativeCollapse as Collapse } from '../utils/NativeMui';
-import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
+import { getUserName, getRandomBackgroundColor, getRandomColor } from '../utils/goalUtils';
 import _ from 'lodash';
 import { OKRDrawer } from '../common/GoalsDrawer';
-import GlobalSearch from '../../Common/GlobalSearch';
-import { LinkDeleteIcon, ExternalContributorIcon } from '../../../config/svg/CommonSvg';
+import GlobalSearch from '../bridges/GlobalSearch';
+import { LinkDeleteIcon, ExternalContributorIcon } from '../assets/icons/CommonSvg';
 import { useSnackbar } from 'notistack';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem } from '../utils/storage';
 import AlertDialog from '../common/GoalsDialog';
 import '../../../styles/pages/drawer/assignContributorPanel.scss';
 import { NoSearchRecord } from '../common/GoalsNoSearchRecord';
-import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
-import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
+import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../assets/icons/formElementIcons';
+import { NumbersIcon, PercentageIcon } from '../assets/icons/MyGoalSvg';
 
 export const TeamMembersList: React.FC<any> = (props) => {
 	const {

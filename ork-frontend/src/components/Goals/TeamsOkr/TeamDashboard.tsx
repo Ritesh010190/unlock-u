@@ -8,13 +8,13 @@ import {
 	getRandomColor,
 	getUserDetails,
 	getCurrentUserDetails,
-} from '../../../config/utils';
+} from '../utils/goalUtils';
 import { TeamsPopperMenu } from './TeamsPopperMenu';
-import { ProfileIcon } from '../../../config/svg/CommonSvg';
-import { setLocalStorageItem } from '../../../services/StorageService';
-import { USER_VIEW, HOME } from '../../../config/app-url';
-import { ProgressDownArrow, ProgressUpArrow } from '../../../config/svg/ArrowSvg';
-import { KeyResultIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
+import { ProfileIcon } from '../assets/icons/CommonSvg';
+import { setLocalStorageItem } from '../utils/storage';
+import { USER_VIEW, HOME } from '../config/routes';
+import { ProgressDownArrow, ProgressUpArrow } from '../assets/icons/ArrowSvg';
+import { KeyResultIcon, ObjectiveIcon } from '../assets/icons/MyGoalSvg';
 
 export const TeamsDashboard: React.FC<any> = (props) => {
 	const { handleMenuAction, teamsOKRDetails, t, setAnchorEl, setOpen, teamsOKR, handleCardClick, cardDashboard } =
@@ -116,7 +116,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 				})
 			);
 			props.resetOkr();
-			props.history.push(USER_VIEW);
+			void (props.navigate ? props.navigate(USER_VIEW) : props.history?.push(USER_VIEW));
 			props.updateRoute(USER_VIEW);
 		}
 	};

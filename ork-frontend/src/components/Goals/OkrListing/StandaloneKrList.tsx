@@ -6,7 +6,7 @@ import {
 	LinkIcon,
 	ContributorIcon,
 	AlignedAsContributor,
-} from '../../../config/svg/CommonSvg';
+} from '../assets/icons/CommonSvg';
 import { OKRButton } from '../common/GoalsButton';
 import { OkrFieldActions } from '../OkrFieldAction';
 import {
@@ -17,16 +17,16 @@ import {
 	getRandomColor,
 	getUserDetails,
 	getUserName,
-} from '../../../config/utils';
-import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
-import { Enums } from '../../../config/enums';
+} from '../utils/goalUtils';
+import { OkrProgressBar } from '../bridges/OkrProgressBar';
+import { Enums } from '../config/enums';
 import { UserAvatarGroup } from '../common/GoalsUserAvatarGroup';
-import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
+import { OkrPopperMenu } from '../bridges/OkrPopperMenu';
 import { OkrTextEdit } from './OkrTextEdit';
 import { ListTooltip } from '../common/GoalsListTooltip';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem } from '../utils/storage';
 import DeltaKrPopper from '../common/GoalsDeltaKrPopper';
-import DatePicker from '../../Common/DatePicker';
+import DatePicker from '../bridges/DatePicker';
 import AlertDialog from '../common/GoalsDialog';
 import { useSnackbar } from 'notistack';
 

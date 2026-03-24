@@ -1,12 +1,12 @@
 import React from 'react';
 import { NativeSkeleton as Skeleton, NativeAvatarGroup as AvatarGroup } from './utils/NativeMui';
-import noRecordFound from '../../images/search-placeholder.svg';
+import noRecordFound from './assets/images/search-placeholder.svg';
 import { useTranslation } from 'react-i18next';
-import { AnimatedIcon } from '../Common/AnimatedIcon';
-import { AddIconSvg } from '../../config/svg/CommonSvg';
+import { AnimatedIcon } from './bridges/AnimatedIcon';
+import { AddIconSvg } from './assets/icons/CommonSvg';
 import { OKRButton } from './common/GoalsButton';
-import { NewFilterIcon } from '../../config/svg/CommonSvgIcon';
-import { DownArrowIcon } from '../../config/svg/ArrowSvg';
+import { NewFilterIcon } from './assets/icons/CommonSvgIcon';
+import { DownArrowIcon } from './assets/icons/ArrowSvg';
 
 export const NoListFound: React.FC<any> = (props) => {
 	const { showSkeleton } = props;

@@ -1,0 +1,21 @@
+// Goals-internal re-export barrel — Phase 2B
+export {
+	AddIconSvg,
+	AdminAlertUnsavedIcon,
+	BottomArrowIcon,
+	CalendarIcon,
+	CrossIcon,
+	DeleteIcon,
+	EditIcon,
+	EmojiDoneIcon,
+	InformationIcon,
+	KababIcon,
+	NewFilterIcon,
+	ReportsTooltipIcon,
+	ResetTypeIcon,
+	SearchIcon,
+	SettingIcon,
+	SortingButtonIcon,
+	SortingIcon,
+	TickIcon,
+} from '../../../../config/svg/CommonSvgIcon';

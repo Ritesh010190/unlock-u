@@ -4,10 +4,10 @@ import '../style.scss';
 import { OKRDrawer } from '../common/GoalsDrawer';
 import { GoalAttributeDetail } from './GoalAttributeDetail';
 import AlertDialog from '../common/GoalsDialog';
-import { formatDate, getUserDetails, GAevent, isTrialVersion } from '../../../config/utils';
-import { Enums } from '../../../config/enums';
+import { formatDate, getUserDetails, GAevent, isTrialVersion } from '../utils/goalUtils';
+import { Enums } from '../config/enums';
 import { checkPermission } from '../../../config/rolePermission';
-import { allowCreateOkrsOnBehalfOfAnotherPerson } from '../../Admin/AdminConstant';
+import { allowCreateOkrsOnBehalfOfAnotherPerson } from '../bridges/AdminConstant';
 interface GoalAttributeModalProps {
 	open: boolean;
 	type: String;

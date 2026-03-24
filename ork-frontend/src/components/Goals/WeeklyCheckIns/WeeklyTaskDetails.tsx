@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { CreateTask } from '../../GlobalTask/CreateTask';
+import { CreateTask } from '../bridges/CreateTask';
 import { useDispatch, useSelector } from 'react-redux';
-import { Enums } from '../../../config/enums';
+import { Enums } from '../config/enums';
 import {
 	checkIsInitialListCall,
 	formatOneOnOneRequestDate,
@@ -11,11 +11,11 @@ import {
 	getPriorityName,
 	getUserDetails,
 	validateFilterSelection,
-} from '../../../config/utils';
+} from '../utils/goalUtils';
 import { completedGlobalTask, deleteGlobalTask, getAllGlobalTaskDirect } from '../../../action/globalTask';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import NotesImg from '../../../images/no-found-notes.svg';
-import { TaskList } from '../../GlobalTask/TaskList';
+import { AnimatedIcon } from '../bridges/AnimatedIcon';
+import NotesImg from '../assets/images/no-found-notes.svg';
+import { TaskList } from '../bridges/TaskList';
 import { updateTask } from '../../../action/myGoal';
 import AlertDialog from '../common/GoalsDialog';
 import moment from 'moment';

@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { NativeTooltip as Tooltip } from '../utils/NativeMui';
 import Select from 'react-select';
-import { BackArrow } from '../../../config/svg/GlobalSvg';
+import { BackArrow } from '../assets/icons/GlobalSvg';
 import '../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
-import GlobalSearch from '../../Common/GlobalSearch';
+import GlobalSearch from '../bridges/GlobalSearch';
 import { MembersList } from './MembersList';
 import { QuesAns } from './QuesAns';
 import {
@@ -18,24 +18,24 @@ import {
 	formatFeedbackDate,
 	formatOneOnOneRequestDate,
 	checkUnSavePopUpVisible,
-} from '../../../config/utils';
-import { Enums } from '../../../config/enums';
+} from '../utils/goalUtils';
+import { Enums } from '../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
 import { useCallback } from 'react';
 import AlertDialog from '../common/GoalsDialog';
 import _ from 'lodash';
 import { useDispatch, useSelector } from 'react-redux';
 import { OKRButton } from '../common/GoalsButton';
-import { LeftArrow, RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { CrossIcon, SettingIcon } from '../../../config/svg/CommonSvgIcon';
+import { LeftArrow, RightArrowIcon } from '../assets/icons/ArrowSvg';
+import { CrossIcon, SettingIcon } from '../assets/icons/CommonSvgIcon';
 import { getKrListing } from '../../../action/myGoal';
-import { getLocalStorageItem } from '../../../services/StorageService';
-import { AlertInfoIcon, TeamIcon } from '../../../config/svg/CommonSvg';
+import { getLocalStorageItem } from '../utils/storage';
+import { AlertInfoIcon, TeamIcon } from '../assets/icons/CommonSvg';
 import { OKRDrawer } from '../common/GoalsDrawer';
 import { CheckInVisibilitySettings } from './CheckInVisibilitySettings';
 import { CheckInVisibilitySettingsDrawer } from './CheckInVisibilitySettingsDrawer';
 import { fetchGlobalTaskPending, getAllGlobalTask, getRecentAssignee } from '../../../action/globalTask';
-import { Visibility } from '../../../config/svg/ProfileSvg';
+import { Visibility } from '../assets/icons/ProfileSvg';
 import { useClickAway } from '../hooks/useClickAway';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {

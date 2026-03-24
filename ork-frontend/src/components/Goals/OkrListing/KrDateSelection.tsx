@@ -1,7 +1,7 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
-import { Enums } from '../../../config/enums';
-import { getDateRange, getDueDaysText } from '../../../config/utils';
+import ReactDateRangePicker from '../bridges/ReactDateRangePicker';
+import { Enums } from '../config/enums';
+import { getDateRange, getDueDaysText } from '../utils/goalUtils';
 
 export const KrDateSelectorComponent: React.FC<any> = (props) => {
 	const {

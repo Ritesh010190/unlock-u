@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MainDrawer } from '../../Admin/CommonComponent/MainDrawer';
+import { MainDrawer } from '../bridges/MainDrawer';
 import { PeopleProgressLists } from './PeopleProgressLists';
 import { useDispatch, useSelector } from 'react-redux';
 import { getOtherTeamDetails } from '../../../action/myGoal';
-import { Enums } from '../../../config/enums';
+import { Enums } from '../config/enums';
 import _ from 'lodash';
 import { DialogComponent } from '../common/GoalsDialogComponent';
 

@@ -1,11 +1,11 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { useClickAway } from '../hooks/useClickAway';
-import { Enums } from '../../../config/enums';
-import { HOME } from '../../../config/app-url';
-import { UserSnapshot } from '../../Common/UserSnapshot';
+import { Enums } from '../config/enums';
+import { HOME } from '../config/routes';
+import { UserSnapshot } from '../bridges/UserSnapshot';
 import { OKRButton } from '../common/GoalsButton';
-import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
-import WelcomeImage from '../../../images/decline.svg';
+import { BottomArrowIcon } from '../assets/icons/CommonSvgIcon';
+import WelcomeImage from '../assets/images/decline.svg';
 import '../../../styles/pages/people-progress/people-progress.scss';
 import '../../../styles/pages/admin/bulkUserEdit.scss';
 import { PeopleProgressCard } from './PeopleProgressCard';
@@ -16,10 +16,10 @@ import {
 	setPeoplefiltersList,
 	setPeopleSelectedOption,
 } from '../../../action/myGoal';
-import { TaskSearch } from '../../GlobalTask/TaskList/TaskSearch';
+import { TaskSearch } from '../bridges/TaskSearch';
 import { ProgressSorting } from './ProgressSorting';
 import { TeamProgressDrawer } from './TeamProgressDrawer';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import { AnimatedIcon } from '../bridges/AnimatedIcon';
 
 export const PeopleProgress: React.FC<any> = (props) => {
 	const { userDetail, cycleId, t, pastCycles } = props;
@@ -178,7 +178,7 @@ export const PeopleProgress: React.FC<any> = (props) => {
 	};
 	return (
 		<Fragment>
-			<div className='okr-tabpanel-actions people-progress-actions flex items-center pt-5 mt-2'>
+			<div className='people-progress-actions flex items-center pt-[1.375em] pb-[0.5em] mt-2'>
 				<>
 					<div className={`people-progress-type ${open ? 'active' : ''} `}>
 						{/* <TabsFilter showAll={allSelected} filters={filters} handleFilterClick={handleFilterClick} /> */}

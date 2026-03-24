@@ -1,4 +1,5 @@
 import React, { useRef, Fragment, useState, useEffect } from 'react';
+import DOMPurify from 'dompurify';
 import { NativeTooltip, NativePopper } from '../utils/NativeMui';
 import { useClickAway } from '../hooks/useClickAway';
 import { useSnackbar } from 'notistack';
@@ -127,7 +128,7 @@ export const ListTooltip: React.FC<any> = (props) => {
 						placement='bottom-start'
 					>
 						<div ref={clickAwayRef} style={scaleStyle}>
-							<div className='textarea-expand' dangerouslySetInnerHTML={{ __html: description }}></div>
+							<div className='textarea-expand' dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(description) }}></div>
 						</div>
 					</NativePopper>
 				</Fragment>

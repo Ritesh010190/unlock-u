@@ -3,7 +3,7 @@ import clone from 'clone';
 import { OKRDrawer } from '../common/GoalsDrawer';
 import { KrBecomeContributorDetail } from './KrBecomeContributorDetail';
 import './style.scss';
-import { Enums } from '../../../config/enums';
+import { Enums } from '../config/enums';
 
 export const KrBecomeContributor: React.FC<any> = (props) => {
 	const { open, handleDrawerClose, okr, loader, setIsAcceptKRFormUpdated, kr, KRType, t } = props;

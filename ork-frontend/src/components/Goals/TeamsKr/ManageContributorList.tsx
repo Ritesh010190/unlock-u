@@ -4,7 +4,7 @@ import { KrContributorList } from '../KeyResult/KrContributorList';
 import { OKRDrawer } from '../common/GoalsDrawer';
 import _ from 'lodash';
 import AlertDialog from '../common/GoalsDialog';
-import { Enums } from '../../../config/enums';
+import { Enums } from '../config/enums';
 
 export const ManageContributorList: React.FC<any> = (props) => {
 	const {

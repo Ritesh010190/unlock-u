@@ -2,9 +2,9 @@ import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { NativeSlider as Slider } from '../utils/NativeMui';
 import moment from 'moment';
 import { DurationCycleDetailProps } from '../dataTypes';
-import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
-import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
-import { DeleteIcon, GenerateOKRColorIcon } from '../../../config/svg/CommonSvg';
+import ReactDateRangePicker from '../bridges/ReactDateRangePicker';
+import { SettingsIcon } from '../assets/icons/MyGoalSvg';
+import { DeleteIcon, GenerateOKRColorIcon } from '../assets/icons/CommonSvg';
 import { KeyResultAttributes } from './KeyResultAttributes';
 import {
 	formatDate,
@@ -16,16 +16,16 @@ import {
 	getMonthDate,
 	getMonthDateYear,
 	getUserDetails,
-} from '../../../config/utils';
+} from '../utils/goalUtils';
 import { OKRButton } from '../common/GoalsButton';
 import AlertDialog from '../common/GoalsDialog';
 import { CommonMessages } from '../common/GoalsCommonMessages';
-import { Enums } from '../../../config/enums';
-import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
-import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
+import { Enums } from '../config/enums';
+import { getLocalStorageItem, setLocalStorageItem } from '../utils/storage';
+import { OkrProgressBar } from '../bridges/OkrProgressBar';
 import { UserAvatarGroup } from '../common/GoalsUserAvatarGroup';
-import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
-import { OKRListProgressBar } from '../../Common/OKRListProgressBar';
+import { CalendarIcon } from '../assets/icons/CommonSvgIcon';
+import { OKRListProgressBar } from '../bridges/OKRListProgressBar';
 import { useSelector } from 'react-redux';
 
 interface keyResultFormDataProps {
@@ -571,7 +571,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										</div>
 										<div {...({ ref: index === 0 ? inputRefkrSetting : inputRefkrSettingOther } as any)}>
 											{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
-												<div className='okr-field-actions'>
+												<div className='relative flex items-center transition-all'>
 													<div className='set-timeline-area'>
 														<div className='timeline-field'>
 															<div className='calendar-btn'>
@@ -654,7 +654,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 												<>
 													{/* This is non clickable button to show callouts */}
 													{index === 0 && (
-														<div className='okr-field-actions'>
+														<div className='relative flex items-center transition-all'>
 															<OKRButton
 																className='settings-btn settings-btn-disable'
 																handleClick={(e) => {}}

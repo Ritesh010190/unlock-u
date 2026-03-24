@@ -1,9 +1,9 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { NativeChip as Chip } from '../utils/NativeMui';
 import { useClickAway } from '../hooks/useClickAway';
-import noRecordFound from '../../../images/search-placeholder.svg';
-import { SearchIcon, LinkDeleteIcon, SearchBlueIcon } from '../../../config/svg/CommonSvg';
-import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
+import noRecordFound from '../assets/images/search-placeholder.svg';
+import { SearchIcon, LinkDeleteIcon, SearchBlueIcon } from '../assets/icons/CommonSvg';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../utils/goalUtils';
 import { NoSearchRecord } from '../common/GoalsNoSearchRecord';
 
 export const SearchOwnerPopover: React.FC<any> = (props) => {

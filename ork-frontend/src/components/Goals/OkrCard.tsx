@@ -13,23 +13,23 @@ import {
 	getRandomColor,
 	getOkrProgressDetails,
 	dateDifferenceInDays,
-} from '../../config/utils';
-import { Enums } from '../../config/enums';
+} from './utils/goalUtils';
+import { Enums } from './config/enums';
 import { OKRButton } from './common/GoalsButton';
-import { DownFilledArrow, ProgressUpArrow } from '../../config/svg/ArrowSvg';
-import { CancelIcon } from '../../config/svg/Action';
-import { setLocalStorageItem, getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import { USER_VIEW, HOME } from '../../config/app-url';
+import { DownFilledArrow, ProgressUpArrow } from './assets/icons/ArrowSvg';
+import { CancelIcon } from './assets/icons/Action';
+import { setLocalStorageItem, getLocalStorageItem, removeLocalStorageItem } from './utils/storage';
+import { USER_VIEW, HOME } from './config/routes';
 import { TeamsPopperMenu } from './TeamsOkr/TeamsPopperMenu';
 import AlertDialog from './common/GoalsDialog';
 import { OkrCardDetails } from './OkrCardDetails';
 import ProgressLabel from './common/GoalsProgressLabel';
 import { useSnackbar } from 'notistack';
-import { AnimatedIcon } from '../Common/AnimatedIcon';
-import WelcomeImage from '../../images/my-goal-bg.svg';
+import { AnimatedIcon } from './bridges/AnimatedIcon';
+import WelcomeImage from './assets/images/my-goal-bg.svg';
 import clone from 'clone';
 import _ from 'lodash';
-import { AlertInfoIcon } from '../../config/svg/CommonSvg';
+import { AlertInfoIcon } from './assets/icons/CommonSvg';
 import { useClickAway } from './hooks/useClickAway';
 
 export const OkrCard: React.FC<any> = (props) => {
@@ -471,7 +471,7 @@ export const OkrCard: React.FC<any> = (props) => {
 				})
 			);
 			props.resetOkr();
-			props.history.push(USER_VIEW);
+			void (props.navigate ? props.navigate(USER_VIEW) : props.history?.push(USER_VIEW));
 			props.updateRoute(USER_VIEW);
 		}
 	};
@@ -609,9 +609,9 @@ export const OkrCard: React.FC<any> = (props) => {
 		<Fragment>
 			{(showTeamsBar && teamDetails && teamDetails?.length > 1) ||
 			(showNudgeBar && (getAttentionTeamsCount() > 0 || (teamsOKR && teamsOKR.teamScore < 1))) ? (
-				<div className='okr-tabpanel-actions pad-container flex items-center pt-5 mt-2'>
-					<div className='teams-filter'>
-						<div className='teams-filter-btns'>
+				<div className='pad-container flex items-center pt-[1.375em] pb-[0.5em] mt-2'>
+					<div>
+						<div>
 							{showTeamsBar && teamDetails && teamDetails?.length > 1 && (
 								<span className='team-label'>Select Team:</span>
 							)}
@@ -663,7 +663,7 @@ export const OkrCard: React.FC<any> = (props) => {
 									<OKRButton title={t('moreTeams')} icon={<DownFilledArrow />} handleClick={handleToggle} />
 								</div>
 								<Popper
-									className='popper-menu-list team-filter-list-menu'
+									className='min-w-[13.375em] team-filter-list-menu'
 									open={openTeamMenu}
 									anchorEl={anchorEl}
 									placement='bottom-start'
@@ -719,17 +719,12 @@ export const OkrCard: React.FC<any> = (props) => {
 						)}
 					</div>
 					{showNudgeBar && (getAttentionTeamsCount() > 0 || (teamsOKR && teamsOKR.teamScore < 1)) ? (
-						<div className='nudge-message-box'>
+						<div >
 							{teamsOKRDetails?.myGoalOkrResponses.length > 0 && teamsOKR && teamsOKR.teamScore < 1 ? (
 								isAnyOkrCreatedBefore(6) ? (
-									<div className='nudge-bar'>
-										<AlertInfoIcon />
+									<div className='ml-[10px] flex items-baseline relative pl-5'>
+										<span className='absolute left-0 bottom-0 [&>svg]:!w-[14px] [&>svg]:!h-[14px]'><AlertInfoIcon /></span>
 										<p className='text-okr-h6'>{t('teamOkrInfoMsg')}</p>
-										{/* <OKRButton
-											className='cancel-btn'
-											icon={<CancelIcon />}
-											handleClick={() => setShowNudgeBar(false)}
-										/> */}
 									</div>
 								) : (
 									<></>
@@ -737,14 +732,9 @@ export const OkrCard: React.FC<any> = (props) => {
 							) : (
 								teamDetails &&
 								teamDetails?.length > 0 && (
-									<div className='nudge-bar'>
-										<AlertInfoIcon />
+									<div className='ml-[10px] flex items-baseline relative pl-5'>
+										<span className='absolute left-0 bottom-0 [&>svg]:!w-[14px] [&>svg]:!h-[14px]'><AlertInfoIcon /></span>
 										<p className='text-okr-h6'>{`${getAttentionTeamsCount()} ${t('teamOkrInfoMsg2')}`}</p>
-										{/* <OKRButton
-											className='cancel-btn'
-											icon={<CancelIcon />}
-											handleClick={() => setShowNudgeBar(false)}
-										/> */}
 									</div>
 								)
 							)}

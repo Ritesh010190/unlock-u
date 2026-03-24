@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { HOME, TEAM_VIEW } from '../../../config/app-url';
-import { setLocalStorageItem } from '../../../services/StorageService';
-import { OrgChartWrapper } from '../../Admin/d3OrgChart/OrgChartWrapper';
+import { HOME, TEAM_VIEW } from '../config/routes';
+import { setLocalStorageItem } from '../utils/storage';
+import { OrgChartWrapper } from '../bridges/OrgChartWrapper';
 // import Organizations from '../../Admin/Organizations';
 
 const OrganisationChart: React.FC<any> = (props) => {
@@ -27,7 +27,7 @@ const OrganisationChart: React.FC<any> = (props) => {
 			})
 		);
 		props.resetOkr();
-		props.history.push(TEAM_VIEW);
+		void (props.navigate ? props.navigate(TEAM_VIEW) : props.history?.push(TEAM_VIEW));
 		props.updateRoute(TEAM_VIEW);
 	};
 

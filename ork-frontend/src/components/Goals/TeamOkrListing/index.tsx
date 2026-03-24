@@ -1,9 +1,9 @@
 import React from 'react';
 import { NativeCollapse as Collapse, NativeChip as Chip, NativeTooltip as Tooltip } from '../utils/NativeMui';
-import { LinkIcon } from '../../../config/svg/CommonSvg';
-import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
+import { LinkIcon } from '../assets/icons/CommonSvg';
+import { RightArrowIcon } from '../assets/icons/ArrowSvg';
 import { OKRButton } from '../common/GoalsButton';
-import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
+import { OkrPopperMenu } from '../bridges/OkrPopperMenu';
 import { ListTooltip } from '../common/GoalsListTooltip';
 import { useTranslation } from 'react-i18next';
 import { OkrListingHead } from '../OkrListing/OkrListHead';

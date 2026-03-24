@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
+import DOMPurify from 'dompurify';
 import { NativePopper, NativeGrow } from '../utils/NativeMui';
 import { useClickAway } from '../hooks/useClickAway';
-import { CancelIcon } from '../../../config/svg/Action';
+import { CancelIcon } from '../assets/icons/Action';
 import { OKRButton } from './GoalsButton';
-import { WavingHandIcon } from '../../../config/svg/CommonSvg';
-import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { WavingHandIcon } from '../assets/icons/CommonSvg';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../utils/storage';
 import AlertDialog from './GoalsDialog';
 import { useTranslation } from 'react-i18next';
 
@@ -57,7 +58,7 @@ export const CallOutTooltip: React.FC<any> = (props) => {
 							)}
 							<p className='text-okr-base'>
 								{iconForText && <WavingHandIcon />}
-								<span dangerouslySetInnerHTML={{ __html: props.text }}></span>
+								<span dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(props.text) }}></span>
 							</p>
 							<div
 								className={`callout-btn ${

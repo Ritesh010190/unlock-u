@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OKRDrawer } from '../common/GoalsDrawer';
 import { CheckInVisibilitySettings } from './CheckInVisibilitySettings';
-import { getUserDetails, sortArrayByOrder } from '../../../config/utils';
+import { getUserDetails, sortArrayByOrder } from '../utils/goalUtils';
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../common/GoalsDialog';
 

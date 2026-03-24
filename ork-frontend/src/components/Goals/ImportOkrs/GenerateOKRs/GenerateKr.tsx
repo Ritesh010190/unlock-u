@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { NativeTabs as Tabs, NativeTab as Tab, NativeTooltip as Tooltip } from '../../utils/NativeMui';
 import { GenerateOkrHead } from './GenerateOkrHead';
 import { GenerateKrList } from './GenerateKrList';
-import noRecordFound from '../../../../images/ChatLoader.svg';
-import { CreateOKRIcon } from '../../../../config/svg/MyGoalSvg';
-import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+import noRecordFound from '../../assets/images/ChatLoader.svg';
+import { CreateOKRIcon } from '../../assets/icons/MyGoalSvg';
+import { AnimatedIcon } from '../../bridges/AnimatedIcon';
 import { useDispatch } from 'react-redux';
 import {
 	aiAddKeyResult,
@@ -17,9 +17,9 @@ import {
 	updateAiEditKr,
 	updateAiKr,
 } from '../../../../action/OkrAi';
-import { Enums } from '../../../../config/enums';
-import noFound from '../../../../images/search-placeholder.svg';
-import { getUserDetails } from '../../../../config/utils';
+import { Enums } from '../../config/enums';
+import noFound from '../../assets/images/search-placeholder.svg';
+import { getUserDetails } from '../../utils/goalUtils';
 
 export const GenerateKr: React.FC<any> = (props) => {
 	const [advanceSearchData, setAdvanceSearchData] = React.useState<any>({

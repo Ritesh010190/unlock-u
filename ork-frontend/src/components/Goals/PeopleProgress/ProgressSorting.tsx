@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../common/GoalsButton';
-import { DownArrowIcon, SortingUpArrow, SortingDownArrow, UpArrowIcon } from '../../../config/svg/ArrowSvg';
-import { SortingButtonIcon } from '../../../config/svg/CommonSvgIcon';
+import { DownArrowIcon, SortingUpArrow, SortingDownArrow, UpArrowIcon } from '../assets/icons/ArrowSvg';
+import { SortingButtonIcon } from '../assets/icons/CommonSvgIcon';
 import { useSelector } from 'react-redux';
 import { useClickAway } from '../hooks/useClickAway';
 

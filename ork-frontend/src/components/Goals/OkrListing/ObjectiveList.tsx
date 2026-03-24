@@ -1,4 +1,5 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
+import DOMPurify from 'dompurify';
 import { NativeCollapse as Collapse, NativeChip as Chip, NativeTooltip as Tooltip } from '../utils/NativeMui';
 import {
 	DragIndicator,
@@ -9,8 +10,8 @@ import {
 	teamTooltipIcon,
 	parentTeamIcon,
 	GenerateOKRColorIcon,
-} from '../../../config/svg/CommonSvg';
-import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
+} from '../assets/icons/CommonSvg';
+import { RightArrowIcon } from '../assets/icons/ArrowSvg';
 import { OKRButton } from '../common/GoalsButton';
 import { OkrFieldActions } from '../OkrFieldAction';
 import { Conversation } from '../Cfr/Conversations/Conversation';
@@ -27,34 +28,34 @@ import {
 	getSelectedCycle,
 	getMonthDateYear,
 	getDueDaysText,
-} from '../../../config/utils';
-import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
+} from '../utils/goalUtils';
+import { OkrProgressBar } from '../bridges/OkrProgressBar';
 import { UserAvatarGroup } from '../common/GoalsUserAvatarGroup';
 import { OkrTextEdit } from './OkrTextEdit';
-import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
-import { Enums } from '../../../config/enums';
-import { SaveAsDraft } from '../../../config/svg/MyGoalSvg';
+import { OkrPopperMenu } from '../bridges/OkrPopperMenu';
+import { Enums } from '../config/enums';
+import { SaveAsDraft } from '../assets/icons/MyGoalSvg';
 import AlertDialog from '../common/GoalsDialog';
 import { ListTooltip } from '../common/GoalsListTooltip';
-import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../utils/storage';
 import DeltaKrPopper from '../common/GoalsDeltaKrPopper';
 import { OKRDrawer } from '../common/GoalsDrawer';
-import { VirtualAlignment } from '../../Common/VirtualAlignment';
+import { VirtualAlignment } from '../bridges/VirtualAlignment';
 import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import { checkPermission } from '../../../config/rolePermission';
-import { createOkrs } from '../../Admin/AdminConstant';
+import { createOkrs } from '../bridges/AdminConstant';
 import { Cfr } from '../Cfr';
-import { keyDetailObject } from '../../Common/OkrUtil';
-import OkrNature from '../../Common/OkrNature';
-import AddNewKr from '../../Common/AddNewKr';
-import { KrConfidencePopper } from '../../Common/KrConfidencePopper';
-import { WeeklyTrendDetails } from '../../Common/WeeklyTrendDetails';
+import { keyDetailObject } from '../bridges/OkrUtil';
+import OkrNature from '../bridges/OkrNature';
+import AddNewKr from '../bridges/AddNewKr';
+import { KrConfidencePopper } from '../bridges/KrConfidencePopper';
+import { WeeklyTrendDetails } from '../bridges/WeeklyTrendDetails';
 import Confetti from 'react-confetti';
 import { useDispatch, useSelector } from 'react-redux';
 import { removeAiEditKr, updateAiEditKr } from '../../../action/OkrAi';
-import { OKRListProgressBar } from '../../Common/OKRListProgressBar';
-import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
+import { OKRListProgressBar } from '../bridges/OKRListProgressBar';
+import { CalendarIcon } from '../assets/icons/CommonSvgIcon';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -1113,7 +1114,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<Tooltip
 							title={
 								<>
-									<span dangerouslySetInnerHTML={{ __html: t('dragDropText') }}></span>
+									<span dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(t('dragDropText')) }}></span>
 								</>
 							}
 							arrow
@@ -1414,7 +1415,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											/>
 										)}
 
-										<div className='okr-field-actions' onClick={(e) => handleUserClickOnCard(e)}>
+										<div className='relative flex items-center transition-all' onClick={(e) => handleUserClickOnCard(e)}>
 											<Conversation
 												selectTab={'conversation'}
 												handleCfrOpen={handleCfrOpen}
@@ -1426,7 +1427,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											/>
 										</div>
 
-										<div className='okr-field-actions' onClick={handleUserClickOnCard}>
+										<div className='relative flex items-center transition-all' onClick={handleUserClickOnCard}>
 											{currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
 												<></>
 											) : (
@@ -1732,7 +1733,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														  !kr.isContributor &&
 														  !isLocked &&
 														  !okr.isDefaultGoalObjective ? (
-															<div className='okr-field-actions'>
+															<div className='relative flex items-center transition-all'>
 																<OKRButton
 																	className='alignment-btn'
 																	icon={<ContributorIcon />}
@@ -1744,7 +1745,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														) : kr.isContributor &&
 														  userDetail &&
 														  kr.contributors[0].employeeId !== userDetail.employeeId ? (
-															<div className='okr-field-actions'>
+															<div className='relative flex items-center transition-all'>
 																<OKRButton
 																	className='alignment-btn'
 																	icon={<AlignedAsContributor />}
@@ -1822,7 +1823,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															)
 														)}
 
-														<div className='okr-field-actions' onClick={(e) => handleUserClickOnCard(e)}>
+														<div className='relative flex items-center transition-all' onClick={(e) => handleUserClickOnCard(e)}>
 															<Conversation
 																selectTab={'conversation'}
 																handleCfrOpen={handleCfrOpen}
@@ -1833,7 +1834,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															/>
 														</div>
 
-														<div className='okr-field-actions'>
+														<div className='relative flex items-center transition-all'>
 															<OkrPopperMenu
 																okr={okr}
 																kr={kr}

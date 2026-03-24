@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
 	content: ['./src/components/Goals/**/*.{ts,tsx,jsx}'],
-	important: '#goals-root',
+	important: true,
 	corePlugins: {
 		preflight: false,
 	},

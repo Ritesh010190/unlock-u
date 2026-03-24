@@ -1,14 +1,14 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { OKRTabPanelCard } from '../Common/OKRTabPanelCard';
+import { OKRTabPanelCard } from './bridges/OKRTabPanelCard';
 import { OKRButton } from './common/GoalsButton';
-import TabsFilter from '../Common/TabFilters';
-import { CancelIcon } from '../../config/svg/Action';
-import { getUserDetails } from '../../config/utils';
-import { HOME } from '../../config/app-url';
-import { removeLocalStorageItem } from '../../services/StorageService';
-import noRecordFound from '../../images/search-placeholder.svg';
-import { UserSnapshot } from '../Common/UserSnapshot';
-import { AlertInfoIcon } from '../../config/svg/CommonSvg';
+import TabsFilter from './bridges/TabFilters';
+import { CancelIcon } from './assets/icons/Action';
+import { getUserDetails } from './utils/goalUtils';
+import { HOME } from './config/routes';
+import { removeLocalStorageItem } from './utils/storage';
+import noRecordFound from './assets/images/search-placeholder.svg';
+import { UserSnapshot } from './bridges/UserSnapshot';
+import { AlertInfoIcon } from './assets/icons/CommonSvg';
 
 export const DirectReportCard: React.FC<any> = (props) => {
 	const {
@@ -221,19 +221,18 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			{/* Filters */}
-			<div className='okr-tabpanel-actions flex items-center pt-5 mt-2'>
+			<div className='flex items-center pt-[1.375em] pb-[0.5em] mt-2'>
 				{directReportResultStatus === 'success' && filters && filters.length > 0 && (
 					<>
-						<div className='teams-filter'>
+						<div >
 							<TabsFilter showAll={allSelected} filters={filters} handleFilterClick={handleFilterClick} />
 						</div>
 
 						{attentionCount > 0 && (
-							<div className='nudge-message-box'>
-								<div className='nudge-bar'>
-									<AlertInfoIcon />
+							<div >
+								<div className='ml-[10px] flex items-baseline relative pl-5'>
+									<span className='absolute left-0 bottom-0 [&>svg]:!w-[14px] [&>svg]:!h-[14px]'><AlertInfoIcon /></span>
 									<span>{`${attentionCount} ${t('NudgeOrTalk')}`}</span>
-									{/* <OKRButton handleClick={handleAttentionMsg} className='cancel-btn' icon={<CancelIcon />} /> */}
 								</div>
 							</div>
 						)}

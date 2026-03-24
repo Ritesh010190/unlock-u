@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react';
-import { ConversationIcon } from '../../../../config/svg/CommonSvg';
+import { ConversationIcon } from '../../assets/icons/CommonSvg';
 import { OKRButton } from '../../common/GoalsButton';
 //import '../../style.scss';
-import { isConversationDisabled, isConversationUnread } from '../../../../config/utils';
+import { isConversationDisabled, isConversationUnread } from '../../utils/goalUtils';
 import { useTranslation } from 'react-i18next';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../utils/storage';
 
 export const Conversation: React.FC<any> = (props) => {
 	const { handleCfrOpen, kr, okr, type, selectTab, currentUser } = props;

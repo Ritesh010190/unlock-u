@@ -1,15 +1,15 @@
 import React, { useState, useEffect, Fragment, useRef, useCallback } from 'react';
 import moment from 'moment';
-import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
+import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../assets/icons/MyGoalSvg';
 import { OKRButton } from '../common/GoalsButton';
-import { Enums } from '../../../config/enums';
-import { formatDate, getDueDays } from '../../../config/utils';
+import { Enums } from '../config/enums';
+import { formatDate, getDueDays } from '../utils/goalUtils';
 import '../style.scss';
 import { UserAvatarGroup } from '../common/GoalsUserAvatarGroup';
 import { NumberFormatComponent } from '../common/GoalsNumberFormat';
-import { ErrorIcon } from '../../../config/svg/formElementIcons';
-import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
-import { KrWeight } from '../../Common/KrWeight';
+import { ErrorIcon } from '../assets/icons/formElementIcons';
+import ReactDateRangePicker from '../bridges/ReactDateRangePicker';
+import { KrWeight } from '../bridges/KrWeight';
 import { KrConfidence } from '../common/GoalsKrConfidence';
 
 export const AddContributorDetail: React.FC<any> = (props) => {

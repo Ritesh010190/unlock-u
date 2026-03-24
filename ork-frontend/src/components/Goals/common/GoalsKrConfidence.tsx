@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from './GoalsButton';
-import { confidenceIcon, confidenceIconId } from '../../../config/utils';
+import { confidenceIcon, confidenceIconId } from '../utils/goalUtils';
 
 export const KrConfidence: React.FC<any> = (props) => {
 	const {

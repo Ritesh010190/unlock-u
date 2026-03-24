@@ -7,8 +7,8 @@ import {
 	TeamIcon,
 	VirtualDeleteIcon,
 	VirtualLinkContributorIcon,
-} from '../../../config/svg/CommonSvg';
-import { Enums } from '../../../config/enums';
+} from '../assets/icons/CommonSvg';
+import { Enums } from '../config/enums';
 import {
 	getCurrentCycleListWithQuarters,
 	getDueDays,
@@ -16,17 +16,17 @@ import {
 	getRandomColor,
 	getUserDetails,
 	getUserName,
-} from '../../../config/utils';
+} from '../utils/goalUtils';
 import { OKRButton } from '../common/GoalsButton';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem } from '../utils/storage';
 import AlertDialog from '../common/GoalsDialog';
 import { LinkObjectivePopover } from '../LinkObjectivePopover';
 import { TeamsOkr } from '../TeamsOkr/TeamsOkr';
 import { CallOutTooltip } from '../common/GoalsCallOutTooltip';
 import { calloutsDataForObjective, defaultCalloutProps } from '../../../config/constant';
-import { ErrorIcon } from '../../../config/svg/formElementIcons';
-import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
-import { OkrTeamDropdown } from '../../Common/OkrTeamDropdown';
+import { ErrorIcon } from '../assets/icons/formElementIcons';
+import ReactDateRangePicker from '../bridges/ReactDateRangePicker';
+import { OkrTeamDropdown } from '../bridges/OkrTeamDropdown';
 import { InformationMessage } from '../common/GoalsInformationMessage';
 import { cn } from '../utils/cn';
 

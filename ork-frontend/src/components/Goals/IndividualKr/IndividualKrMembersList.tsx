@@ -1,17 +1,17 @@
 import React, { Children, Fragment, useEffect, useRef, useState } from 'react';
 import { NativeCheckbox as Checkbox } from '../utils/NativeMui';
-import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
+import { getUserName, getRandomBackgroundColor, getRandomColor } from '../utils/goalUtils';
 import _ from 'lodash';
 import { OKRDrawer } from '../common/GoalsDrawer';
-import GlobalSearch from '../../Common/GlobalSearch';
+import GlobalSearch from '../bridges/GlobalSearch';
 import { useSnackbar } from 'notistack';
-import noColleaguesImg from '../../../images/search-no-colleagues.svg';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import noColleaguesImg from '../assets/images/search-no-colleagues.svg';
+import { AnimatedIcon } from '../bridges/AnimatedIcon';
 import AlertDialog from '../common/GoalsDialog';
 import '../../../styles/pages/drawer/assignContributorPanel.scss';
-import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
-import { getLocalStorageItem } from '../../../services/StorageService';
-import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
+import { BorderCheckboxIcon, CheckedIcon } from '../assets/icons/formElementIcons';
+import { getLocalStorageItem } from '../utils/storage';
+import { NumbersIcon, PercentageIcon } from '../assets/icons/MyGoalSvg';
 
 export const IndividualKrMembersList: React.FC<any> = (props) => {
 	const {

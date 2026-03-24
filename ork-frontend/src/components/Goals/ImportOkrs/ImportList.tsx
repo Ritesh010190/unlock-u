@@ -5,16 +5,16 @@ import {
 	NativeChip as Chip,
 	NativeTooltip as Tooltip,
 } from '../utils/NativeMui';
-import { SearchField } from '../../Common/SearchField';
-import { CycleDropdownQuickLinks } from '../../Common/CycleDropdownQuickLinks';
+import { SearchField } from '../bridges/SearchField';
+import { CycleDropdownQuickLinks } from '../bridges/CycleDropdownQuickLinks';
 import { OKRButton } from '../common/GoalsButton';
-import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
+import { RightArrowIcon } from '../assets/icons/ArrowSvg';
+import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../assets/icons/formElementIcons';
 import { NoRecord } from '../common/GoalsNoRecord';
 import { NoSearchRecord } from '../common/GoalsNoSearchRecord';
-import { getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../../../config/utils';
-import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../utils/goalUtils';
+import { OkrProgressBar } from '../bridges/OkrProgressBar';
+import { getLocalStorageItem } from '../utils/storage';
 import AlertDialog from '../common/GoalsDialog';
 //import '../../Goals/OkrListing/style-old.scss';
 

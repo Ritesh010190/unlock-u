@@ -1,12 +1,12 @@
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
-import { AddIconSvg } from '../../../config/svg/CommonSvgIcon';
+import { AddIconSvg } from '../assets/icons/CommonSvgIcon';
 import { OKRButton } from '../common/GoalsButton';
-import { CancelIcon, TickIcon } from '../../../config/svg/Action';
+import { CancelIcon, TickIcon } from '../assets/icons/Action';
 import { useState, useEffect } from 'react';
-import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
-import CkEditor from '../../Common/CkEditor/CkEditor';
-import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../utils/goalUtils';
+import CkEditor from '../bridges/CkEditor';
+import { enableTaggingWithImage } from '../bridges/CkEditorEnums';
 import { useDispatch } from 'react-redux';
 import { recognitionSearch } from '../../../action/search';
 

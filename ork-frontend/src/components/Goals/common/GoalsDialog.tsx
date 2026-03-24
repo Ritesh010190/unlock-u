@@ -1,7 +1,8 @@
 import React, { Fragment, useEffect } from 'react';
-import { AlertUnsavedIcon, AlertDeleteIcon, OneToOneIcon, AlertSavedIcon } from '../../../config/svg/GlobalSvg';
+import DOMPurify from 'dompurify';
+import { AlertUnsavedIcon, AlertDeleteIcon, OneToOneIcon, AlertSavedIcon } from '../assets/icons/GlobalSvg';
 import { useTranslation } from 'react-i18next';
-import { DrawerTransitionSetting } from '../../../config/utils';
+import { DrawerTransitionSetting } from '../utils/goalUtils';
 
 export default function AlertDialog(props: any) {
 	const { message, handleCloseModal, modalOpen, module, isCancel, showDownload, handleDownloadUserList } = props;
@@ -75,7 +76,7 @@ export default function AlertDialog(props: any) {
 					<p
 						className='text-okr-base text-okr-secondary1 pb-8 m-0'
 						id='alert-dialog-slide-description'
-						dangerouslySetInnerHTML={{ __html: message }}
+						dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(message) }}
 					/>
 					{showDownload && <span onClick={() => handleDownloadUserList()}>{t('downloadUsersList')}</span>}
 				</div>

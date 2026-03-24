@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { NativePopper, NativeGrow, NativePaper } from '../utils/NativeMui';
 import { OKRButton } from './GoalsButton';
-import { KababIcon } from '../../../config/svg/CommonSvgIcon';
+import { KababIcon } from '../assets/icons/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
 import { useClickAway } from '../hooks/useClickAway';
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import noRecordFound from '../../../images/search-placeholder.svg';
+import { AnimatedIcon } from '../bridges/AnimatedIcon';
+import noRecordFound from '../assets/images/search-placeholder.svg';
 
 export const NoSearchRecord: React.FC<any> = (props) => {
 	const { selectForm = false, noRecordsTitle = '', noRecordsMessage = '' } = props;

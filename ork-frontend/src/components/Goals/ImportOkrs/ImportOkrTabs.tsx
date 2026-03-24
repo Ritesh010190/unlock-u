@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { NativeTabs as Tabs, NativeTab as Tab } from '../utils/NativeMui';
-import { ImportMyOkrsIcon, SearchPeopleIcon, OkrLibraryIcon } from '../../../config/svg/MyGoalSvg';
-import { GenerateOKRIcon } from '../../../config/svg/CommonSvg';
+import { ImportMyOkrsIcon, SearchPeopleIcon, OkrLibraryIcon } from '../assets/icons/MyGoalSvg';
+import { GenerateOKRIcon } from '../assets/icons/CommonSvg';
 
 export const ImportOkrTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;

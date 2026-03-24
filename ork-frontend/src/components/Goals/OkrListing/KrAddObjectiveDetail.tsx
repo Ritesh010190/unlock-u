@@ -2,9 +2,9 @@ import React from 'react';
 import clone from 'clone';
 import { NativeTooltip as Tooltip } from '../utils/NativeMui';
 import { OKRButton } from '../common/GoalsButton';
-import { AddIconSvg } from '../../../config/svg/CommonSvg';
-import { Enums } from '../../../config/enums';
-import { getMonthDate } from '../../../config/utils';
+import { AddIconSvg } from '../assets/icons/CommonSvg';
+import { Enums } from '../config/enums';
+import { getMonthDate } from '../utils/goalUtils';
 import { UserAvatarGroup } from '../common/GoalsUserAvatarGroup';
 
 export const KrAddObjectiveDetail: React.FC<any> = (props) => {

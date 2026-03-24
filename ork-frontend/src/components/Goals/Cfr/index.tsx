@@ -9,9 +9,9 @@ import { useSnackbar } from 'notistack';
 import LinearLoader from '../common/GoalsLoader';
 import AlertDialog from '../common/GoalsDialog';
 import { useEffect } from 'react';
-import { removeLocalStorageItem } from '../../../services/StorageService';
-import { OkrIcon } from '../../../config/svg/CommonSvg';
-import { KeyResultIcon, ObjectiveIcon, TaskColoredIcon } from '../../../config/svg/MyGoalSvg';
+import { removeLocalStorageItem } from '../utils/storage';
+import { OkrIcon } from '../assets/icons/CommonSvg';
+import { KeyResultIcon, ObjectiveIcon, TaskColoredIcon } from '../assets/icons/MyGoalSvg';
 
 export const Cfr: React.FC<any> = (props) => {
 	const {

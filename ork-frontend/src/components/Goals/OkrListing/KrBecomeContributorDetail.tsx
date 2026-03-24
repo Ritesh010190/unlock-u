@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import clone from 'clone';
-import DatePicker from '../../Common/DatePicker';
+import DatePicker from '../bridges/DatePicker';
 import { OKRButton } from '../common/GoalsButton';
-import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
-import { getCurrencyIcon, getMonthDate } from '../../../config/utils';
+import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../assets/icons/MyGoalSvg';
+import { getCurrencyIcon, getMonthDate } from '../utils/goalUtils';
 import { UserAvatarGroup } from '../common/GoalsUserAvatarGroup';
-import { Enums } from '../../../config/enums';
-// import { AddIconSvg } from '../../../../config/svg/CommonSvg';
+import { Enums } from '../config/enums';
+// import { AddIconSvg } from '../../assets/icons/CommonSvg';
 
 export const KrBecomeContributorDetail: React.FC<any> = (props) => {
 	const {

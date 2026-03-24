@@ -7,9 +7,9 @@ import {
 	NativeGrow as Grow,
 	NativePaper as Paper,
 } from '../utils/NativeMui';
-import { CancelIcon } from '../../../config/svg/Action';
-import { FilterIcon } from '../../../config/svg/CommonSvg';
-import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
+import { CancelIcon } from '../assets/icons/Action';
+import { FilterIcon } from '../assets/icons/CommonSvg';
+import { BorderCheckboxIcon, CheckedIcon } from '../assets/icons/formElementIcons';
 import { useClickAway } from '../hooks/useClickAway';
 
 export const GoalOkrFilter: React.FC<any> = (props) => {
@@ -42,14 +42,14 @@ export const GoalOkrFilter: React.FC<any> = (props) => {
 			>
 				<FilterIcon />
 			</button>
-			<div className='filter-chip'>
+			<div >
 				<ul>
 					{props.filterCondition &&
 						props.filterCondition.type &&
 						props.filterCondition.type
 							.filter((item: any) => item.checked)
 							.map((item: any) => (
-								<li key={`typeC${item.id}`}>
+								<li key={`typeC${item.id}`} className='py-[0.3em] pr-[0.75em] pl-[0.875em] bg-white w-auto rounded-[40px] overflow-hidden ml-2 flex items-center'>
 									<span>{item.objectiveName}</span>
 									<button
 										type='button'
@@ -65,7 +65,7 @@ export const GoalOkrFilter: React.FC<any> = (props) => {
 						props.filterCondition.score
 							.filter((item: any) => item.checked)
 							.map((item: any) => (
-								<li key={`progressC${item.id}`}>
+								<li key={`progressC${item.id}`} className='py-[0.3em] pr-[0.75em] pl-[0.875em] bg-white w-auto rounded-[40px] overflow-hidden ml-2 flex items-center'>
 									<span>{item.statusName}</span>
 									<button
 										type='button'
@@ -83,7 +83,7 @@ export const GoalOkrFilter: React.FC<any> = (props) => {
 						(props.filterCondition &&
 							props.filterCondition.type &&
 							props.filterCondition.type.filter((item: any) => item.checked).length > 0)) && (
-						<li className='clear-all'>
+						<li className='px-[1em] flex items-center'>
 							<button type='button' onClick={() => props.clearAllFilter()}>
 								{t('clearAll')}
 							</button>
@@ -92,7 +92,7 @@ export const GoalOkrFilter: React.FC<any> = (props) => {
 				</ul>
 			</div>
 			<Popper
-				className='okr-filter alignmentmap-filter-list'
+				className='w-[208px] mt-2 z-[9] alignmentmap-filter-list'
 				open={openFilter}
 				anchorEl={anchorEl}
 				transition
@@ -107,7 +107,7 @@ export const GoalOkrFilter: React.FC<any> = (props) => {
 										<p>{t('byTypeLabel')}:</p>
 										<ul>
 											{props.okrMasterData.okrTypes.map((item: any) => (
-												<li key={`typeChk${item.id}`}>
+												<li key={`typeChk${item.id}`} className='px-[1.125em] border-b border-okr-input-field/20 hover:bg-okr-hover'>
 													<FormControlLabel
 														control={
 															<Checkbox
@@ -130,7 +130,7 @@ export const GoalOkrFilter: React.FC<any> = (props) => {
 									<p>{t('byProgressLabel')}:</p>
 									<ul>
 										{props.filterCondition.score.map((item: any) => (
-											<li key={`progressChk${item.id}`} className={item.code}>
+											<li key={`progressChk${item.id}`} className={`${item.code} px-[1.125em] border-b border-okr-input-field/20 hover:bg-okr-hover`}>
 												<FormControlLabel
 													control={
 														<Checkbox
